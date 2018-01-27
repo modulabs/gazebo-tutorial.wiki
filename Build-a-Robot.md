@@ -16,6 +16,20 @@ Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 �
 
 일단은 sdf 파일을 읽을 수는 있어야 되기 때문에 한번 봐야 됨.
 
+sdf 파일 설명
+1. link
+- pose
+- inertial
+- collision
+- visual
+2. joint
+- pose
+- child
+- parent
+- axis
+
+3. static
+
 # Attach Gripper to Robot
 
 # Nested model
