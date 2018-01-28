@@ -31,16 +31,16 @@
                 scripts : A directory for OGRE material scripts
             plugins: A directory for plugin source and header files
 
-# Plugins Directory
+* Plugins Directory
 이 폴더는 선택적인 폴더이며 모델에 대한 모든 플러그인들을 포함한다.
 
-# Meshes Directory
+* Meshes Directory
 이 폴더는 선택적인 폴더이며 모델에 대한 COLLADA, STL 파일들을 포함한다.
 
-# Material Directory
+* Material Directory
 이 폴더는 선택적인 폴더이며 모델에 대한 texture, image, OGRE script들을 포함한다. Texture image들은 반드시 textures의 하위 폴더에 있어야하며, OGRE scripts 파일들은 scripts 폴더에 위치해야 한다.
 
-# Database Config
+* Database Config
 모델 데이터베이스 root에 있는 database.config 파일이다. 이 파일은 모델에 대한 라이센스 정보, 데이터베이스의 이름, 유요한 모델의 리스트 정보를 포함한다.
 
 Note: database.config 파일은 오직 online repositories를 위해 필요하다. 사용자의 local 컴퓨터에 전체 모델의 폴더는 database.config 파일을 필요로 하지 않는다.
@@ -63,7 +63,7 @@ database.config의 포맷은 아래와 같다.
 <model> : 데이터베이스 내의 모든 모델들의 URI들의 리스트 이다.
     <uri> : 모델에 대한 URI, file://model_directory_name
 
-# Model Config
+* Model Config
 각 모델은 반드시 모델의 대한 메타 정보를 포함하는 root 폴더내에 model.config 파일을 포함해야 한다.
 
 model.config의 포맷은 아래와 같다.
@@ -99,19 +99,19 @@ Note:이것은 모델이 사용하는 sdf의 버전이 아니라 model.sdf파일
 <depend>는 옵션이며 이 모델의 모든 의존성들이다. 이것은 보통 다른 모델들이다.
 <model>은 옵션이며 <uri>느 종속모델의 URI를 필요로 하며 <version>은 모델의 버전을 필요로 한다.
 
-# Model SDF
+* Model SDF
 각 모델은 모델의 Simulator Description Format을 포함하는 model.sdf파일을 필요로 한다.
 SDF 관련 정보는 다음 사이트에서 찾을 수 있다.
 http://sdformat.org/
 
-# Model SDF.ERB
+* Model SDF.ERB
 Standard SDF 파일은 ruby code를 포함 할 수 있다. 이 옵션은 Embedded ruby code templese를 사용하여 프로그램적으로 sdf 파일을 생성하는데 사용될 수 있다. ruby conversion은 수동으로 행해져야 한다.(erb model.sdf.erb > model.sdf) 그리고 최종적으로 model.sdf 파일은 model.sdf.efr와 함께 업로드 되어야 된다.
 
 sdf.efr 파일의 예들은 gazebo_models repository에서 이용할 수 있고, 쉬운 ERB file은 flocking.world.erb이며 이는 단순한 루프를 사용한다. 
  
 # How to contribute a model
 
-# Overview
+* Overview
 
 이번 튜토리얼은 모델을 어떻게 Gazebo Model Database에 추가하는지에 대해 설명할 것이다. 이번 튜토리얼은 당신이 가제보 모델을 생성했고 공동체와 그것을 공유하고자 한다고 가정한다. 이번 튜토리얼은 또한 당신이 Bitbucket 계정을 가지고 있고 Mercurial 고객이라고 가정한다.
 
@@ -119,20 +119,20 @@ Note : 당신은 당신의 모델을 가제보에서 사용하기 위해 데이�
 
 Note : 당신은 모델에 포함된 모든 파일들을 배포할 권리를 가지고 있고 그것들은 저작권을 가진 자료들이 아니다.
 
-# Fork and clone the orsf/gazebo_model repository
+* Fork and clone the orsf/gazebo_model repository
 
 https://bitbucket.org/osrf/gazebo_models로 가서 화면의 왼쪽 사이드 메뉴에서 Fork를 선택 해라. 초기 옵션들은 일반적으로 fine 이다.
 저장소를 분기한 이후, 그것을 복사해라. 저장소를 위해 당신이 초기 이름을 선택한다고 가정한다면 당신은 다음과 유사하게 터미널에 커맨드를 사용하여 복사를 할 것이다.
 hg clone https://bitbucket.org/yourname/gazebo_models
 여기서 yourname은 당신의 Bitbucket username 이다.
 
-# Creating a model
+* Creating a model
 
 gazebo_models 폴더 아래 당신의 모델의 폴더를 만들어라. 이번 튜토리얼에서 우리는 이 폴더를 mymodel이라고 부르기로 가정한다. 그러나 당신은 이 모델에 대해 유용한 정보를 줄 수 있는 이를을 폴더에 부여 해야 한다.
 이 폴더는 반드시 model.config 파일과 적어도 하나의 .sdf 파일을 포함해야 한다. 이 폴더는 다른 파일(meshes, textures, templates...)들 또한 포함 할 수 있다.
 또한 당신은 모델의 폴더를 CMakeLists.txt 파일에도 추가해야 한다.
 
-# Contents of model.config
+* Contents of model.config
 
 model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정보를 제공한다. 이 정보는 모델의 저자 그리고 모델의 텍스트 설명이다.
 
@@ -173,7 +173,7 @@ model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정
   </description>
 </model>
 
-# Adding the directory(and files) to the repository
+* Adding the directory(and files) to the repository
 
 당신은 당신의 모든 파일들을 gazebo_models의 root 폴더에 다음과 같이 타이핑 하므로써 저장소에 추가 할 수 있다.
 hg add mymodel
@@ -181,13 +181,13 @@ hg add mymodel
 hg add mymodel/model.config
 hg add mymodel/model.sdf
 
-# Committing and pushing
+* Committing and pushing
 
 Bitbucket의 당신의 분기에 변화된 것들을 Commit 하고 Push 해라. 설명 메시지를 Commit해라. 예를 든다면 다음과 같다.
 hg commit -m "Adding mymodel to the database"
 hg push
 
-# Final step: creating a pull request
+* Final step: creating a pull request
 당신의 Bitbucket username 이 yourname이고 당신의 분기에 대해 초기화들을 사용한다고 가정한다면 당신은 분기 저장소를 여기에서 찾을 수 있을 것이다.
 https://bitbucket.org/yourname/gazebo_models
 1. 이 사이트 웹페이지의 왼쪽 사이드 메뉴에서 Creat pull request를 선택한다.
@@ -198,13 +198,14 @@ https://bitbucket.org/yourname/gazebo_models
 6. OSRF는 당신의 pull request를 리뷰할 것이고 모델의 데이터베이스에 당신의 수정사항들을 합칠 것이다.
 
 # Make a model
-# Overview
+
+* Overview
 
 이번 튜토리얼은 SDF 모델의 객체에 대한 세부사항들을 서술한다.
 
 SDF 모델들은 단순한 형태에서 복잡한 로봇까지 나타낼 수 있다. 이것은 <model> SDF tag와 연관 되어 있고 이것은 링크, 조인트 충돌 객체, 시각적인 요소, 플러그인들의 모음이다. 모델 파일을 생성하는 것은 원한는 모델의 복잡성에 의존하기 때문에 어려울 수 있다. 이번 페이지는 당신의 모델을 어떻게 만들 수 있는지에 관해 몇가지 팁을 제공할 것이다.
 
-# Components of a SDF Models
+* Components of a SDF Models
 
 Links
 link는 모델의 하나의 body의 물리적인 정보를 담고 있다. 이것은 wheel될 수 있거나 joint 연결에서 하나의 link일 수 있다. 각 link는 많은 충돌과 시각적 요소를 포함한다. 성능과 안전성을 향상시키기 위해 당신의 모델에서 Link의 수를 감소시키도록 노력해야 한다. 예를 들어 탁자 모델은 5개의 link(다리:4개, 상판:1개)가 조인트를 통해 연결 되어 있다. 그러나 이것은 몹시 복잡하다. 특히 각 조인트들은 결코 움직이지 않기 때문에 대신 탁자는 1개 link와 5개 충돌 요소로 만들어야 한다.
@@ -230,7 +231,7 @@ Joints
 Plugins
 하나의 plugin은 하나의 모델을 제어하기 위해 제3자에 의해 생성된 공유되는 라이브러리이다.
 
-# Building a Model
+* Building a Model
 
 Step 1: Collect your meshes
 이번 스텝에서 당신의 모델을 구축하는 필요한 모든 필요로 하는 3D mesh 파일을 모은 것을 설명한다. 가제보는 박스, 구, 실린더와 같은 간단한 형태의 셋트를 제공한다. 만약 당신의 모델이 훨씬 복잡하 형태를 필요로 한다고 한다면 계속 해서 읽어라.
@@ -306,10 +307,10 @@ Step 3: Add to the model SDF file
 
 # Make a Mobile Robot
 
-# Overview
+* Overview
 이 튜토리얼은 Gazebo의 기본적인 모델 관리에 관해 설명하고 움직임을 위해 differential drive mechanism을 사용하는 tow wheeled mobile robot을 생성하는 과정을 통해 사용자가 얻는 모델의 데이터베이스내에 모델의 기본적인 모델 표현에 익숙 해지도록 연습한다.
 
-# Setup your model directory
+* Setup your model directory
 당신은 당신의 모델을 생성할 것 이다. 당신의 모델은 가제보 모델 데이터베이스 폴더 구조에 따른 포맷의 규칙을 따라야 한다.
 
 1. 모델 폴더를 생성해라.
@@ -345,7 +346,7 @@ gedit ~/.gazebo/models/my_robot/model.sdf
   </model>
 </sdf>
 
-# Build the Model's Structure
+* Build the Model's Structure
 이번 step은 두개의 바퀴를 가진 사각형 베이스를 생성 할 것 이다.
 간단히 시작하고 step들에서 모델을 생성하는 것은 중요하다. 첫 step에서 모델의 간단한 형태의 레이아웃이다. 이것을 하기위해 우리의 모델은 static이 될 것이고 이것의 의미는 물리엔진에 영향을 받지 않는 다는 것이다. 모델이 한 장소에서 머물러 있을 수 있게 되고 이것은 우리가 모든 요소들을 적절히 정렬할 수 있도록 해준다.
 
@@ -749,11 +750,9 @@ gazebo
 11. 축하합니다. 당신은 이제 기본적인 모바일 로봇을 가졌습니다.
 
 # Import Meshes
-
-# Import Meshes
 이번 튜토리얼은 가제보에 3D mesh를 불러오는 방법을 설명한다.
 
-# Prepare the Mesh
+* Prepare the Mesh
 가제보는 오른손 좌표 시스템을 사용한다. +Z는 위, +X는 스크린 안쪽, +Y는 왼쪽이다.
 
 Reduce Complexity
@@ -765,10 +764,10 @@ Center the mesh
 Scale the mesh
 가제보는 metric system을 사용한다. 많은 mesh들은 English unit을 사용한다. mesh를 metric size로 스케일 할 수 있는 3D 에디터를 사용해라.
 
-# Export the Mesh
+* Export the Mesh
 일단 mesh가 적절히 준비된다면, 그것을 Collada 파일로 내보내라. 이 포맷은 모든 3D정보와 물질 정보를 포함 할 것이다.
 
-# Test the Mesh
+* Test the Mesh
 mesh를 테스트하는 가장 쉬운 방법은 단순한 world 파일 my_mesh.world을 만드는 것이다. 이 파일은 mesh를 로드 한다. my_mesh.dae를 실제 mesh의 파일 이름으로 대체 해라.
 
 <?xml version="1.0"?>
@@ -797,7 +796,7 @@ mesh를 테스트하는 가장 쉬운 방법은 단순한 world 파일 my_mesh.w
 그리고나서 파일이 있는 폴더에서 가제보를 시작해라.
 gazebo my_mesh.world
 
-# Test Mesh
+* Test Mesh
 당신은 duck.dae, duck.png mesh 파일들을 이용 할 수 있다. 이것들을 world파일로서 같은 폴더에 함께 나두어라. duck mesh는 위쪽 방향을 y축으로 정의해 놓았기 때문에 당신은 그것을 위쪽 방향으로 보이기 위해서는 sdf에서 회전을 주어야 한다.
 
 # Attach Meshes
