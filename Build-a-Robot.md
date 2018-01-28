@@ -110,9 +110,695 @@ Standard SDF 파일은 ruby code를 포함 할 수 있다. 이 옵션은 Embedde
 sdf.efr 파일의 예들은 gazebo_models repository에서 이용할 수 있고, 쉬운 ERB file은 flocking.world.erb이며 이는 단순한 루프를 사용한다. 
  
 # How to contribute a model
+
+# Overview
+
+이번 튜토리얼은 모델을 어떻게 Gazebo Model Database에 추가하는지에 대해 설명할 것이다. 이번 튜토리얼은 당신이 가제보 모델을 생성했고 공동체와 그것을 공유하고자 한다고 가정한다. 이번 튜토리얼은 또한 당신이 Bitbucket 계정을 가지고 있고 Mercurial 고객이라고 가정한다.
+
+Note : 당신은 당신의 모델을 가제보에서 사용하기 위해 데이터 베이스에 추가할 필요가 없다. 데이터 베이스는 전체 공동체를 위해 유용한 모델을 찾기 위한 일반적인 장소이다.
+
+Note : 당신은 모델에 포함된 모든 파일들을 배포할 권리를 가지고 있고 그것들은 저작권을 가진 자료들이 아니다.
+
+# Fork and clone the orsf/gazebo_model repository
+
+https://bitbucket.org/osrf/gazebo_models로 가서 화면의 왼쪽 사이드 메뉴에서 Fork를 선택 해라. 초기 옵션들은 일반적으로 fine 이다.
+저장소를 분기한 이후, 그것을 복사해라. 저장소를 위해 당신이 초기 이름을 선택한다고 가정한다면 당신은 다음과 유사하게 터미널에 커맨드를 사용하여 복사를 할 것이다.
+hg clone https://bitbucket.org/yourname/gazebo_models
+여기서 yourname은 당신의 Bitbucket username 이다.
+
+# Creating a model
+
+gazebo_models 폴더 아래 당신의 모델의 폴더를 만들어라. 이번 튜토리얼에서 우리는 이 폴더를 mymodel이라고 부르기로 가정한다. 그러나 당신은 이 모델에 대해 유용한 정보를 줄 수 있는 이를을 폴더에 부여 해야 한다.
+이 폴더는 반드시 model.config 파일과 적어도 하나의 .sdf 파일을 포함해야 한다. 이 폴더는 다른 파일(meshes, textures, templates...)들 또한 포함 할 수 있다.
+또한 당신은 모델의 폴더를 CMakeLists.txt 파일에도 추가해야 한다.
+
+# Contents of model.config
+
+model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정보를 제공한다. 이 정보는 모델의 저자 그리고 모델의 텍스트 설명이다.
+
+샘플의 model.confg는 아래와 같다.
+
+<?xml version="1.0"?>
+<model>
+  <name>Wedge juggler</name>
+  <version>1.0</version>
+  <sdf version="1.5">model.sdf</sdf>
+
+  <author>
+    <name>Evan Drumwright</name>
+    <email>drum@gwu.edu</email>
+  </author>
+
+  <description>
+    A ball-in-wedge juggler.
+  </description>
+</model>
+
+이 model.config 파일은 시뮬레이터의 모델의 정의(visual, inertial, kinematics, geometric properites...)를 타나낸다. 모델의 정의들은 model.sdf에 있고 SDF standard 1.5를 따른다. 당신 모델의 다양한 버전들을 정의하는 것이 가능하다. 이것은 만약 당신이 당신의 모델이 다른 버전의 가제보에 사용될때 유용하다. 예를 들어 우리는 이제 세가지의 다른 SDF버전을 제공하도록 위의 파일의 내용을 바꿀 것이다.
+
+<?xml version="1.0"?>
+<model>
+  <name>Wedge juggler</name>
+  <version>1.0</version>
+  <sdf version="1.5">model.sdf</sdf>
+  <sdf version="1.4">model-1.4.sdf</sdf>
+
+  <author>
+    <name>Evan Drumwright</name>
+    <email>drum@gwu.edu</email>
+  </author>
+
+  <description>
+    A ball-in-wedge juggler.
+  </description>
+</model>
+
+# Adding the directory(and files) to the repository
+
+당신은 당신의 모든 파일들을 gazebo_models의 root 폴더에 다음과 같이 타이핑 하므로써 저장소에 추가 할 수 있다.
+hg add mymodel
+혹은 만약 당신이 저장하기 원하지 않는 일부 파일들이 있다면 개별적으로 파일들을 추가 할 수 있다.
+hg add mymodel/model.config
+hg add mymodel/model.sdf
+
+# Committing and pushing
+
+Bitbucket의 당신의 분기에 변화된 것들을 Commit 하고 Push 해라. 설명 메시지를 Commit해라. 예를 든다면 다음과 같다.
+hg commit -m "Adding mymodel to the database"
+hg push
+
+# Final step: creating a pull request
+당신의 Bitbucket username 이 yourname이고 당신의 분기에 대해 초기화들을 사용한다고 가정한다면 당신은 분기 저장소를 여기에서 찾을 수 있을 것이다.
+https://bitbucket.org/yourname/gazebo_models
+1. 이 사이트 웹페이지의 왼쪽 사이드 메뉴에서 Creat pull request를 선택한다.
+2. 오른쪽 화살표로 orsf/gazebo_models 가 선택되어 있는지 확인한다.
+3. 당신 모델의 의미 있는 이름을 부여한다.
+4. description에 당신모델의 관련된 정보와 이 모델로 부터 왜 공동체가 이익을 얻을 수 있는지에 대해 서술 한다. 모델의 그림을 추가하는 것 또한 추천한다. 여기에서 당신은 좋은 예를 볼 수 있다. https://bitbucket.org/osrf/gazebo_models/pull-requests/241/added-model-demo-joint-types/diff
+5. 당신의 다른 옵션들에 만족 할 때 Creat pull request를 클릭한다.
+6. OSRF는 당신의 pull request를 리뷰할 것이고 모델의 데이터베이스에 당신의 수정사항들을 합칠 것이다.
+
 # Make a model
+# Overview
+
+이번 튜토리얼은 SDF 모델의 객체에 대한 세부사항들을 서술한다.
+
+SDF 모델들은 단순한 형태에서 복잡한 로봇까지 나타낼 수 있다. 이것은 <model> SDF tag와 연관 되어 있고 이것은 링크, 조인트 충돌 객체, 시각적인 요소, 플러그인들의 모음이다. 모델 파일을 생성하는 것은 원한는 모델의 복잡성에 의존하기 때문에 어려울 수 있다. 이번 페이지는 당신의 모델을 어떻게 만들 수 있는지에 관해 몇가지 팁을 제공할 것이다.
+
+# Components of a SDF Models
+
+Links
+link는 모델의 하나의 body의 물리적인 정보를 담고 있다. 이것은 wheel될 수 있거나 joint 연결에서 하나의 link일 수 있다. 각 link는 많은 충돌과 시각적 요소를 포함한다. 성능과 안전성을 향상시키기 위해 당신의 모델에서 Link의 수를 감소시키도록 노력해야 한다. 예를 들어 탁자 모델은 5개의 link(다리:4개, 상판:1개)가 조인트를 통해 연결 되어 있다. 그러나 이것은 몹시 복잡하다. 특히 각 조인트들은 결코 움직이지 않기 때문에 대신 탁자는 1개 link와 5개 충돌 요소로 만들어야 한다.
+
+Collision
+collision 요소는 충돌 체크를 하기 위해 사용되는 기하학 구조를 포함한다. 이것은 단순한 형태(선호 된다.)가 될 수 도 있고 삼각형 메시가(더 많은 자원이 소모된다.) 될 수 있다. 하나의 Link는 많은 충돌 요소를 포함한다.
+
+Visual
+visual 요소는 link의 파트들을 시각적으로 타내티기 위해 사용된다. 하나의 link는 0객 혹은 그 이상의 visual 요소를 가진다.
+
+Inertial
+inertial 요소는 Link의 질량과 회전 관성 행렬과 같은 동역학 정보를 묘사한다.
+
+Sensor
+센서는 플러그인들에서 사용되는 world로 부터 데이터를 획득한다. 하나의 link는 0개 혹은 그 이상의 sensor를 가진다.
+
+Light
+light 요소는 link에 붙어 있는 light 소스를 묘사한다. 하나의 link는 0개 혹은 그 이상의 light을 가진다.
+
+Joints
+하나의 joint는 두개의 link를 연결한다. 부모 자식관계가 축의 회전과 조인트의 리밋등과 같은 다른 파라미터들에 따라 형성된다.
+
+Plugins
+하나의 plugin은 하나의 모델을 제어하기 위해 제3자에 의해 생성된 공유되는 라이브러리이다.
+
+# Building a Model
+
+Step 1: Collect your meshes
+이번 스텝에서 당신의 모델을 구축하는 필요한 모든 필요로 하는 3D mesh 파일을 모은 것을 설명한다. 가제보는 박스, 구, 실린더와 같은 간단한 형태의 셋트를 제공한다. 만약 당신의 모델이 훨씬 복잡하 형태를 필요로 한다고 한다면 계속 해서 읽어라.
+
+Meshes들은 다양한 곳에서 얻을 수 있다. Google's 3D warehouse는 좋은 3D 모델의 저장소 이다. 이 대신으로 당신은 이미 필요한 파일들을 가지고 있다. 마지막으로 당신은 Blender 혹은 Sketchup과 같은 3D 모델 만드는 것을 활용하여 당신 자신만의 mesh들을 만들 수 있다.
+가제보는 STL, Collada, OBJ로 포맷이 된 mesh파일들을 필요로 한다.
+
+Tip : mesh를 원점의 센터에 위치 시키도록 이동 시키기 위해서 당신의 3D 모델링 소프트웨어를 사용해라. 이것은 가제보에서 모델을 위치시키는 것보다 훨씬 더 쉽게 될 것 이다.
+
+Tip : Collada, OBJ 파일 포맷은 당신이 material을 mesh에 붙이는 것을 허용한다. 이런 메카니즘을 활용하는 것은 당신의 mesh의 시각적인 모습을 향상 시킨다.
+
+Tip : mesh를 단순화 시켜라. 이것은 당신이 충돌 요소로서 mesh를 사용할 예정이라면 맞는 말이다. 충돌 요소로 저 수준의 다각형 mesh를 사용하는 것이 시각적 요소로 고 수전의 다각형 mesh를 사용하는 것이 일반적인 관행이다. 훨씬 더 나은 습관은 충돌 요소로 이미 제공하는 형태(박스, 구, 실린더) 중 하나를 사용하는 것이다.
+
+Step 2: Make your model SDF file
+아주 단순한 모델 파일을 만드는 것으로 시작하거나 기존 모델 파일을 복사해라. 여기서 핵심은 당신이 알고 있는 작업이나 매우 쉽게 디버깅 할 수 있는 것으로 시작하는 것이다.
+여기 매우 간단하고 최소한의 박스 모델이 있다. 이 박스 모델은 단위 사이즈의 충돌 기구학적 형태를 가지고 있으며 단위 관성 행렬을 가진다.
+
+box.sdf 모델 파일을 생성해라.
+gedit box.sdf
+
+box.sdf 파일에 다음의 내용을 복사해라.
+
+<?xml version='1.0'?>
+<sdf version="1.4">
+<model name="my_model">
+  <pose>0 0 0.5 0 0 0</pose>
+  <static>true</static>
+    <link name="link">
+      <inertial>
+        <mass>1.0</mass>
+        <inertia> <!-- inertias are tricky to compute -->
+          <!-- http://gazebosim.org/tutorials?tut=inertia&cat=build_robot -->
+          <ixx>0.083</ixx>       <!-- for a box: ixx = 0.083 * mass * (y*y + z*z) -->
+          <ixy>0.0</ixy>         <!-- for a box: ixy = 0 -->
+          <ixz>0.0</ixz>         <!-- for a box: ixz = 0 -->
+          <iyy>0.083</iyy>       <!-- for a box: iyy = 0.083 * mass * (x*x + z*z) -->
+          <iyz>0.0</iyz>         <!-- for a box: iyz = 0 -->
+          <izz>0.083</izz>       <!-- for a box: izz = 0.083 * mass * (x*x + y*y) -->
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>1 1 1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>1 1 1</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
+
+박스 기구의 원점은 박스 기구학의 중심에 위치해 있다. 박스의 바닥이 지면의 높이와 같도록 하기위해서 <pose>0 0 0.5 0 0 0</pose>이 추가 되어야 한다.
+
+Tip : 위의 예제는 simple box model을 static으로 설정하였다. 이것은 모델을 움직이지 못하도록 한다. 이 특징은 모델을 생성하는 중에 유용하다. 일단 당신의 모델 생성이 완료되고 난후 당신의 모델이 움직일 수 있도록 하기 원한다면 <static> 태그를 false를 바꾸어라.
+
+Step 3: Add to the model SDF file
+.sdf 파일로 일을 하면서 천천히 훨씬 복한 모델로 추가를 시작해라. 각 새로운 추가와 함께 당신의 모델이 정확하도록 graphical client를 사용해서 모델을 로드해라.
+여기에 특징들을 추가하기 위해 좋은 순서를 제시한다.
+1. link 추가
+2. collision 요소 설정
+3. visual 요소 설정
+4. inertial properties 설정
+5. 1로 돌아가라 모든 link들이 추가 될 때까지
+6. 필요하다면 모든 joint를 추가해라.
+7. 필요하다면 모든 plugin을 추가해라.
+
 # Make a Mobile Robot
+
+# Overview
+이 튜토리얼은 Gazebo의 기본적인 모델 관리에 관해 설명하고 움직임을 위해 differential drive mechanism을 사용하는 tow wheeled mobile robot을 생성하는 과정을 통해 사용자가 얻는 모델의 데이터베이스내에 모델의 기본적인 모델 표현에 익숙 해지도록 연습한다.
+
+# Setup your model directory
+당신은 당신의 모델을 생성할 것 이다. 당신의 모델은 가제보 모델 데이터베이스 폴더 구조에 따른 포맷의 규칙을 따라야 한다.
+
+1. 모델 폴더를 생성해라.
+mkdir -p ~/.gazebo/models/my_robot
+
+2. 모델 config 파일을 생성해라.
+gedit ~/.gazebo/models/my_robot/model.config
+
+3. 다음의 내용을 복사해라.
+<?xml version="1.0"?>
+<model>
+  <name>My Robot</name>
+  <version>1.0</version>
+  <sdf version='1.4'>model.sdf</sdf>
+
+  <author>
+   <name>My Name</name>
+   <email>me@my.email</email>
+  </author>
+
+  <description>
+    My awesome robot.
+  </description>
+</model>
+
+4. model.sdf 파일을 생성해라.
+gedit ~/.gazebo/models/my_robot/model.sdf
+
+5. 다음의 내용을 복사해라.
+<?xml version='1.0'?>
+<sdf version='1.4'>
+  <model name="my_robot">
+  </model>
+</sdf>
+
+# Build the Model's Structure
+이번 step은 두개의 바퀴를 가진 사각형 베이스를 생성 할 것 이다.
+간단히 시작하고 step들에서 모델을 생성하는 것은 중요하다. 첫 step에서 모델의 간단한 형태의 레이아웃이다. 이것을 하기위해 우리의 모델은 static이 될 것이고 이것의 의미는 물리엔진에 영향을 받지 않는 다는 것이다. 모델이 한 장소에서 머물러 있을 수 있게 되고 이것은 우리가 모든 요소들을 적절히 정렬할 수 있도록 해준다.
+
+1. <static>true<statc>을 model.sdf 파일에 추가하므로 모델이 static하게 한다.
+    <?xml version='1.0'?>
+    <sdf version='1.4'>
+      <model name="my_robot">
+
+        <static>true</static>
+
+      </model>
+    </sdf>
+
+
+2. model.sdf 파일을 수정하여 사각형 베이스를 추가한다.
+    <?xml version='1.0'?>
+      <sdf version='1.4'>
+        <model name="my_robot">
+        <static>true</static>
+
+          <link name='chassis'>
+            <pose>0 0 .1 0 0 0</pose>
+
+            <collision name='collision'>
+              <geometry>
+                <box>
+                  <size>.4 .2 .1</size>
+                </box>
+              </geometry>
+            </collision>
+
+            <visual name='visual'>
+              <geometry>
+                <box>
+                  <size>.4 .2 .1</size>
+                </box>
+              </geometry>
+            </visual>
+          </link>
+
+      </model>
+    </sdf>
+여기에서 우리는 0.4 x 0.2 x 0.1(m) 크기의 박스를 만들었다. collision 요소는 충돌 감지 엔진에 의해 형태가 명시된다. visual 요소는 렌더링 엔진에 위해 형태가 명시 된다. 대개의 경우에 collision과 visual 요소는 같다. 다른 collision과 visual 요소를 사용하는 대부분의 일반적인 경우는 보갑한 mesh를 사용하는 visual 요소와 단순한 형태의 collision요소를 사용하는 경우이다. 이것은 성능 향상에 도움을 줄 것 이다.
+
+3. gazebo를 동작하여 당신의 모델을 불러오자. 가제보 GUI 인터페이스의 Insert Model을 통해 당신의 모델을 불러올 수 있다.
+gazebo
+당신은 흰색 박스가 지면에서 1미터 정도 떠있는 것을 볼 수 있다.
+
+4. 이제 우리는 바퀴를 로봇에 추가 할 것이다. 바퀴는 마찰을 가지지 않는 구이다. 이런 종류의 바퀴가 조인트를 가지는 바퀴를 추가하는 것보다 낫다. 왜냐하면 이것은 물리엔진에서 더 적은 구속 조건을 가지기 때문이다.
+    <?xml version='1.0'?>
+    <sdf version='1.4'>
+      <model name="my_robot">
+        <static>true</static>
+        <link name='chassis'>
+          <pose>0 0 .1 0 0 0</pose>
+          <collision name='collision'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </collision>
+
+          <visual name='visual'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </visual>
+
+          <collision name='caster_collision'>
+            <pose>-0.15 0 -0.05 0 0 0</pose>
+            <geometry>
+                <sphere>
+                <radius>.05</radius>
+              </sphere>
+            </geometry>
+
+            <surface>
+              <friction>
+                <ode>
+                  <mu>0</mu>
+                  <mu2>0</mu2>
+                  <slip1>1.0</slip1>
+                  <slip2>1.0</slip2>
+                </ode>
+              </friction>
+            </surface>
+          </collision>
+
+          <visual name='caster_visual'>
+            <pose>-0.15 0 -0.05 0 0 0</pose>
+            <geometry>
+              <sphere>
+                <radius>.05</radius>
+              </sphere>
+            </geometry>
+          </visual>
+
+        </link>
+      </model>
+    </sdf>
+당신의 모델이 로봇의 끝에 바퀴가 나타나는지 시험해봐라. 당신은 가제보를 다시 시작 할 필요가 없다. 당신의 수정된 모델을 가제보에 삽입할 때 매번 디스크로 부터 재로드 하기 때문이다. 
+
+5.이제 왼쪽 바퀴를 추가 해보자 다음과 같이 model.sdf파일을 수정해라.
+    <?xml version='1.0'?>
+    <sdf version='1.4'>
+      <model name="my_robot">
+        <static>true</static>
+        <link name='chassis'>
+          <pose>0 0 .1 0 0 0</pose>
+          <collision name='collision'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </collision>
+
+          <visual name='visual'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </visual>
+
+          <collision name='caster_collision'>
+            <pose>-0.15 0 -0.05 0 0 0</pose>
+            <geometry>
+              <sphere>
+              <radius>.05</radius>
+            </sphere>
+          </geometry>
+
+          <surface>
+            <friction>
+              <ode>
+                <mu>0</mu>
+                <mu2>0</mu2>
+                <slip1>1.0</slip1>
+                <slip2>1.0</slip2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+
+        <visual name='caster_visual'>
+          <pose>-0.15 0 -0.05 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>.05</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+
+      <link name="left_wheel">
+        <pose>0.1 0.13 0.1 0 1.5707 1.5707</pose>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </visual>
+      </link>
+
+      </model>
+    </sdf>
+다시 Gazebo를 실행 시키고 당신의 로봇 모델을 삽입시켜라. 정확한 위치에 바퀴가 나타나는지 확인해라.
+
+6.우리는 왼쪽 바퀴를 복사 함으로써 오른쪽 바퀴를 만들 수 있다 그리고 바퀴 링크위 우치를 조정 할 수 있다.
+    <?xml version='1.0'?>
+    <sdf version='1.4'>
+      <model name="my_robot">
+        <static>true</static>
+        <link name='chassis'>
+          <pose>0 0 .1 0 0 0</pose>
+          <collision name='collision'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </collision>
+
+          <visual name='visual'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </visual>
+
+          <collision name='caster_collision'>
+            <pose>-0.15 0 -0.05 0 0 0</pose>
+            <geometry>
+              <sphere>
+              <radius>.05</radius>
+            </sphere>
+          </geometry>
+
+          <surface>
+            <friction>
+              <ode>
+                <mu>0</mu>
+                <mu2>0</mu2>
+                <slip1>1.0</slip1>
+                <slip2>1.0</slip2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+
+        <visual name='caster_visual'>
+          <pose>-0.15 0 -0.05 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>.05</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="left_wheel">
+        <pose>0.1 0.13 0.1 0 1.5707 1.5707</pose>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </visual>
+      </link>
+
+      <link name="right_wheel">
+        <pose>0.1 -0.13 0.1 0 1.5707 1.5707</pose>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </visual>
+      </link>
+
+      </model>
+    </sdf>
+현시점까지 로봇은 하나의 샤시에 하나의 구 바퀴와 두개의 휠바퀴를 가진 로봇이다.
+
+7. <static>을 false로 셋팅하여 모델을 dynamic하게 만든다. 왼쪽, 오른쪽 휠 바퀴에 hinge 조인트를 추가한다.
+    <?xml version='1.0'?>
+    <sdf version='1.4'>
+      <model name="my_robot">
+
+        <static>false</static>
+
+        <link name='chassis'>
+          <pose>0 0 .1 0 0 0</pose>
+          <collision name='collision'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </collision>
+
+          <visual name='visual'>
+            <geometry>
+              <box>
+                <size>.4 .2 .1</size>
+              </box>
+            </geometry>
+          </visual>
+
+          <collision name='caster_collision'>
+            <pose>-0.15 0 -0.05 0 0 0</pose>
+            <geometry>
+              <sphere>
+              <radius>.05</radius>
+            </sphere>
+          </geometry>
+
+          <surface>
+            <friction>
+              <ode>
+                <mu>0</mu>
+                <mu2>0</mu2>
+                <slip1>1.0</slip1>
+                <slip2>1.0</slip2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+
+        <visual name='caster_visual'>
+          <pose>-0.15 0 -0.05 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>.05</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="left_wheel">
+        <pose>0.1 0.13 0.1 0 1.5707 1.5707</pose>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </visual>
+      </link>
+
+      <link name="right_wheel">
+        <pose>0.1 -0.13 0.1 0 1.5707 1.5707</pose>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>.1</radius>
+              <length>.05</length>
+            </cylinder>
+          </geometry>
+        </visual>
+      </link>
+
+      <joint type="revolute" name="left_wheel_hinge">
+        <pose>0 0 -0.03 0 0 0</pose>
+        <child>left_wheel</child>
+        <parent>chassis</parent>
+        <axis>
+          <xyz>0 1 0</xyz>
+        </axis>
+      </joint>
+
+      <joint type="revolute" name="right_wheel_hinge">
+        <pose>0 0 0.03 0 0 0</pose>
+        <child>right_wheel</child>
+        <parent>chassis</parent>
+        <axis>
+          <xyz>0 1 0</xyz>
+        </axis>
+      </joint>
+
+      </model>
+    </sdf>
+두개의 조인트는 y축 <xyz>0 1 0</xyz> 에 대하여 회전한다. 그리고 각 휠 바퀴는 샤시에 연결된다.
+
+8. 가제보를 시작하고 당신의 모델을 삽입한다. 스크린 오른쪽의 점들을 클릭하고 왼쪽으로 그것을 드래그하여라.
+
+9. 새로운 창이 나타나며 이 창은 각 조인트에 대한 다양한 컨트롤러들을 포함한다.(Note 당신이 제어하기 원하는 모델이 선택되어있는지 확인 한다.)
+
+10. Force 탭 아래에 각조인트에 약 0.1Nm의 힘을 가해라. 로봇이 주변을 움직인다.
+
+11. 축하합니다. 당신은 이제 기본적인 모바일 로봇을 가졌습니다.
+
 # Import Meshes
+
+# Import Meshes
+이번 튜토리얼은 가제보에 3D mesh를 불러오는 방법을 설명한다.
+
+# Prepare the Mesh
+가제보는 오른손 좌표 시스템을 사용한다. +Z는 위, +X는 스크린 안쪽, +Y는 왼쪽이다.
+
+Reduce Complexity
+많은 mesh들은 상당히 복잡할 수 있다. 수많은 삼각형들을 가진 mesh는 감소 되어야 하고, 효율적으로 각각의 mesh들로 분리 되어야 한다. 삼각형들을 줄이고 mesh를 분리하기 위해 관련된 정보들은 당신의 3D mesh 에디터의 문서를 보아라.
+
+Center the mesh
+첫 스텝에서 (0,0,0)에서 mesh의 센터이고, x축이 정면의 방향이다.
+
+Scale the mesh
+가제보는 metric system을 사용한다. 많은 mesh들은 English unit을 사용한다. mesh를 metric size로 스케일 할 수 있는 3D 에디터를 사용해라.
+
+# Export the Mesh
+일단 mesh가 적절히 준비된다면, 그것을 Collada 파일로 내보내라. 이 포맷은 모든 3D정보와 물질 정보를 포함 할 것이다.
+
+# Test the Mesh
+mesh를 테스트하는 가장 쉬운 방법은 단순한 world 파일 my_mesh.world을 만드는 것이다. 이 파일은 mesh를 로드 한다. my_mesh.dae를 실제 mesh의 파일 이름으로 대체 해라.
+
+<?xml version="1.0"?>
+<sdf version="1.4">
+  <world name="default">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <model name="my_mesh">
+      <pose>0 0 0  0 0 0</pose>
+      <static>true</static>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <mesh><uri>file://my_mesh.dae</uri></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
+
+그리고나서 파일이 있는 폴더에서 가제보를 시작해라.
+gazebo my_mesh.world
+
+# Test Mesh
+당신은 duck.dae, duck.png mesh 파일들을 이용 할 수 있다. 이것들을 world파일로서 같은 폴더에 함께 나두어라. duck mesh는 위쪽 방향을 y축으로 정의해 놓았기 때문에 당신은 그것을 위쪽 방향으로 보이기 위해서는 sdf에서 회전을 주어야 한다.
 
 # Attach Meshes
 
