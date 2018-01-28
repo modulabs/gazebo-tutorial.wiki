@@ -1,5 +1,5 @@
 # Model structure and requirement
-# Overview
+* Overview
 
 가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
 
@@ -7,13 +7,13 @@
 
 가제보는 시뮬레이션 내에 사용할 수 있는 모델을 저장하거나 유지하기 위해 데이터베이스에 의존한다. 모델 데이터베이스는 공동자원이다. 따라서 사용자가 만든 모델을 업로드하거나 유지해주기를 바란다.
 
-# The Model Database Repository
+* The Model Database Repository
 
 모델의 데이터베이스는 여기에서 찾을 수 있다.
  - https://bitbucket.org/osrf/gazebo_models
  - hg clone https://bitbucket.org/osrf/gazebo_models
 
-# Model Database Structure
+* Model Database Structure
 모델의 데이터베이스는 특정 폴더와 파일 구조에 따라야 한다. 모델 데이터베이스의 root는 각 모델에 대한 하나의 폴더와 모델 데이터베이스의 관련된 정보를 가진 database.config파일을 포함한다. 각 모델의 폴더는 모델에 관련된 meta data를 포함하는 model.config 파일을 가지고 있다. 모델의 폴더는 모델의 대한 SDF와 물질, 메시, 플러그인들을 포함한다.
 
 구조는 아래와 같다.(이번 예제에서 데이터베이스는는 model_1이라 불리는 단 하나의 모델만 가진다)
