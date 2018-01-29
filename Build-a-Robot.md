@@ -952,6 +952,10 @@ sdf 파일 설명
 
 # Attach Gripper to Robot
 
+```
+cd ~/.gazebo/models
+wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
+```
 # Nested model
 
 # Model Editor
