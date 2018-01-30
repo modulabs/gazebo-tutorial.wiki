@@ -951,7 +951,9 @@ sdf 파일 설명
 3. static
 
 # Attach Gripper to Robot
+붙이는 geometry 설명
 
+hokuyo 부분 설명
 ```
 cd ~/.gazebo/models
 wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
@@ -959,11 +961,36 @@ wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.o
 # Nested model
 
 # Model Editor
+모델 에디터
+실습해볼 것. link, joint 관계 등.
+save
+existing model도 편집할 수 있음.
 
 # Animated Box
+가제보 플러그인을 이용해서 box를 움직이는 animation
+플러그인 때 자세히 다루고 여기서는 한번 실행해보는 단계임
+
+export plugin 부분 설명
 
 # Make an animated model(actor)
+가제보 8.0부터 지원되므로 생략. 내용만 요약.
 
 # Inertial parameters of triangle meshes
+## Overview
+정밀한 시뮬레이션 결과를 얻기 위해서는 물리적으로 그럴 듯한 inertial 파라미터가 필요하다. mass, center of mass location, moment of inertia가 정확해야 그에 맞는 물리적인 결과가 나온다.
+
+보통은 비쥬얼한 볼륨을 그리기는 쉬워도 mass 등을 산정하기는 어렵다. 그래서 보통 캐드 프로그램에 geometry를 생성한 다음에 material의 밀도를 할당해서 그에 맞는 inertial 파라미터를 뽑아낸다. 상용 캐드 툴로는 SolidWorks 등이 있는데 그것은 이 [질문](https://answers.ros.org/question/30539/choosing-the-right-coefficients-for-gazebo-simulation/)을 참조하고 여기서는 무료 툴인 MeshLab을 이용해서 inertial 파라미터를 뽑아내는 방법을 알아보자.
+
+## Summary of inertial parameters
+### Mass
+### Center of Mass
+### Moment of Inertia Matrix
+
+## Preparation
+### Installing MeshLab
+dae, stl 지원
+
+## URDF 또는 SDF로 옮기기
+결국 수기로 옮김;;
 
 # Visibility layers
