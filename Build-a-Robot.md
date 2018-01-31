@@ -50,7 +50,7 @@
 Note: database.config 파일은 오직 online repositories를 위해 필요하다. 사용자의 local 컴퓨터에 전체 모델의 폴더는 database.config 파일을 필요로 하지 않는다.
 
 database.config의 포맷은 아래와 같다.
-***
+```
     <?xml version='1.0'?>
     <database>
       <name>name_of_this_database</name>
@@ -59,7 +59,7 @@ database.config의 포맷은 아래와 같다.
         <uri>file://model_directory</uri>
       </models>
     </database>
-***
+```
     <name> : 데이터베이스의 이름이며 이것은 GUI와 다른 툴에 의해 사용된다.
     <license> : 데이터베이스 내에 있는 모델의 라이센스이며 우리는 Creative Commons Atrribution 3.0 Unported 라이센스를 강력히 추천한다.
     <model> : 데이터베이스 내의 모든 모델들의 URI들의 리스트 이다.
@@ -70,7 +70,7 @@ database.config의 포맷은 아래와 같다.
 각 모델은 반드시 모델의 대한 메타 정보를 포함하는 root 폴더내에 model.config 파일을 포함해야 한다.
 
 model.config의 포맷은 아래와 같다.
-***
+```
     <?xml version="1.0"?>
 
     <model>
@@ -87,7 +87,7 @@ model.config의 포맷은 아래와 같다.
         A description of the model
       </description>
     </model>
-***
+```
     <name>은 모델의 이름을 필요로 한다.
     <version>은 모델의 버전을 필요로 한다. 
     Note:이것은 모델이 사용하는 sdf의 버전이 아니라 model.sdf파일 내에 유지되는 정보이다.
@@ -137,7 +137,7 @@ gazebo_models 폴더 아래 당신의 모델의 폴더를 만들어라. 이번 �
 model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정보를 제공한다. 이 정보는 모델의 저자 그리고 모델의 텍스트 설명이다.
 
 샘플의 model.confg는 아래와 같다.
-***
+```
     <?xml version="1.0"?>
     <model>
       <name>Wedge juggler</name>
@@ -153,9 +153,9 @@ model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정
         A ball-in-wedge juggler.
       </description>
     </model>
-***
+```
 이 model.config 파일은 시뮬레이터의 모델의 정의(visual, inertial, kinematics, geometric properites...)를 타나낸다. 모델의 정의들은 model.sdf에 있고 SDF standard 1.5를 따른다. 당신 모델의 다양한 버전들을 정의하는 것이 가능하다. 이것은 만약 당신이 당신의 모델이 다른 버전의 가제보에 사용될때 유용하다. 예를 들어 우리는 이제 세가지의 다른 SDF버전을 제공하도록 위의 파일의 내용을 바꿀 것이다.
-***
+```
     <?xml version="1.0"?>
     <model>
       <name>Wedge juggler</name>
@@ -172,7 +172,7 @@ model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정
         A ball-in-wedge juggler.
       </description>
     </model>
-***
+```
 > 5. Adding the directory(and files) to the repository
 
 당신은 당신의 모든 파일들을 gazebo_models의 root 폴더에 다음과 같이 타이핑 하므로써 저장소에 추가 할 수 있다.
@@ -263,7 +263,7 @@ box.sdf 모델 파일을 생성해라.
 `gedit box.sdf`
 
 box.sdf 파일에 다음의 내용을 복사해라.
-***
+```
     <?xml version='1.0'?>
     <sdf version="1.4">
     <model name="my_model">
@@ -299,7 +299,7 @@ box.sdf 파일에 다음의 내용을 복사해라.
         </link>
       </model>
     </sdf>
-***
+```
 박스 기구의 원점은 박스 기구학의 중심에 위치해 있다. 박스의 바닥이 지면의 높이와 같도록 하기위해서 <pose>0 0 0.5 0 0 0</pose>이 추가 되어야 한다.
 
 Tip : 위의 예제는 simple box model을 static으로 설정하였다. 이것은 모델을 움직이지 못하도록 한다. 이 특징은 모델을 생성하는 중에 유용하다. 일단 당신의 모델 생성이 완료되고 난후 당신의 모델이 움직일 수 있도록 하기 원한다면 <static> 태그를 false를 바꾸어라.
@@ -331,7 +331,7 @@ Step 3: Add to the model SDF file
     2. 모델 config 파일을 생성해라.
     gedit ~/.gazebo/models/my_robot/model.config
     3. 다음의 내용을 복사해라.
-***
+```
     <?xml version="1.0"?>
      <model>
       <name>My Robot</name>
@@ -347,16 +347,17 @@ Step 3: Add to the model SDF file
         My awesome robot.
       </description>
     </model>
+```
     4. model.sdf 파일을 생성해라.
     gedit ~/.gazebo/models/my_robot/model.sdf
     5. 다음의 내용을 복사해라.
-***
+```
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
       </model>
     </sdf>
-***
+```
 
 > 3. Build the Model's Structure
 
@@ -364,7 +365,7 @@ Step 3: Add to the model SDF file
 간단히 시작하고 step들에서 모델을 생성하는 것은 중요하다. 첫 step에서 모델의 간단한 형태의 레이아웃이다. 이것을 하기위해 우리의 모델은 static이 될 것이고 이것의 의미는 물리엔진에 영향을 받지 않는 다는 것이다. 모델이 한 장소에서 머물러 있을 수 있게 되고 이것은 우리가 모든 요소들을 적절히 정렬할 수 있도록 해준다.
 
     1. <static>true<statc>을 model.sdf 파일에 추가하므로 모델이 static하게 한다.
-***
+```
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -373,10 +374,10 @@ Step 3: Add to the model SDF file
 
       </model>
     </sdf>
-***
+```
 
     2. model.sdf 파일을 수정하여 사각형 베이스를 추가한다.
-***
+```
     <?xml version='1.0'?>
       <sdf version='1.4'>
         <model name="my_robot">
@@ -404,7 +405,7 @@ Step 3: Add to the model SDF file
 
       </model>
     </sdf>
-***
+```
 
 여기에서 우리는 0.4 x 0.2 x 0.1(m) 크기의 박스를 만들었다. collision 요소는 충돌 감지 엔진에 의해 형태가 명시된다. visual 요소는 렌더링 엔진에 위해 형태가 명시 된다. 대개의 경우에 collision과 visual 요소는 같다. 다른 collision과 visual 요소를 사용하는 대부분의 일반적인 경우는 보갑한 mesh를 사용하는 visual 요소와 단순한 형태의 collision요소를 사용하는 경우이다. 이것은 성능 향상에 도움을 줄 것 이다.
 
@@ -413,7 +414,7 @@ Step 3: Add to the model SDF file
     당신은 흰색 박스가 지면에서 1미터 정도 떠있는 것을 볼 수 있다.
 
     4. 이제 우리는 바퀴를 로봇에 추가 할 것이다. 바퀴는 마찰을 가지지 않는 구이다. 이런 종류의 바퀴가 조인트를 가지는 바퀴를 추가하는 것보다 낫다. 왜냐하면 이것은 물리엔진에서 더 적은 구속 조건을 가지기 때문이다.
-***
+```
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -468,11 +469,11 @@ Step 3: Add to the model SDF file
         </link>
       </model>
     </sdf>
-***
+```
 당신의 모델이 로봇의 끝에 바퀴가 나타나는지 시험해봐라. 당신은 가제보를 다시 시작 할 필요가 없다. 당신의 수정된 모델을 가제보에 삽입할 때 매번 디스크로 부터 재로드 하기 때문이다. 
 
     5.이제 왼쪽 바퀴를 추가 해보자 다음과 같이 model.sdf파일을 수정해라.
-***
+```
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -547,11 +548,11 @@ Step 3: Add to the model SDF file
 
       </model>
     </sdf>
-***
+```
     다시 Gazebo를 실행 시키고 당신의 로봇 모델을 삽입시켜라. 정확한 위치에 바퀴가 나타나는지 확인해라.
 
     6.우리는 왼쪽 바퀴를 복사 함으로써 오른쪽 바퀴를 만들 수 있다 그리고 바퀴 링크위 우치를 조정 할 수 있다.
-***
+```
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -645,11 +646,11 @@ Step 3: Add to the model SDF file
 
       </model>
     </sdf>
-***
+```
     현시점까지 로봇은 하나의 샤시에 하나의 구 바퀴와 두개의 휠바퀴를 가진 로봇이다.
 
     7. <static>을 false로 셋팅하여 모델을 dynamic하게 만든다. 왼쪽, 오른쪽 휠 바퀴에 hinge 조인트를 추가한다.
-***
+```
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -763,7 +764,7 @@ Step 3: Add to the model SDF file
 
       </model>
     </sdf>
-***
+```
     두개의 조인트는 y축 <xyz>0 1 0</xyz> 에 대하여 회전한다. 그리고 각 휠 바퀴는 샤시에 연결된다.
 
     8. 가제보를 시작하고 당신의 모델을 삽입한다. 스크린 오른쪽의 점들을 클릭하고 왼쪽으로 그것을 드래그하여라.
@@ -801,7 +802,7 @@ Step 3: Add to the model SDF file
 > 3. Test the Mesh
 
 mesh를 테스트하는 가장 쉬운 방법은 단순한 world 파일 my_mesh.world을 만드는 것이다. 이 파일은 mesh를 로드 한다. my_mesh.dae를 실제 mesh의 파일 이름으로 대체 해라.
-***
+```
     <?xml version="1.0"?>
     <sdf version="1.4">
       <world name="default">
@@ -824,7 +825,7 @@ mesh를 테스트하는 가장 쉬운 방법은 단순한 world 파일 my_mesh.w
         </model>
       </world>
     </sdf>
-***
+```
 그리고나서 파일이 있는 폴더에서 가제보를 시작해라.
 gazebo my_mesh.world
 
@@ -848,7 +849,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     2. model.sdf 파일을 열어라.
     gedit ~/.gazebo/models/my_robot/model.sdf
     3.우리는 샤시에 mesh를 추가 할 것이다. name=visual을 가진 visual을 찾아라. 이것은 다음과 같다.
-***
+```
     <visual name='visual'>
       <geometry>
         <box>
@@ -856,9 +857,9 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
         </box>
       </geometry>
     </visual>
-***
+```
     4.mesh는 디스크에서 파일 혹은 다른 모델로 부터 온다. 이번 예제에서 우리는 pionner2dx 모델로 부터 mesh를 사용할 것이다. visual 요소를 다음과 같이 바꿔라.(하지만 파일의 나머지 부분은 바꾸지 말고 그대로 유지하여라.)
-***
+```
     <visual name='visual'>
       <geometry>
         <mesh>
@@ -866,7 +867,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
         </mesh>
       </geometry>
     </visual>
-***
+```
     5. 위의 <mesh> 블록에 의해 기준이 되는 pionner2dx 모델을 가지고 있는지 모델 데이터베이스를 확인하여라.
     ls -l ~/.gazebo/models/pioneer2dx/meshes/chassis.dae
     만약 mesh파일이 존재 하지 않는 다면 모델 파일을 다운로드 한다.
@@ -875,7 +876,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     6.가제보에서 My Robot 모델을 world에 드래그하여 놓는다. 샤시의 외관은 pioneer2dx와 같을 것이다.
     7. 샤시는 분명 우리 로봇에 비해 너무 크다. 그래서 우리는 외관을 줄일 필요가 있다.
     8. 스케일 팩터를 가지고 외관 크기를 조절 한다.
-***
+```
     <visual name='visual'>
       <geometry>
         <mesh>
@@ -886,7 +887,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
         </mesh>
       </geometry>
     </visual>
-***
+```
     9. 이번 외관은 또 너무 낮다.(z 방향으로) 위치를 지정하여 그것을 위로 약간 올리자.
 
 ## Add a Sensor to a Robot
@@ -904,7 +905,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     cd ~/.gazebo/models/my_robot
     2. model.sdf 파일을 열어라.
     3. 파일의 마지막 근처 </model> tag에 다음을 추가하여라.
-***
+```
     <include>
       <uri>model://hokuyo</uri>
       <pose>0.2 0 0.2 0 0 0</pose>
@@ -913,14 +914,14 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
       <child>hokuyo::link</child>
       <parent>chassis</parent>
     </joint>
-***
+```
 `<include> 블락은 가제보에게 모델을 찾고 그것을 부모 모델에 주어진 <pose>의 상태적인 위치에 삽입 하라고 알려준다. 이번 경우에는 우리는 hokuyo 레이저를 로봇의 앞쪽 위에 위치시킨다. <uri> 블락은 가제보에게 그것의 모델 데이터베이스 내에서 어디에서 모델을 찾을지를 알려준다. 새로운 <joint>는 로봇의 샤시위에 삽입된 hokuyo 레이저를 연결 시킨다. joint는 레이저가 움직이지 않도록 fixed 이다. joint 안에 <child> 이름은 hokuyo 모델의 SDF로 부터 정의된다. SDF는 다음과 같이 시작한다.`
-***
+```
     <?xml version="1.0" ?>
     <sdf version="1.4">
       <model name="hokuyo">
         <link name="link">
-***
+```
 `hokuyo 모델이 삽입될 때 hokyuo의 링크들은 그들의 모델 이름으로 네임스페이스 된다. 모델의 이름이 hokuyo인 경우 hokuyo 모델내에 각 링크는 hokuyo::가 앞에 붙는다.`
 
     4. 이제 가제보를 시작하자 그리고 GUI의 Insert 탭을 사용하여 시뮬레이션에 로봇을 추가하여라. 만약 hokuyo 모델이 없다면 모델을 내려 받아야 한다.
