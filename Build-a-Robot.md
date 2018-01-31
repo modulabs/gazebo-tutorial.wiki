@@ -983,7 +983,7 @@ Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한�
   </description>
 </model>
 ```
-```{.xml}
+```xml
 <?xml version="1.0"?>
 <sdf version="1.4">
     <model name="simple_gripper">
@@ -1249,7 +1249,7 @@ gazebo ~/simple_gripper_tutorial/gripper.world
 붙이는 geometry 설명
 
 hokuyo 부분 설명
-```xml
+```
 cd ~/.gazebo/models
 wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
 ```
