@@ -1,4 +1,4 @@
-# Model structure and requirement
+## Model structure and requirement
 > 1.Overview
 
 가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
@@ -198,7 +198,7 @@ Bitbucket의 당신의 분기에 변화된 것들을 Commit 하고 Push 해라. 
     5. 당신의 다른 옵션들에 만족 할 때 Creat pull request를 클릭한다.
     6. OSRF는 당신의 pull request를 리뷰할 것이고 모델의 데이터베이스에 당신의 수정사항들을 합칠 것이다.
 
-# Make a model
+## Make a model
 
 > 1. Overview
 
@@ -316,7 +316,7 @@ Step 3: Add to the model SDF file
     6. 필요하다면 모든 joint를 추가해라.
     7. 필요하다면 모든 plugin을 추가해라.
 
-# Make a Mobile Robot
+## Make a Mobile Robot
 
 > 1. Overview
 
@@ -774,7 +774,7 @@ Step 3: Add to the model SDF file
 
     11. 축하합니다. 당신은 이제 기본적인 모바일 로봇을 가졌습니다.
 
-# Import Meshes
+## Import Meshes
 
 이번 튜토리얼은 가제보에 3D mesh를 불러오는 방법을 설명한다.
 
@@ -832,7 +832,7 @@ gazebo my_mesh.world
 
 당신은 duck.dae, duck.png mesh 파일들을 이용 할 수 있다. 이것들을 world파일로서 같은 폴더에 함께 나두어라. duck mesh는 위쪽 방향을 y축으로 정의해 놓았기 때문에 당신은 그것을 위쪽 방향으로 보이기 위해서는 sdf에서 회전을 주어야 한다.
 
-# Attach Meshes
+## Attach Meshes
 
 > 1. Overview
 
@@ -889,7 +889,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
 ***
     9. 이번 외관은 또 너무 낮다.(z 방향으로) 위치를 지정하여 그것을 위로 약간 올리자.
 
-# Add a Sensor to a Robot
+## Add a Sensor to a Robot
 
 > 1. Overview
 
@@ -928,7 +928,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
     일단 가제보가 실행되었다면 당신은 레이저가 붙은 로봇을 볼 수 있다.
 
-# Make a Simple Gripper
+## Make a Simple Gripper
 
 Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 여기에 모델 파일들이 관리된다.
 ([Model Database documentation](http://gazebosim.org/tutorials?tut=model_structure&cat=build_robot)과 [SDF](http://sdformat.org/spec)를 참조)
@@ -1253,39 +1253,39 @@ hokuyo 부분 설명
 cd ~/.gazebo/models
 wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
 ```
-# Nested model
+## Nested model
 
-# Model Editor
+## Model Editor
 모델 에디터
 실습해볼 것. link, joint 관계 등.
 save
 existing model도 편집할 수 있음.
 
-# Animated Box
+## Animated Box
 가제보 플러그인을 이용해서 box를 움직이는 animation
 플러그인 때 자세히 다루고 여기서는 한번 실행해보는 단계임
 
 export plugin 부분 설명
 
-# Make an animated model(actor)
+## Make an animated model(actor)
 가제보 8.0부터 지원되므로 생략. 내용만 요약.
 
-# Inertial parameters of triangle meshes
-## Overview
+## Inertial parameters of triangle meshes
+### Overview
 정밀한 시뮬레이션 결과를 얻기 위해서는 물리적으로 그럴 듯한 inertial 파라미터가 필요하다. mass, center of mass location, moment of inertia가 정확해야 그에 맞는 물리적인 결과가 나온다.
 
 보통은 비쥬얼한 볼륨을 그리기는 쉬워도 mass 등을 산정하기는 어렵다. 그래서 보통 캐드 프로그램에 geometry를 생성한 다음에 material의 밀도를 할당해서 그에 맞는 inertial 파라미터를 뽑아낸다. 상용 캐드 툴로는 SolidWorks 등이 있는데 그것은 이 [질문](https://answers.ros.org/question/30539/choosing-the-right-coefficients-for-gazebo-simulation/)을 참조하고 여기서는 무료 툴인 MeshLab을 이용해서 inertial 파라미터를 뽑아내는 방법을 알아보자.
 
-## Summary of inertial parameters
-### Mass
-### Center of Mass
-### Moment of Inertia Matrix
+### Summary of inertial parameters
+#### Mass
+#### Center of Mass
+#### Moment of Inertia Matrix
 
-## Preparation
-### Installing MeshLab
+### Preparation
+#### Installing MeshLab
 dae, stl 지원
 
-## URDF 또는 SDF로 옮기기
+### URDF 또는 SDF로 옮기기
 결국 수기로 옮김;;
 
-# Visibility layers
+## Visibility layers
