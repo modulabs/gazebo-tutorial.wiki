@@ -968,7 +968,7 @@ Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 �
 world에서 ground_plane, sun, my_gripper 모델을 불러들이고 있다. 참고로 'model://' 다음에 오는 이름은 *.sdf 파일 <name> 탭에 오는 이름이다.
 
 먼저 모델 파일 생성을 위해서 ~/.gazebo/models에 해당 디렉토리를 생성한다.
-```
+```bash
 mkdir -p ~/.gazebo/models/my_gripper
 cd ~/.gazebo/models/my_gripper
 ```
@@ -1248,16 +1248,19 @@ Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한�
 model.config와 simple_gripper.sdf 파일에 대한 설명은 생략한다.
 
 다음으로 world 파일을 실행한다.
-```
+```bash
 gazebo ~/simple_gripper_tutorial/gripper.world
 ```
 설명한대로 ground_plane, simple_gripper 가 기본으로 Insert되어 있는 Gazebo 화면을 볼 수 있다.
+모델에 우클릭을 하고 "View->Joints"와 "View->Wireframe"을 선택해주면 조인트가 좌표계로 디스플레이 되는 것을 볼 수 있다.
+
+또한 모델의 조인트에 힘을 가해볼 수 있는데 오른쪽 가운데 표시된 핸들을 왼쪽으로 드래그 하면 Joints 탭이 생긴다. 그 다음 모델을 클릭해주면 Force, Position, Velocity 탭에서 각 조인트들에 힘이나 위치, 속도 등을 가해볼 수 있다.
 
 # Attach Gripper to Robot
 붙이는 geometry 설명
 
 hokuyo 부분 설명
-```
+```bash
 cd ~/.gazebo/models
 wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
 ```
