@@ -1468,12 +1468,16 @@ gzclient
 
 ### Summary of inertial parameters
 #### Mass
+물체의 무게를 말한다. kg이 기본 단위이다.
 #### Center of Mass
+링크 pose 좌표계로부터 질량 중심까지의 거리 x, y, z vector를 뜻한다.
 #### Moment of Inertia Matrix
+관성 모멘트는 '회전 성분의 질량'이라고 설명할 수 있다. 직선 운동에서 질량이 무거울 수록 처음에는 더 움직이지 않으려고 하다가 가속도가 붙어서 움직인 후에는 멈추기 더 어려운 것처럼 관성 모멘트가 클수록 정지 상태에서 회전시키기도 어렵고 속도가 붙은 상태에서는 멈추기 어렵다. 이에 대한 자세한 설명은 다음 [wikipedia](https://en.wikipedia.org/wiki/Moment_of_inertia)를, 형상에 대한 계산 테이블은 다음 [wikipedia](https://en.wikipedia.org/wiki/List_of_moments_of_inertia)를 참조한다.
 
 ### Preparation
 #### Installing MeshLab
-dae, stl 지원
+MeshLab은 inertial parameter를 계산해주는 무료 툴로서 dae, stl을 지원한다.
+설치는 [Download MeshLab](http://www.meshlab.net/#download)을 참조한다.
 
 ### URDF 또는 SDF로 옮기기
 결국 수기로 옮김;;
