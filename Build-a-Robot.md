@@ -109,7 +109,7 @@ Standard SDF 파일은 ruby code를 포함 할 수 있다. 이 옵션은 Embedde
 
 sdf.efr 파일의 예들은 gazebo_models repository에서 이용할 수 있고, 쉬운 ERB file은 flocking.world.erb이며 이는 단순한 루프를 사용한다. 
  
-# How to contribute a model
+## How to contribute a model
 
 > 1. Overview
 
@@ -935,7 +935,7 @@ Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 �
 
 이전처럼 Gazebo를 바로 실행해서 모델들을 Insert할 수 있지만 *.world 파일을 이용하면 처음부터 원하는 모델을을 Insert한 채로 Gazebo를 실행할 수 있다. 다음은 gripper.world 파일 예시다.
 
-***
+```{.xml}
 <?xml version="1.0"?>
   <sdf version="1.4">
     <world name="default">
@@ -956,7 +956,7 @@ Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 �
 
     </world>
   </sdf>
-***
+```
 world에서 ground_plane, sun, my_gripper 모델을 불러들이고 있다. 참고로 'model://' 다음에 오는 이름은 *.sdf 파일 <name> 탭에 오는 이름이다.
 
 먼저 모델 파일 생성을 위해서 ~/.gazebo/models에 해당 디렉토리를 생성한다.
@@ -965,7 +965,7 @@ mkdir -p ~/.gazebo/models/my_gripper
 cd ~/.gazebo/models/my_gripper
 ```
 Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한다. (model.config 파일은 이름을 임의로 지을 수 없다!)
-***
+```{.xml}
 <?xml version="1.0"?>
 
 <model>
@@ -982,8 +982,8 @@ Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한�
     My awesome robot.
   </description>
 </model>
-***
-***
+```
+```{.xml}
 <?xml version="1.0"?>
 <sdf version="1.4">
     <model name="simple_gripper">
@@ -1236,7 +1236,7 @@ Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한�
         </joint>
     </model>
 </sdf>
-***
+```
 model.config와 simple_gripper.sdf 파일에 대한 설명은 생략한다.
 
 다음으로 world 파일을 실행한다.
@@ -1249,7 +1249,7 @@ gazebo ~/simple_gripper_tutorial/gripper.world
 붙이는 geometry 설명
 
 hokuyo 부분 설명
-```
+```{.xml}
 cd ~/.gazebo/models
 wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
 ```
