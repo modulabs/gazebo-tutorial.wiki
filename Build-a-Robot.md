@@ -1249,7 +1249,7 @@ gazebo ~/simple_gripper_tutorial/gripper.world
 붙이는 geometry 설명
 
 hokuyo 부분 설명
-```{.xml}
+```xml
 cd ~/.gazebo/models
 wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/hokuyo/
 ```
