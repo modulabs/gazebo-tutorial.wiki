@@ -897,6 +897,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
 > 1. Overview
 
 전제조건: Attach a Mesh as Visual
+
 이번 튜토리얼은 어떻게 유저가 가제보 모델 데이터베이스내의 모델들로 부터 합성 모델들을 만들 수 있는지에 대해 설명한다. 이때 합성 모델의 다른 요소들을 연결하기 위해 <include> tag와 <joint>를 이용한다.
 
 > 2. Adding a Laser
