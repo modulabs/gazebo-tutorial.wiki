@@ -50,7 +50,7 @@
 Note: database.config 파일은 오직 online repositories를 위해 필요하다. 사용자의 local 컴퓨터에 전체 모델의 폴더는 database.config 파일을 필요로 하지 않는다.
 
 database.config의 포맷은 아래와 같다.
-```
+```xml
     <?xml version='1.0'?>
     <database>
       <name>name_of_this_database</name>
@@ -70,7 +70,7 @@ database.config의 포맷은 아래와 같다.
 각 모델은 반드시 모델의 대한 메타 정보를 포함하는 root 폴더내에 model.config 파일을 포함해야 한다.
 
 model.config의 포맷은 아래와 같다.
-```
+```xml
     <?xml version="1.0"?>
 
     <model>
@@ -137,7 +137,7 @@ gazebo_models 폴더 아래 당신의 모델의 폴더를 만들어라. 이번 �
 model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정보를 제공한다. 이 정보는 모델의 저자 그리고 모델의 텍스트 설명이다.
 
 샘플의 model.confg는 아래와 같다.
-```
+```xml
     <?xml version="1.0"?>
     <model>
       <name>Wedge juggler</name>
@@ -155,7 +155,7 @@ model.config 파일은 적절한 SDF 파일을 선택하기 위해 필요한 정
     </model>
 ```
 이 model.config 파일은 시뮬레이터의 모델의 정의(visual, inertial, kinematics, geometric properites...)를 타나낸다. 모델의 정의들은 model.sdf에 있고 SDF standard 1.5를 따른다. 당신 모델의 다양한 버전들을 정의하는 것이 가능하다. 이것은 만약 당신이 당신의 모델이 다른 버전의 가제보에 사용될때 유용하다. 예를 들어 우리는 이제 세가지의 다른 SDF버전을 제공하도록 위의 파일의 내용을 바꿀 것이다.
-```
+```xml
     <?xml version="1.0"?>
     <model>
       <name>Wedge juggler</name>
@@ -263,7 +263,7 @@ box.sdf 모델 파일을 생성해라.
 `gedit box.sdf`
 
 box.sdf 파일에 다음의 내용을 복사해라.
-```
+```xml
     <?xml version='1.0'?>
     <sdf version="1.4">
     <model name="my_model">
@@ -327,11 +327,15 @@ Step 3: Add to the model SDF file
 당신은 당신의 모델을 생성할 것 이다. 당신의 모델은 가제보 모델 데이터베이스 폴더 구조에 따른 포맷의 규칙을 따라야 한다.
 
     1. 모델 폴더를 생성해라.
-    mkdir -p ~/.gazebo/models/my_robot
-    2. 모델 config 파일을 생성해라.
-    gedit ~/.gazebo/models/my_robot/model.config
-    3. 다음의 내용을 복사해라.
 ```
+    mkdir -p ~/.gazebo/models/my_robot
+```
+    2. 모델 config 파일을 생성해라.
+```
+    gedit ~/.gazebo/models/my_robot/model.config
+```
+    3. 다음의 내용을 복사해라.
+```xml
     <?xml version="1.0"?>
      <model>
       <name>My Robot</name>
@@ -351,7 +355,7 @@ Step 3: Add to the model SDF file
     4. model.sdf 파일을 생성해라.
     gedit ~/.gazebo/models/my_robot/model.sdf
     5. 다음의 내용을 복사해라.
-```
+```xml
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -365,7 +369,7 @@ Step 3: Add to the model SDF file
 간단히 시작하고 step들에서 모델을 생성하는 것은 중요하다. 첫 step에서 모델의 간단한 형태의 레이아웃이다. 이것을 하기위해 우리의 모델은 static이 될 것이고 이것의 의미는 물리엔진에 영향을 받지 않는 다는 것이다. 모델이 한 장소에서 머물러 있을 수 있게 되고 이것은 우리가 모든 요소들을 적절히 정렬할 수 있도록 해준다.
 
     1. <static>true<statc>을 model.sdf 파일에 추가하므로 모델이 static하게 한다.
-```
+```xml
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -377,7 +381,7 @@ Step 3: Add to the model SDF file
 ```
 
     2. model.sdf 파일을 수정하여 사각형 베이스를 추가한다.
-```
+```xml
     <?xml version='1.0'?>
       <sdf version='1.4'>
         <model name="my_robot">
@@ -414,7 +418,7 @@ Step 3: Add to the model SDF file
     당신은 흰색 박스가 지면에서 1미터 정도 떠있는 것을 볼 수 있다.
 
     4. 이제 우리는 바퀴를 로봇에 추가 할 것이다. 바퀴는 마찰을 가지지 않는 구이다. 이런 종류의 바퀴가 조인트를 가지는 바퀴를 추가하는 것보다 낫다. 왜냐하면 이것은 물리엔진에서 더 적은 구속 조건을 가지기 때문이다.
-```
+```xml
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -473,7 +477,7 @@ Step 3: Add to the model SDF file
 당신의 모델이 로봇의 끝에 바퀴가 나타나는지 시험해봐라. 당신은 가제보를 다시 시작 할 필요가 없다. 당신의 수정된 모델을 가제보에 삽입할 때 매번 디스크로 부터 재로드 하기 때문이다. 
 
     5.이제 왼쪽 바퀴를 추가 해보자 다음과 같이 model.sdf파일을 수정해라.
-```
+```xml
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -552,7 +556,7 @@ Step 3: Add to the model SDF file
     다시 Gazebo를 실행 시키고 당신의 로봇 모델을 삽입시켜라. 정확한 위치에 바퀴가 나타나는지 확인해라.
 
     6.우리는 왼쪽 바퀴를 복사 함으로써 오른쪽 바퀴를 만들 수 있다 그리고 바퀴 링크위 우치를 조정 할 수 있다.
-```
+```xml
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -650,7 +654,7 @@ Step 3: Add to the model SDF file
     현시점까지 로봇은 하나의 샤시에 하나의 구 바퀴와 두개의 휠바퀴를 가진 로봇이다.
 
     7. <static>을 false로 셋팅하여 모델을 dynamic하게 만든다. 왼쪽, 오른쪽 휠 바퀴에 hinge 조인트를 추가한다.
-```
+```xml
     <?xml version='1.0'?>
     <sdf version='1.4'>
       <model name="my_robot">
@@ -802,7 +806,7 @@ Step 3: Add to the model SDF file
 > 3. Test the Mesh
 
 mesh를 테스트하는 가장 쉬운 방법은 단순한 world 파일 my_mesh.world을 만드는 것이다. 이 파일은 mesh를 로드 한다. my_mesh.dae를 실제 mesh의 파일 이름으로 대체 해라.
-```
+```xml
     <?xml version="1.0"?>
     <sdf version="1.4">
       <world name="default">
@@ -851,7 +855,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     2. model.sdf 파일을 열어라.
     gedit ~/.gazebo/models/my_robot/model.sdf
     3.우리는 샤시에 mesh를 추가 할 것이다. name=visual을 가진 visual을 찾아라. 이것은 다음과 같다.
-```
+```xml
     <visual name='visual'>
       <geometry>
         <box>
@@ -861,7 +865,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     </visual>
 ```
     4.mesh는 디스크에서 파일 혹은 다른 모델로 부터 온다. 이번 예제에서 우리는 pionner2dx 모델로 부터 mesh를 사용할 것이다. visual 요소를 다음과 같이 바꿔라.(하지만 파일의 나머지 부분은 바꾸지 말고 그대로 유지하여라.)
-```
+```xml
     <visual name='visual'>
       <geometry>
         <mesh>
@@ -878,7 +882,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     6.가제보에서 My Robot 모델을 world에 드래그하여 놓는다. 샤시의 외관은 pioneer2dx와 같을 것이다.
     7. 샤시는 분명 우리 로봇에 비해 너무 크다. 그래서 우리는 외관을 줄일 필요가 있다.
     8. 스케일 팩터를 가지고 외관 크기를 조절 한다.
-```
+```xml
     <visual name='visual'>
       <geometry>
         <mesh>
@@ -908,7 +912,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     cd ~/.gazebo/models/my_robot
     2. model.sdf 파일을 열어라.
     3. 파일의 마지막 근처 </model> tag에 다음을 추가하여라.
-```
+```xml
     <include>
       <uri>model://hokuyo</uri>
       <pose>0.2 0 0.2 0 0 0</pose>
@@ -919,7 +923,7 @@ mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성�
     </joint>
 ```
 `<include> 블락은 가제보에게 모델을 찾고 그것을 부모 모델에 주어진 <pose>의 상태적인 위치에 삽입 하라고 알려준다. 이번 경우에는 우리는 hokuyo 레이저를 로봇의 앞쪽 위에 위치시킨다. <uri> 블락은 가제보에게 그것의 모델 데이터베이스 내에서 어디에서 모델을 찾을지를 알려준다. 새로운 <joint>는 로봇의 샤시위에 삽입된 hokuyo 레이저를 연결 시킨다. joint는 레이저가 움직이지 않도록 fixed 이다. joint 안에 <child> 이름은 hokuyo 모델의 SDF로 부터 정의된다. SDF는 다음과 같이 시작한다.`
-```
+```xml
     <?xml version="1.0" ?>
     <sdf version="1.4">
       <model name="hokuyo">
@@ -939,7 +943,7 @@ Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 �
 
 이전처럼 Gazebo를 바로 실행해서 모델들을 Insert할 수 있지만 *.world 파일을 이용하면 처음부터 원하는 모델을을 Insert한 채로 Gazebo를 실행할 수 있다. 다음은 gripper.world 파일 예시다.
 
-```{.xml}
+```xml
 <?xml version="1.0"?>
   <sdf version="1.4">
     <world name="default">
@@ -969,7 +973,7 @@ mkdir -p ~/.gazebo/models/my_gripper
 cd ~/.gazebo/models/my_gripper
 ```
 Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한다. (model.config 파일은 이름을 임의로 지을 수 없다!)
-```{.xml}
+```xml
 <?xml version="1.0"?>
 
 <model>
