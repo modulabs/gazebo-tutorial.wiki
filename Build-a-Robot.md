@@ -1320,7 +1320,7 @@ model.config 파일은 기존과 비슷하게 생성한다.
     </model>
 </sdf>
 ```
-이 때, 유의할 점은 각 노드에 삽입되는 모델 이름인데 <include> <uri> 노드에 'model://~' 부분은 각 모델 디렉토리 이름을, <joint>에 링크로 들어가는 이름은 *.sdf 파일에 기재된 모델 이름이다. 모델 간의 관계는 <include><pos> 관계로 static하게 결정되고 <joint> 노드에서는 child, parent가 어떤 링크인지만 기재된다.
+이 때, 유의할 점은 각 노드에 삽입되는 모델 이름인데 include, uri 노드에 'model://~' 부분은 각 모델 디렉토리 이름을, joint 노드에 링크로 들어가는 이름은 *.sdf 파일에 기재된 모델 이름이다. 모델 간의 관계는 include, pos 노드에 static하게 기술되고 <joint> 노드에서는 child, parent가 어떤 링크인지만 기재된다.
 
 참고로, gripper palm에 hokuyo 센서도 부착하였는데, 원래는 hokuyo 모델은 없으면 자동으로 download가 되지만 자동으로 잘 되지 않을 때는 수동으로 받아야 한다.
 ```bash
@@ -1329,19 +1329,133 @@ wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.o
 ```
 
 ## Nested model
+SDF 1.5부터는 model 파일 안에 직접 텍스트로 model 파일을 삽입할 수도 있다. 하나의 model SDE 파일 안에 또 model이 들어간 것을 Nested model이라고 한다. 그 모델과 모델 사이에 조인트도 한 파일에서 기술할 수 있다. 다음은 간단한 예제이다.
+```xml
+<sdf version="1.6">
+  <model name="model_00">
+    <pose>0 0 0.5 0 0 0</pose>
+    <link name="link_00">
+      <pose>0.0 0 0 0 0 0</pose>
+      <collision name="collision_00">
+        <geometry>
+          <sphere>
+            <radius>0.5</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name="visual_00">
+        <geometry>
+          <sphere>
+            <radius>0.5</radius>
+          </sphere>
+        </geometry>
+      </visual>
+    </link>
 
+    <model name="model_01">
+      <pose>1.0 0 0.0 0 0 0</pose>
+      <link name="link_01">
+        <pose>0.25 0 0.0 0 0 0</pose>
+        <collision name="collision_01">
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_01">
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="joint_00" type="revolute">
+        <parent>link_00</parent>
+        <child>model_01::link_01</child>
+        <pose>0.0 0.0 0.0 0.0 0.0 0.0</pose>
+        <axis>
+          <xyz>1.0 0.0 0.0</xyz>
+        </axis>
+      </joint>
+    </model>
+  </model>
+</sdf>
+```
 
 ## Model Editor
-모델 에디터
-실습해볼 것. link, joint 관계 등.
-save
-existing model도 편집할 수 있음.
+모델 에디터는 지금까지 텍스트로만 만들었던 모델 파일들을 gui로 손쉽게 만들 수 있는 툴이다.
+
+먼저 가제보를 실행하고
+```bash
+$ gazebo
+```
+Edit 메뉴에서 Model Editor를 실행하거나 단축키 Ctrl+M으로 Model Editor를 열 수 있다. Model Editor는 직관적으로 되어 있어서 직육면체, 구, 실린더 등을 삽입할 수 있다.
+
+그리고 각 모델들을 우클릭하여 Link Inpector를 실행하면 Link를 편집할 수 있다. 앞에서 텍스트 파일로 모델을 생성할 때처럼 static으로 해놓고 링크들을 배치하면서 편집할 수 있다. 순서는 먼저 Link Pose를 맞추고 Inertial, Visual, Collision Pose와 파라미터들을 설정한다.
+
+Joint는 상단 툴바에서 joint icon을 클릭해서 타입과 child, parent link를 설정할 수 있다.
+
+모델 편집 후에 모델을 저장하면 기본적으로 ~/model_editor_models 디렉토리에 모델 파일이 생성되면 이 또한 가제보에서 기본으로 참조하는 디렉토리이다.
+
+기존 모델도 불러와서 추가로 편집할 수 있다. Simple Arm 모델을 불러서 한번 편집해 본다.
+```bash
+cd ~/.gazebo/models
+wget -q -R *index.html*,*.tar.gz --no-parent -r -x -nH http://models.gazebosim.org/simple_arm/
+gazebo
+```
 
 ## Animated Box
-가제보 플러그인을 이용해서 box를 움직이는 animation
-플러그인 때 자세히 다루고 여기서는 한번 실행해보는 단계임
+가제보 플러그인을 이용해서 box를 움직이는 animation을 생성해보자. 플러그인은 가제보에 추가로 사용자 코딩을 할 수 있게 해주는 것으로서 예를 들어 박스를 생성하고 이것의 궤적을 코드 레벨에서 만들어 볼 수 있다.
 
-export plugin 부분 설명
+추후에 플러그인 코드에 대해서는 자세히 다루고 여기서는 그런 플러그인을 한번 실행해보자.
+
+working 디렉토리를 하나 생성하자.
+```bash
+mkdir animatedbox
+cd animatedbox
+```
+plugin 코드를 다운받는다.
+```bash
+wget http://bitbucket.org/osrf/gazebo/raw/gazebo8/examples/stand_alone/animated_box/animated_box.cc
+wget http://bitbucket.org/osrf/gazebo/raw/gazebo8/examples/stand_alone/animated_box/independent_listener.cc
+wget http://bitbucket.org/osrf/gazebo/raw/gazebo8/examples/stand_alone/animated_box/integrated_main.cc
+wget http://bitbucket.org/osrf/gazebo/raw/gazebo8/examples/stand_alone/animated_box/CMakeLists.txt
+wget http://bitbucket.org/osrf/gazebo/raw/gazebo8/examples/stand_alone/animated_box/animated_box.world
+```
+제공되는 cmake파일을 이용해서 빌드한다.
+```bash
+mkdir build
+cd build
+cmake ../
+make
+```
+build 디렉토리 안에 플러그인 실행 파일이 있으므로 GAZEBO_PLUGIN_PATH라는 환경변수에 이 경로를 인식시켜줘야 한다.
+```bash
+export GAZEBO_PLUGIN_PATH=$(pwd):$GAZEBO_PLUGIN_PATH
+```
+animated_box.world를 실행한다.
+```bash
+gazebo animated_box.world
+```
+다른 터미널에서 "gz topic" 명령어로 box pose를 수신할 수 있다.
+```bash
+gz topic -v /gazebo/animated_box_world/pose/info
+```
+사용자가 코딩한 independent_listener 를 실행시켜서 거기서도 pose를 수신할 수 있다.
+```bash
+cd ~/gazebo_animatedbox_tutorial
+gazebo animated_box.world & ./build/independent_listener
+```
+gazebo server(시뮬레이션 계산하는 부분)를 따로 실행시키고 client(gui로 보여주는 부분)를 따로 실행시킬 수도 있다.
+```bash
+cd ~/gazebo_animatedbox_tutorial
+./build/integrated_main animated_box.world
+```
+```bash
+gzclient
+```
 
 ## Make an animated model(actor)
 가제보 8.0부터 지원되므로 생략. 내용만 요약.
@@ -1365,3 +1479,21 @@ dae, stl 지원
 결국 수기로 옮김;;
 
 ## Visibility layers
+Gazebo 6부터는 visual에 레이어를 두어서 포토샵처럼 어떤 레이어를 보여줄 것인지 보여주지 않을 것인지 토글시킬 수 있다.
+
+### Assigning layers on SDF
+layer는 현재 0, 1, 2 등의 숫자로 설정할 수 있고 visual 노드 안에 meta, layer 노드를 두면 된다.
+```xml
+<visual name='visual_0'>
+  <meta>
+    <layer>0</layer>
+  </meta>
+  ...
+</visual>
+```
+
+### Visualizing layers
+gazebo에서 제공하는 예제 world를 실행해보면 Layer 탭에서 0, 1, 2로 생성되어 있고 check 해제를 하면 visual이 layer별로 사라지는 것을 확인할 수 있다.
+```bash
+gazebo worlds/shapes_layers.world
+```
