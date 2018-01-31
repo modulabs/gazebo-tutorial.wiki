@@ -827,6 +827,7 @@ mesh를 테스트하는 가장 쉬운 방법은 단순한 world 파일 my_mesh.w
     </sdf>
 ```
 그리고나서 파일이 있는 폴더에서 가제보를 시작해라.
+
 gazebo my_mesh.world
 
 > 4. Test Mesh
@@ -838,6 +839,7 @@ gazebo my_mesh.world
 > 1. Overview
 
 전제조건:Make a mobile robot
+
 mesh들은 모델을 시각적으로 그리고 센서에 대해서도 현실성을 부가할 수 있다. 이번 튜토리얼은 자신의 모델을 시뮬레이션에 어떻게 나타낼지 정의한 자신의 mesh들을 어떻게 사용할 수 있는지에 대해 설명한다.
 
 > 2. Attach a Mesh as Visual
