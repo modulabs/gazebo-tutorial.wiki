@@ -1478,7 +1478,12 @@ gzclient
 #### Installing MeshLab
 MeshLab은 inertial parameter를 계산해주는 무료 툴로서 dae, stl을 지원한다.
 설치는 [Download MeshLab](http://www.meshlab.net/#download)을 참조한다.
-
+```bash
+sudo apt-get install snap
+```
+```bash
+sudo snap install 
+```
 ### URDF 또는 SDF로 옮기기
 결국 수기로 옮김;;
 
