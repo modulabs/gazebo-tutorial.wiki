@@ -1557,7 +1557,7 @@ MeshLab은 inertial parameter를 계산해주는 무료 툴로서 dae, stl을 �
 ## Computing inertia of sphere
 View->Show Layer Dialog, Filters->Quality Measure and Computations->Compute Geometric Measures 를 실행하려고 했지만, 해당 메뉴가 존재하지 않음;;
 
-meshlab 보다는 무료 툴인 OnShape 등을 추천한다.
+meshlab 보다는 무료 툴인 OnShape 등을 추천한다. 하지만, Onshape는 stl은 지원하지만 dae파일은 지원하지 않는다. dae파일을 위해서는 대안을 찾아야 할 듯..
 
 ## URDF 또는 SDF로 옮기기
 해당 결과는 urdf, sdf 에 수기로 옮긴다. 자동으로 파일 만들어 주는 게 있으면 좋을 듯..
