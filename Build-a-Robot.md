@@ -1544,13 +1544,23 @@ gazebo server(시뮬레이션 계산하는 부분)를 따로 실행시키고 cli
 ### Installing MeshLab
 
 MeshLab은 inertial parameter를 계산해주는 무료 툴로서 dae, stl을 지원한다.
-설치는 [Download MeshLab](http://www.meshlab.net/#download)을 참조한다.
+홈페이지를 통해서 설치할 경우는 [MeshLab](http://www.meshlab.net/)을 참조한다.
+하지만, 이 경우 잘 안 되는 경우가 있었고 [LinuxHelp](https://www.linuxhelp.com/how-to-install-meshlab-in-ubuntu/)를 참고해서 설치하는 것이 가장 간단하다.
 
-    $ sudo apt-get install snap
-    $ sudo snap install
+    $ add-apt-repository ppa:zarquon42/meshlab
+    $ apt-get update
+    $ apt-get install meshlab
+
+설치가 끝나면 meshlab을 실행한다.
+    $ meshlab
+
+## Computing inertia of sphere
+View->Show Layer Dialog, Filters->Quality Measure and Computations->Compute Geometric Measures 를 실행하려고 했지만, 해당 메뉴가 존재하지 않음;;
+
+meshlab 보다는 무료 툴인 OnShape 등을 추천한다.
 
 ## URDF 또는 SDF로 옮기기
-결국 수기로 옮김;;
+해당 결과는 urdf, sdf 에 수기로 옮긴다. 자동으로 파일 만들어 주는 게 있으면 좋을 듯..
 
 # Visibility layers
 Gazebo 6부터는 visual에 레이어를 두어서 포토샵처럼 어떤 레이어를 보여줄 것인지 보여주지 않을 것인지 토글시킬 수 있다.
