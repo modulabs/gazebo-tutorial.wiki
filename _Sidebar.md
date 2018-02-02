@@ -7,7 +7,7 @@
 ### [Import Meshes](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Import-Meshes)
 ### [Attach Meshes](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Attach-Meshes)
 ### [Add a Sensor to Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Add-a-Sensor-to-a-Robot)
-### [Make a Simple Gripper]()
+### [Make a Simple Gripper](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make-a-Simple-Gripper)
 ### [Attach Gripper to Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Attach-Gripper-to-Robot)
 ### [Nested model](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Nested-model)
 ### [Model Editor](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Model-Editor)
