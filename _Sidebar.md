@@ -3,7 +3,7 @@
 ### [Model structure and requirements](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Model-structure-and-requirements)
 ### [How to contribute a model](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/How-to-contribute-a-model)
 ### [Make a model](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make-a-model)
-### [Make a Mobile Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make_a_Mobile_Robot)
+### [Make a Mobile Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make-a-Mobile-Robot)
 ### [Import Meshes](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Import-Meshes)
 ### [Attach Meshes](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Attach-Meshes)
 ### [Add a Sensor to Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Add-a-Sensor-to-a-Robot)
