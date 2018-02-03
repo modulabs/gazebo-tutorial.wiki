@@ -1,17 +1,18 @@
-# [Home](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki)
-## Build a Robot
-### [Model structure and requirements](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Model-structure-and-requirements)
-### [How to contribute a model](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/How-to-contribute-a-model)
-### [Make a model](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make-a-model)
-### [Make a Mobile Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make-a-Mobile-Robot)
-### [Import Meshes](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Import-Meshes)
-### [Attach Meshes](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Attach-Meshes)
-### [Add a Sensor to Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Add-a-Sensor-to-a-Robot)
-### [Make a Simple Gripper](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make-a-Simple-Gripper)
-### [Attach Gripper to Robot](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Attach-Gripper-to-Robot)
-### [Nested model](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Nested-model)
-### [Model Editor](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Model-Editor)
-### [Animated Box](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Animated-Box)
-### [Make an animated model(actor)](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Make-an-animated-model(actor))
-### [Inertial parameters of triangle meshes](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Inertial-parameters-of-triangle-meshes)
-### [Visibility layers](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Visibility-layers)
+### Table of Contents
+* [[Home]]
+* Build a Robot
+  * [[Model structure and requirements]]
+  * [[How to contribute a model]]
+  * [[Make a model]]
+  * [[Make a Mobile Robot]]
+  * [[Import Meshes]]
+  * [[Attach Meshes]]
+  * [[Add a Sensor to a Robot]]
+  * [[Make a Simple Gripper]]
+  * [[Attach Gripper to Robot]]
+  * [[Nested model]]
+  * [[Model Editor]]
+  * [[Animated Box]]
+  * [[Make an animated model(actor)]]
+  * [[Inertial parameters of triangle meshes]]
+  * [[Visibility layers]]
