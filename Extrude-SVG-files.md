@@ -1,10 +1,16 @@
 ## 1. Overview
 
+이 지침서는 2D로 되어있는 SVG 화일을 3D mesh로 만드는 절차를 설명합니다.
+SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니다.
+
+시작하기 전에 , 가제보의 Model Editor 사용법을 익힐필요가 있습니다.
+
+이 지짐서는 Inkscape 로 SVG 화일을 만들고 , 로봇에 조립하기위해 가제보로 import 하는 방법에 대해 보여줍니다.
+
 This tutorial describes the process of extruding SVG files, which are 2D images, to create 3D meshes for your models in Gazebo. It is sometimes easier to design part of a model in a program like Inkscape or Illustrator.
-
 Before starting, make sure you're familiar with the Model Editor.
-
 This tutorial will show you how to make a custom wheel as an .svg in Inkscape, and import it into Gazebo so that it can be attached to a robot.
+
 
 Using the Inkscape SVG editor
 
