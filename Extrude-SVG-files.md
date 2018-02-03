@@ -13,7 +13,8 @@ This tutorial will show you how to make a custom wheel as an .svg in Inkscape, a
 
 
 Using the Inkscape SVG editor
-https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape_logo.jpg
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape_logo.jpg)
 
 ## 2. The Model Database Repository
 
