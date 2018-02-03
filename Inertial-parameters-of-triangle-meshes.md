@@ -29,7 +29,13 @@ MeshLab은 inertial parameter를 계산해주는 무료 툴로서 dae, stl을 �
 ## Computing inertia of sphere
 View->Show Layer Dialog, Filters->Quality Measure and Computations->Compute Geometric Measures 를 실행하려고 했지만, 해당 메뉴가 존재하지 않음;;
 
-meshlab 보다는 무료 툴인 OnShape 등을 추천한다. 하지만, Onshape는 stl은 지원하지만 dae파일은 지원하지 않는다. dae파일을 위해서는 대안을 찾아야 할 듯..
+## OnShape를 이용한 Inertial 파라미터 추출
+OnShape는 무료 캐드 툴로서 웹브라으저에서 온라인으로 동작한다. 가입만 하면 저장 공간과 캐드 프로그램을 사용할 수 있다. OnShape에서 원하는 파트를 설계하고 어셈블리에서 파트를 불러온 후에 원하는 파트를 선택하면 오른쪽 하단에 저울 표시가 나타난다. 이것을 클릭하면 Inertial 파라미터가 나타난다. Reference 좌표계는 Inertial 좌표계를 기술할 기준 좌표계를 설정하는 것인데 설정하지 않으면 질량 중심에서 기술된다.
+
+![](https://cad.onshape.com/help/Content/Resources/Images/sketch-tools/Capture2.png)
+[[https://cad.onshape.com/help/Content/massprops-ps.htm]]
+
+하지만, Onshape는 stl은 지원하지만 dae파일은 지원하지 않는다. dae파일의 경우 대안이 필요함..
 
 ## URDF 또는 SDF로 옮기기
-해당 결과는 urdf, sdf 에 수기로 옮긴다. 자동으로 파일 만들어 주는 게 있으면 좋을 듯..
+해당 결과는 urdf, sdf 에 수기로 옮긴다. 자동으로 뽑아주는 프로그램이 있으면 좋을텐데 Solidworks에서 sdf 파일을 자동으로 뽑아줄 수 있다고 한다. 추후 내용 추가..
