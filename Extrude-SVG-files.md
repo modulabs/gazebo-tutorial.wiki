@@ -6,7 +6,7 @@ Before starting, make sure you're familiar with the Model Editor.
 
 This tutorial will show you how to make a custom wheel as an .svg in Inkscape, and import it into Gazebo so that it can be attached to a robot.
 
-Using the Inkscape SVG editor
+# Using the Inkscape SVG editor
 
 
 ## 2. The Model Database Repository
