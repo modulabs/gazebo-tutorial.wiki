@@ -1,6 +1,35 @@
-11111111111111111
-## 1. Overview
+편집중
 
+이 지침서는 static 과 dynamic object를 가진 world를 생성하는 과정을 설명합니다.
+
+## Terminology </br>
+  .world : 로봇과 ,빌딩,테이블등 오브젝트, 그리고 하늘,은은한 불빛, 물리적인 성질등을 가진 글로벌 파라메타를 묘사하는데 사용됩니다.
+  .static : SDF 화일내에서 <static>true</static>같이 마킹을 하면, 그 물체는 고정이 됩니다.  고정이 되면 성능이 향상이 됩니다.
+  .dynamic : SDF 화일내에서 <static>을 없애거나, false로 셋팅을 하면, 오브젝트는 관성이 적용이 됩니다.
+
+## Setup
+  1. 가제보를 설치합니다.
+  2. ground plane을 가진 world 를 실행합니다.
+```xml
+    $ gazebo
+```
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/build_world/files/empty_world.png)
+
+
+## Adding Objects
+가제보는 가제보에 오브젝트를 추가하는 2가지의 방법을 제공합니다.
+  1. 첫번쨰는 기본적인 형태를 만들어진 윈도우에 위치를 시키는것입니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/build_world/files/empty_world_simple_shapes_highlighted.png)
+
+  2. 2번째는 모델 데이터베이스 입니다. 왼쪽 코너의 Insert Tab으로 접근합니다.
+
+
+
+
+
+
+Terminology
 가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
 
 가제보의 모델들은 동역학, 기구학, 시각적 요소들의 물리적인 정보를 정의한다. 게다가 모델은 하나 혹은 그 이상의 플러그인들을 포함한다. 이런 플러그인들은 모델의 행동에 영향을 준다. 모델은 단순한 형태에서 복잡한 로봇까지 어떤 것들이나 표현 할 수 있다. 심지어 지면까지 모델이다.
