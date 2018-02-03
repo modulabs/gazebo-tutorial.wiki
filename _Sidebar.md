@@ -16,4 +16,5 @@
   * [[Make an animated model(actor)]]
   * [[Inertial parameters of triangle meshes]]
   * [[Visibility layers]]
+* Model Editor
   * [[Extrude SVG files]]
