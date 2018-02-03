@@ -7,21 +7,80 @@ SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니
 
 이 지짐서는 Inkscape 로 SVG 화일을 만들고 , 로봇에 조립하기위해 가제보로 import 하는 방법에 대해 보여줍니다.
 
-nkscape SVG editor 사용하기
+### Inkscape SVG editor 사용하기
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape_logo.jpg)
 
-## 2. The Model Database Repository
+SVG editor는 많이 있으나, 여기서는 open source Inkscape program을 사용합니다.
+[see installation instructions ](https://inkscape.org/en/download)
 
-모델의 데이터베이스는 https://bitbucket.org/osrf/gazebo_models 에서 찾을 수 있다.
+아래그림은 SVG 바퀴파일 입니다.
 
-    $ hg clone https://bitbucket.org/osrf/gazebo_models
+![This is the wheel SVG file used in this tutorial.](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/wheel.svg)
 
-## 3. Model Database Structure
+### 문서준비하기
 
-모델의 데이터베이스는 특정 폴더와 파일 구조에 따라야 한다. 모델 데이터베이스의 root는 각 모델에 대한 하나의 폴더와 모델 데이터베이스의 관련된 정보를 가진 database.config파일을 포함한다. 각 모델의 폴더는 모델에 관련된 meta data를 포함하는 model.config 파일을 가지고 있다. 모델의 폴더는 모델의 대한 SDF와 물질, 메시, 플러그인들을 포함한다.
+잉크스케이프를 시작합니다.
+이것은 빈 문서를 만들겁니다.
+먼저, 우리의 바퀴크기에 맞도록 문서크기를 변경하세요.
+File->Document properties menu, select the Page tab , 
+change the document size to a custom size of 100.0 x 100.0 mm.
 
-구조는 아래와 같다.(이번 예제에서 데이터베이스는 model_1이라 불리는 단 하나의 모델만 가진다)
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-page-tab.png)
+
+
+Then, in the same dialog, select the Grids tab, press the New button to create a custom grid. Then, check the Enabled, Visible, and Snap to visible grid lines only options. Change Spacing X and Spacing Y to be 10.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-grids-tab.png)
+
+아래그림과 같이 만들어졌어야 합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-blank.png)
+
+
+### Draw
+도형을 만들기 위해 여러가지 다른 툴(pen, text, stars and shapes, etc.)을 사용할수가 있습니다.
+이 예제에서는 , 원으로 만들었습니다(시프트 누르면 중심부터 원을 시작할수 있음)
+원들은 서로 합쳐질수가 있습니다.
+원의 경로가 닫히도록 해야합니다
+그리고 적당한 두께를 주세요
+
+Note: a stick figure or two circles that touch each other would not result in valid Gazebo models. The SVG paths must create an closed contour with holes, where the holes cannot touch the contour or other holes. Holes inside holes are treated as solid parts (and they can have holes, too).
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-simple-wheel.png)
+
+가제보는 단지 도형의 PATHS만을 IMPORT 합니다. 따라서 잉크스케이프에서 도형을 PATH로 변경해주어야 합니다.
+방법은  Select Select All from the Edit menu. Then select the Path -> Object to Path menu item 을 실행하면
+PATH로 변경이 됩니다.
+또한 가제보는 그룹핑을 지원치 않습니다. 도형을 그룹핑 하면 않됩니다.
+
+
+### 도형을 저장하세요
+가제보에서 사용할수있도록 저장은 SVG화일로 저장을 하세요~
+
+### 가제보 모델 만들기
+Model Editor 모드로 전환합니다.
+인서트 탭 선택 =>ADD 버튼을 클릭합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/add-custom-shape.png)
+
+브라우저 버튼을 이용해서, SVG 화일을 찾아서 Import 합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/import-link.png)
+
+익스투르드 화면(입체로 만들어주는 화면) 나옵니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/extrude-link.png)
+두께,해상도, 곡선을 구성하는 직선의 수 를 정한다.
+
+새로운 link가 생성이 되었습니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/custom-wheel.png)
+
+hellowheel이라는 이름으로 모델을 저장한다.<br/>
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/save-model.png)
+
+
 
     Database
         database.config : Meta data about the database. This is now populated automatically from CMakeLists.txt
