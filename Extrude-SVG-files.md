@@ -8,6 +8,7 @@ SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니
 이 지짐서는 Inkscape 로 SVG 화일을 만들고 , 로봇에 조립하기위해 가제보로 import 하는 방법에 대해 보여줍니다.
 
 nkscape SVG editor 사용하기
+
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape_logo.jpg)
 
 ## 2. The Model Database Repository
