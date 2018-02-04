@@ -1,117 +1,65 @@
-11111111111111111
-## 1. Overview
+# Introduction
 
-가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
+This tutorial will explain how to apply force and/or torque to models during simulation using the graphical user interface.
 
-가제보의 모델들은 동역학, 기구학, 시각적 요소들의 물리적인 정보를 정의한다. 게다가 모델은 하나 혹은 그 이상의 플러그인들을 포함한다. 이런 플러그인들은 모델의 행동에 영향을 준다. 모델은 단순한 형태에서 복잡한 로봇까지 어떤 것들이나 표현 할 수 있다. 심지어 지면까지 모델이다.
+# Applying force and torque examples
+Let's go through an example of applying force and torque to simple models. Open Gazebo and from the insert tab, insert a Simple Arm into the scene. Then, from the top toolbar, insert a box. Make sure the simulation is not paused.
 
-가제보는 시뮬레이션 내에 사용할 수 있는 모델을 저장하거나 유지하기 위해 데이터베이스에 의존한다. 모델 데이터베이스는 공동자원이다. 따라서 사용자가 만든 모델을 업로드하거나 유지해주기를 바란다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/insert_models.png)
 
-## 2. The Model Database Repository
+## Apply force to a link
+We want to apply force to a specific link in the Simple Arm model. On the World tree, right-click arm_wrist_lift and choose Apply Force/Torque. A dialog will pop up and you'll see a straight arrow and a curved arrow attach to the arm.
 
-모델의 데이터베이스는 https://bitbucket.org/osrf/gazebo_models 에서 찾을 수 있다.
+On the dialog, write 100 N on the Y field under Force and press Enter, the arm will start rotating slightly. The force was applied in the link's Y direction for a single time-step, which is in the order of milliseconds, thus the need for such a large force.
 
-    $ hg clone https://bitbucket.org/osrf/gazebo_models
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/apply_force.png)
 
-## 3. Model Database Structure
+## Apply torque to a link
+On Apply to link, select arm_elbow_pan, the arrows will move to this link. Under torque, write 100 Nm on the Z field and press Apply Torque a few times to see the arm rotate slightly.
 
-모델의 데이터베이스는 특정 폴더와 파일 구조에 따라야 한다. 모델 데이터베이스의 root는 각 모델에 대한 하나의 폴더와 모델 데이터베이스의 관련된 정보를 가진 database.config파일을 포함한다. 각 모델의 폴더는 모델에 관련된 meta data를 포함하는 model.config 파일을 가지고 있다. 모델의 폴더는 모델의 대한 SDF와 물질, 메시, 플러그인들을 포함한다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/apply_torque.png)
 
-구조는 아래와 같다.(이번 예제에서 데이터베이스는 model_1이라 불리는 단 하나의 모델만 가진다)
+## Apply force with an offset
+Now let's apply force to the box. Right-click the box in the scene and choose Apply Force/Torque. A new dialog will pop up.
 
-    Database
-        database.config : Meta data about the database. This is now populated automatically from CMakeLists.txt
-        model_1 : A directory for model_1
-            model.config : Meta-data about model_1
-            model.sdf : SDF description of the model
-            model.sdf.erb : Ruby embedded SDF model description
-            meshes : A directory for all COLLADA and STL files
-            materials : A directory which should only contain the textures and scripts subdirectories
-                textures : A directory for image files (jpg, png, etc).
-                scripts : A directory for OGRE material scripts
-            plugins: A directory for plugin source and header files
+Under Force, type 1000 N on the X field. Then under Application point, press the up arrow in the Y field until it reaches 1 m, you'll see the arrow moving as you do it. Press Enter a few times to and the box will rotate. Hold Enter to repeatedly apply the force and make the box spin faster.
 
-## 4. Plugins Directory
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/apply_force_offset.png)
 
-이 폴더는 선택적인 폴더이며 모델에 대한 모든 플러그인들을 포함한다.
+# The interface explained
+Note: If you apply force and/or torque while the simulation is paused, they will accumulate and be applied all at once when the simulation is unpaused.
 
-## 5. Meshes Directory
+## Force
+. X, Y, Z: Each field specifies how much force will be applied on that direction. The frame is fixed to the link.
 
-이 폴더는 선택적인 폴더이며 모델에 대한 COLLADA, STL 파일들을 포함한다.
+. Mag: The total magnitude of the force which will be applied, which is the Euclidean norm of the 3 forces above. Changing the magnitude changes the XYZ fields proportionally, maintaining the force direction.
 
-## 6. Material Directory
+. Clear: Pressing this button will zero the X, Y, Z and Mag fields.
 
-이 폴더는 선택적인 폴더이며 모델에 대한 texture, image, OGRE script들을 포함한다. Texture image들은 반드시 textures의 하위 폴더에 있어야하며, OGRE scripts 파일들은 scripts 폴더에 위치해야 한다.
+. Application point: By default, force is applied to the link's center of mass. Here you can edit the X, Y and Z fields to give the force an offset with respect to the link's origin expressed in the link's frame. Select Center of mass again to fill the XYZ fields with its coordinates.
 
-## 7. Database Config
+     Tip: Right-click the model and choose View -> Center of mass to see its position. You might want to also make the model transparent for that.
 
-모델 데이터베이스 root에 있는 database.config 파일이다. 이 파일은 모델에 대한 라이센스 정보, 데이터베이스의 이름, 유요한 모델의 리스트 정보를 포함한다.
+. Apply Force: Click this to apply only force for one time step. Keep in mind that time steps are in the order of milliseconds, so relatively large forces are needed in order to apply a significant impulse.
 
-Note: database.config 파일은 오직 online repositories를 위해 필요하다. 사용자의 local 컴퓨터에 전체 모델의 폴더는 database.config 파일을 필요로 하지 않는다.
+## Torque
+ . X, Y, Z: Each field specifies how much torque will be applied about that axis. The frame is fixed to the link.
 
-database.config의 포맷은 아래와 같다.
+ . Mag: The total magnitude of the torque which will be applied, which is the Euclidean norm of the 3 torques above. Changing the magnitude changes the XYZ fields proportionally, maintaining the torque direction.
 
-```xml
-    <?xml version='1.0'?>
-    <database>
-      <name>name_of_this_database</name>
-      <license>Creative Commons Attribution 3.0 Unported</license>
-      <models
-        <uri>file://model_directory</uri>
-      </models>
-    </database>
-```
+. Clear: Pressing this button will zero the X, Y, Z and Mag fields.
 
-| Tag  | Description  |
-| ----- | ----- |
-| \<name> | 데이터베이스의 이름, 이것은 GUI와 다른 툴에 의해 사용된다. |
-| \<license> | 데이터베이스 내에 있는 모델의 라이센스, <br/> 우리는 Creative Commons Atrribution 3.0 Unported 라이센스를 강력히 추천 |
-| \<model> | 데이터베이스 내의 모든 모델들의 URI들의 리스트 |
-| \<uri> | 모델에 대한 URI, file://model_directory_name |
+. Apply Torque: Click this to apply only torque for one time step. Keep in mind that time steps are in the order of milliseconds, so relatively large torques are needed in order to apply a significant angular impulse.
+
+   Note: Torque is always applied about the center of mass.
+
+## Apply All
+Force and torque are applied at the same time, i.e. apply a wrench. Hold enter or click it repeatedly to apply multiple times.
 
 
-## 8. Model Config
+## Rotation tool
+The arrows directions will always match the directions specified in the dialog. From the dialog, the direction can be changed by editing the numbers on the XYZ fields. From the scene, the direction can be changed by dragging the pink circles around the arrows.
 
-각 모델은 반드시 모델의 대한 메타 정보를 포함하는 root 폴더내에 model.config 파일을 포함해야 한다. model.config의 포맷은 아래와 같다.
-
-```xml
-    <?xml version="1.0"?>
-
-    <model>
-      <name>My Model Name</name>
-      <version>1.0</version>
-      <sdf version='1.5'>model.sdf</sdf>
-
-      <author>
-        <name>My name</name>
-        <email>name@email.address</email>
-      </author>
-
-      <description>
-        A description of the model
-      </description>
-    </model>
-```
-
-| Tag | Description |
-| --- | ----------- |
-| \<name> | 모델의 이름 |
-| \<version> | 모델의 버전을 필요로 한다. <br/> Note:이것은 모델이 사용하는 sdf의 버전이 아니라 model.sdf파일 내에 유지되는 정보이다. |
-| \<sdf> | 이 모델을 나타내는 SDF, URDF파일의 이름을 필요로 한다. version atrribute는 파일이 사용하는 SDF 버전이 무엇인지를 나타내며 URDF의 버전은 필요로 하지 않는다. 다양한 sdf 버전을 사용하기 위해 다양한 sdf 요소 또한 사용되어 질 수 있다. |
-| \<author> | 모델의 작가 이름을 필요로 하는 \<name>과 작가의 이메일을 필요로 하는 \<email>을 필요로 한다. |
-| \<description> | 모델이 무엇인지(robot, table, cup...), 플러그인이 무엇을 하는지(모델의 기능)를 포함해야 한다. |
-| \<depend> |  옵션이며 이 모델의 모든 의존성들이다. 이것은 보통 다른 모델들이다. |
-| \<model> | 옵션이며 \<uri>는 종속모델의 URI를 필요로 하며 \<version>은 모델의 버전을 필요로 한다. |
+  Tip: The pink circles are attached to the highlighted arrow. To rotate the other arrow, first click it to attach the circles to it and then drag them normally.
 
 
-## 9. Model SDF
-
-각 모델은 모델의 Simulator Description Format을 포함하는 model.sdf파일을 필요로 한다.
-SDF 관련 정보는 http://sdformat.org 에서 찾을 수 있다.
-
-
-## 10. Model SDF.ERB
-
-Standard SDF 파일은 ruby code를 포함 할 수 있다. 이 옵션은 Embedded ruby code templese를 사용하여 프로그램적으로 sdf 파일을 생성하는데 사용될 수 있다. ruby conversion은 수동으로 행해져야 한다.(erb model.sdf.erb > model.sdf) 그리고 최종적으로 model.sdf 파일은 model.sdf.efr와 함께 업로드 되어야 된다.
-
-sdf.efr 파일의 예들은 gazebo_models repository에서 이용할 수 있고, 쉬운 ERB file은 flocking.world.erb이며 이는 단순한 루프를 사용한다.
