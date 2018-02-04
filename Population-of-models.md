@@ -11,7 +11,7 @@
 For reference, check the SDF specification for a complete specification of the <population> tag and its parameters.
 
 # Creating an object population
-##Quick start
+## Quick start
   1. 이 지침서를 위해 디렉토리를 생성하는것으로 시작하세요
 ```
 mkdir ~/tutorial_model_population
