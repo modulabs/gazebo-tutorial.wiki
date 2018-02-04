@@ -12,6 +12,8 @@ sudo apt-get install libhdf5-dev
 ```
 ## Build Gazebo
 This HDF5 instrument tool requires building Gazebo from source, with the cmake parameter HDF5_INSTRUMENT [default False] as True. Learn how to build Gazebo from source
+
+```
 `cd ~/gazebo
 mkdir build
 cd build
