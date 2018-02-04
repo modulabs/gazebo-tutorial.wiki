@@ -1,4 +1,4 @@
-## 1. Overview
+# 1. Overview
 
 이 지침서는 2D로 되어있는 SVG 화일을 3D mesh로 만드는 절차를 설명합니다.
 SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니다.
@@ -7,7 +7,7 @@ SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니
 
 이 지짐서는 Inkscape 로 SVG 화일을 만들고 , 로봇에 조립하기위해 가제보로 import 하는 방법에 대해 보여줍니다.
 
-### Inkscape SVG editor 사용하기
+## Inkscape SVG editor 사용하기
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape_logo.jpg)
 
@@ -18,7 +18,7 @@ SVG editor는 많이 있으나, 여기서는 open source Inkscape program을 사
 
 ![This is the wheel SVG file used in this tutorial.](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/wheel.svg)
 
-### 문서준비하기
+## 문서준비하기
 
 잉크스케이프를 시작합니다.
 이것은 빈 문서를 만들겁니다.
@@ -38,7 +38,7 @@ Then, in the same dialog, select the Grids tab, press the New button to create a
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-blank.png)
 
 
-### Draw
+## Draw
 도형을 만들기 위해 여러가지 다른 툴(pen, text, stars and shapes, etc.)을 사용할수가 있습니다.
 이 예제에서는 , 원으로 만들었습니다(시프트 누르면 중심부터 원을 시작할수 있음)
 원들은 서로 합쳐질수가 있습니다.
@@ -55,10 +55,10 @@ PATH로 변경이 됩니다.
 또한 가제보는 그룹핑을 지원치 않습니다. 도형을 그룹핑 하면 않됩니다.
 
 
-### 도형을 저장하세요
+## 도형을 저장하세요
 가제보에서 사용할수있도록 저장은 SVG화일로 저장을 하세요~
 
-### 가제보 모델 만들기
+## 가제보 모델 만들기
 Model Editor 모드로 전환합니다.
 인서트 탭 선택 =>ADD 버튼을 클릭합니다.
 
