@@ -26,13 +26,16 @@ world에서 physics을 선택합니다.
 
   . The max step size specifies the time duration in seconds of each physics update step.
 
-gravity block : 중력가속도의 방향을 x,x,z로 지정을 합니다.
+**gravity block:**
+  중력가속도의 방향을 x,x,z로 지정을 합니다.
 
-In the solver block:
+**In the solver block:**
 
   .The iterations parameter specifies the number of iterations to use for iterative LCP solvers (used by ODE and bullet).
 
   .The SOR parameter stands for successive over-relaxation, which can be used to try to speed the convergence of the iterative method.
+
+**The constraints block : **
 
 The constraints block contains several parameters related to solving constraints:
 
