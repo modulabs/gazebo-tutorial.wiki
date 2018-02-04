@@ -1,4 +1,3 @@
-편집중
 
 이 지침서는 static 과 dynamic object를 가진 world를 생성하는 과정을 설명합니다.
 
