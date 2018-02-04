@@ -1,4 +1,4 @@
-# 1. Overview
+# Overview
 
 이 지침서는 2D로 되어있는 SVG 화일을 3D mesh로 만드는 절차를 설명합니다.
 SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니다.
