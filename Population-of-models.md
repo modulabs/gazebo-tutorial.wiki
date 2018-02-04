@@ -56,10 +56,11 @@ wget http://bitbucket.org/osrf/gazebo_tutorials/raw/default/model_population/fil
     </population>
 
   </world>
-</sdf>
+</sdf> 
+'''
 
 
-```
+
   3. 가제보를 실행합니다.
 ```
 gazebo can_population.world
