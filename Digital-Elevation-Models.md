@@ -1,5 +1,131 @@
 11111111111111111
-## 1. Overview
+# Overview
+디지털 고도 모델(DEM)은 지형표면에 대한 3D 표현입니다. 이 지형표면은 빌딩이나 초목들이 없는상태입니다.
+DEMS는 라이다,레이더,카메라같은 센서를 사용해서 만들어집니다.
+지형고도는 같은 고도를 이은 선으로 샘플링 됩니다.
+Wikipedia는 DEMS관련한 더 상세한것들을 얻기위한 소스입니다.
+The term DEM is just a generic denomination, not a specific format. In fact, the DEMs can be represented as a grid of elevations (raster) or as a vector-based triangular irregular network (TIN). Currently, Gazebo only supports raster data in the supported formats available in GDAL.
+
+DEMS를 가제보에서 사용하게된 동기는 실제의 지형에서 시물레이션을 할수있다는 점이다.
+구조나 농업에 있어서, 그들의 로봇이 실네의 지형에서 테스팅되는것에 관심이 있을것 입니다.
+
+# Bring DEM support to Gazebo
+DEM 화일을 사용하기 위해서는 GDAL 라이브러리를 설치해야 합니다.
+```
+$ sudo apt-get install gdal-bin libgdal-dev python-gdal
+```
+
+# DEM file and the definition into SDF format
+고도데이터를 제공하는 기관은 많이 있습니다.
+예를들어, Mount St.helens (80년대 화산폭발 전후)DEM 화일을 다운로드 받으세요
+이 화일들은 공개된 도메인이고,USGS에서 배포합니다.
+
+압축을 푸시고 이름을 "mtsthelens.dem" 로 하세요~
+```
+cd ~/Downloads
+wget https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/mtsthelens_before.zip
+unzip ~/Downloads/mtsthelens_before.zip -d /tmp
+mv /tmp/30.1.1.1282760.dem /tmp/mtsthelens.dem
+
+```
+보통, DEM 화일은 큰 해상도를 갖고있습니다.
+그래서 가제보로 다룰수 없습니다.
+그래서 DE화일의 해상도를 최적화 하기위한 좋은 방법이 있습니다.
+다음 명령어는 지형도를 129*129로 스케일링 합니다
+또한 media/dem 디렉토리로 복사를 합니다.
+
+```
+$ mkdir -p /tmp/media/dem/
+$ gdalwarp -ts 129 129 /tmp/mtsthelens.dem /tmp/media/dem/mtsthelens_129.dem
+```
+가제보안에서 DEM 화일은 Heightmap image를 로드하는 방법과 같은 방법으로 로드 됩니다.
+가제보는 이 화일이 평면 이미지 또는 DEM 화일임을 자동으로 감지합니다.
+volcano.world 화일을 생성합니다. 그리고 다음 콘텐츠로 복사합니다.
+당신이 원하는 곳으로 화일을 저장합니다. 예를 들어 in /tmp
+
+```
+<?xml version="1.0" ?>
+<sdf version="1.4">
+  <world name="default">
+    <!-- A global light source -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <model name="heightmap">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <heightmap>
+              <uri>file://media/dem/mtsthelens_129.dem</uri>
+              <size>150 150 50</size>
+              <pos>0 0 -685</pos>
+            </heightmap>
+          </geometry>
+        </collision>
+
+        <visual name="visual_abcedf">
+          <geometry>
+            <heightmap>
+              <texture>
+                <diffuse>file://media/materials/textures/dirt_diffusespecular.png</diffuse>
+                <normal>file://media/materials/textures/flat_normal.png</normal>
+                <size>1</size>
+              </texture>
+              <texture>
+                <diffuse>file://media/materials/textures/grass_diffusespecular.png</diffuse>
+                <normal>file://media/materials/textures/flat_normal.png</normal>
+                <size>1</size>
+              </texture>
+              <texture>
+                <diffuse>file://media/materials/textures/fungus_diffusespecular.png</diffuse>
+                <normal>file://media/materials/textures/flat_normal.png</normal>
+                <size>1</size>
+              </texture>
+              <blend>
+                <min_height>2</min_height>
+                <fade_dist>5</fade_dist>
+              </blend>
+              <blend>
+                <min_height>4</min_height>
+                <fade_dist>5</fade_dist>
+              </blend>
+              <uri>file://media/dem/mtsthelens_129.dem</uri>
+              <size>150 150 50</size>
+              <pos>0 0 -685</pos>
+            </heightmap>
+          </geometry>
+        </visual>
+
+      </link>
+    </model>
+
+  </world>
+</sdf>
+
+```
+The <heightmap><size> element in the code above tells Gazebo whether to load the DEM with the original dimensions (when <size> is not present) or to scale it (when <size> is present). In case you prefer to scale the DEM, the <size> element tells Gazebo the size in meters that the terrain will have in the simulation. If you want to maintain the correct aspect ratio, be sure to properly calculate its size in all three dimensions. In our example, the DEM will be scaled to a square of 150 x 150 meters and a height of 50 meters. The minimum elevation for this particular DEM file is 685 meters, so in the <pos> element, we translate the entire DEM in negative z direction so that it sits at z=0 in the world.
+
+
+ekdtlsdml DEM화일을 포함한 WORLD를 런칭하세요
+당신은 VOLCANO를 볼수있어야 합니다.
+우리의 경우에는 이 화일은 /tmp 디렉토리에 있습니다.
+
+```
+# Be sure of sourcing gazebo setup.sh in your own installation path
+$ source /usr/share/gazebo/setup.sh
+$ GAZEBO_RESOURCE_PATH="$GAZEBO_RESOURCE_PATH:/tmp" gazebo /tmp/volcano.world
+```
+화산폭발 이후에 DEM 화일도 동일한 방법으로 로드 해 보세요
+당신은 아래그림과 같은 heightmap을 가제보 안에서 얻을수 있어야 합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/gazebo_sthelens.png)
+
+# How do I get a DEM file of my region of interest?
+
+
+
 
 가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
 
