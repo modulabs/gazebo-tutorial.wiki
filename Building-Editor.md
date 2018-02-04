@@ -69,6 +69,31 @@ $ gazebo
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_windows_doors.png)
 
+    tip : feature 가 바닥평면 위에 있는것을 보는것이 어렵습니다. 당신은 이를 쉽게 하기 위해 바닥과 피쳐를 선택할수가 있습니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/view_floorplan.png)
+
+# Add stairs
+바닥우에 계단이 업습니다. 어디딘 삽입하게 됩니다.
+  1. 팔렛에서, staur를 선택합니다.
+  2. 당신이ㅣ 2d view로 마우스를 움직일때,  계단은 그것과 함께 움직입니다. 3d view도 같이 움직입니다.  
+  3. 당신의 계단을 위한 위치를 선택하세요, 그리고 위치를 잡기위해 클릭하세요~
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_stairs.png)
+
+# Add levels
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
