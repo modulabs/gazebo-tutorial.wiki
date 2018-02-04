@@ -1,117 +1,134 @@
-11111111111111111
-## 1. Overview
+# 1. Overview
+이 지침서는 당신이 SDF <population> tag 을 이용해서 어떻게 모델을 복제를 할수있지를 보여줍니다.
+복제는 고유의 모델모음으로 구성이 되어있습니다.
 
-가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
+모델복제는 다음의 파라메타를 정합니다.
+  1. 모델(예:테이블, 콜라병)
+  2. 복제를 원하는 오브젝트수
+  3. 오브젝트들이 배열될 형태와 디멘전(예:박스,실린더)
+  4. 복제 컨테이너의 위치와 방향
+  5. 콘테이너안에 오브젝트의 배포(예: 무작위,GRID)
+For reference, check the SDF specification for a complete specification of the <population> tag and its parameters.
 
-가제보의 모델들은 동역학, 기구학, 시각적 요소들의 물리적인 정보를 정의한다. 게다가 모델은 하나 혹은 그 이상의 플러그인들을 포함한다. 이런 플러그인들은 모델의 행동에 영향을 준다. 모델은 단순한 형태에서 복잡한 로봇까지 어떤 것들이나 표현 할 수 있다. 심지어 지면까지 모델이다.
+# Creating an object population
+##Quick start
+  1. 이 지침서를 위해 디렉토리를 생성하는것으로 시작하세요
+```
+mkdir ~/tutorial_model_population
+cd ~/tutorial_model_population
+```
+  2. 이화일을 현재의 디렉토리에 다운로드 하세요 : can_population.world 
+```
+wget http://bitbucket.org/osrf/gazebo_tutorials/raw/default/model_population/files/can_population.world
+```
+  다인은 이 WORLD FILE을 얻어야 합니다.
+``
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <world name="default">
 
-가제보는 시뮬레이션 내에 사용할 수 있는 모델을 저장하거나 유지하기 위해 데이터베이스에 의존한다. 모델 데이터베이스는 공동자원이다. 따라서 사용자가 만든 모델을 업로드하거나 유지해주기를 바란다.
+    <!-- A global light source -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
 
-## 2. The Model Database Repository
+    <!-- A ground plane -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
 
-모델의 데이터베이스는 https://bitbucket.org/osrf/gazebo_models 에서 찾을 수 있다.
+    <!-- Testing the automatic population of objects -->
+    <population name="can_population1">
+      <model name="can1">
+        <include>
+          <static>true</static>
+          <uri>model://coke_can</uri>
+        </include>
+      </model>
+      <pose>0 0 0 0 0 0</pose>
+      <box>
+        <size>2 2 0.01</size>
+      </box>
+      <model_count>10</model_count>
+      <distribution>
+        <type>random</type>
+      </distribution>
+    </population>
 
-    $ hg clone https://bitbucket.org/osrf/gazebo_models
+  </world>
+</sdf>
 
-## 3. Model Database Structure
 
-모델의 데이터베이스는 특정 폴더와 파일 구조에 따라야 한다. 모델 데이터베이스의 root는 각 모델에 대한 하나의 폴더와 모델 데이터베이스의 관련된 정보를 가진 database.config파일을 포함한다. 각 모델의 폴더는 모델에 관련된 meta data를 포함하는 model.config 파일을 가지고 있다. 모델의 폴더는 모델의 대한 SDF와 물질, 메시, 플러그인들을 포함한다.
+```
+  3. 가제보를 실행합니다.
+```
+gazebo can_population.world
+```
+당신은 소다캔의 복제품을 보게됩니다( 랜덤으로 위치되어 있는)
+이 캔들은 BOX 컨테이너 (2*2*2 미터)이내에 배열이 됩니다.
 
-구조는 아래와 같다.(이번 예제에서 데이터베이스는 model_1이라 불리는 단 하나의 모델만 가진다)
-
-    Database
-        database.config : Meta data about the database. This is now populated automatically from CMakeLists.txt
-        model_1 : A directory for model_1
-            model.config : Meta-data about model_1
-            model.sdf : SDF description of the model
-            model.sdf.erb : Ruby embedded SDF model description
-            meshes : A directory for all COLLADA and STL files
-            materials : A directory which should only contain the textures and scripts subdirectories
-                textures : A directory for image files (jpg, png, etc).
-                scripts : A directory for OGRE material scripts
-            plugins: A directory for plugin source and header files
-
-## 4. Plugins Directory
-
-이 폴더는 선택적인 폴더이며 모델에 대한 모든 플러그인들을 포함한다.
-
-## 5. Meshes Directory
-
-이 폴더는 선택적인 폴더이며 모델에 대한 COLLADA, STL 파일들을 포함한다.
-
-## 6. Material Directory
-
-이 폴더는 선택적인 폴더이며 모델에 대한 texture, image, OGRE script들을 포함한다. Texture image들은 반드시 textures의 하위 폴더에 있어야하며, OGRE scripts 파일들은 scripts 폴더에 위치해야 한다.
-
-## 7. Database Config
-
-모델 데이터베이스 root에 있는 database.config 파일이다. 이 파일은 모델에 대한 라이센스 정보, 데이터베이스의 이름, 유요한 모델의 리스트 정보를 포함한다.
-
-Note: database.config 파일은 오직 online repositories를 위해 필요하다. 사용자의 local 컴퓨터에 전체 모델의 폴더는 database.config 파일을 필요로 하지 않는다.
-
-database.config의 포맷은 아래와 같다.
-
-```xml
-    <?xml version='1.0'?>
-    <database>
-      <name>name_of_this_database</name>
-      <license>Creative Commons Attribution 3.0 Unported</license>
-      <models
-        <uri>file://model_directory</uri>
-      </models>
-    </database>
+#The world explained
+좀더 가봅시다. 다른 can_population.world 의 요소를 이해합니다.
+```
+    <population name="can_population1">
+      <model name="can1">
+        <include>
+          <static>true</static>
+          <uri>model://coke_can</uri>
+        </include>
+      </model>
 ```
 
-| Tag  | Description  |
-| ----- | ----- |
-| \<name> | 데이터베이스의 이름, 이것은 GUI와 다른 툴에 의해 사용된다. |
-| \<license> | 데이터베이스 내에 있는 모델의 라이센스, <br/> 우리는 Creative Commons Atrribution 3.0 Unported 라이센스를 강력히 추천 |
-| \<model> | 데이터베이스 내의 모든 모델들의 URI들의 리스트 |
-| \<uri> | 모델에 대한 URI, file://model_directory_name |
+이 정보에서 우리는 <population> tag.를 이용해서 어떻게 복제품의 spec이 정해지는지 알수있습니다.
+모든 복제품은 고유의 이름을 갖고있습니다.
+이것은 이름속성으로 특정지어집니다.
+복제태그 내에서, 당산은 model tag로 모델을 어떻게 선택하는지 알수있습니다.
+각 복제품의 요소는 유일한 이름으로 시물레이션으로 삽입이 됩니다
+이름은 _clone_i라는 이름으로 추가가 됨으로써 생성이 됩니다.
+i는 복제요소의 순번 입니다.당신은 복제된 모델의 리스트를 볼수있습니다
 
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/model_population/files/model_list_6-0.png)
 
-## 8. Model Config
-
-각 모델은 반드시 모델의 대한 메타 정보를 포함하는 root 폴더내에 model.config 파일을 포함해야 한다. model.config의 포맷은 아래와 같다.
-
-```xml
-    <?xml version="1.0"?>
-
-    <model>
-      <name>My Model Name</name>
-      <version>1.0</version>
-      <sdf version='1.5'>model.sdf</sdf>
-
-      <author>
-        <name>My name</name>
-        <email>name@email.address</email>
-      </author>
-
-      <description>
-        A description of the model
-      </description>
-    </model>
+가장 일반적인 복제 타입은 에니메이션이 않되는 오브젝트로 구성됩니다. 예를들면 나무,바위,빌딩등.
+ We recommend you use the <population> tag for static models, and exclude mobile entities, such as robots, which often require more precise placement and are fewer in number.
 ```
+<pose>0 0 0 0 0 0</pose>
+<box>
+   <size>2 2 0.01</size>
+</box>
+```
+위의 코드의 블럭은 지역을 특정화합니다, 그 직억은 오브젝트가 위치할 지역입니다.
+이번 경우에서는, 모든 오브제그는 3d기초 박스(2 x 2 x 0.01 m, centered at (0, 0, 0) with orientation (0, 0, 0))에 복제되었습니다
+ As an alternative to <box>, a <cylinder> region is also allowed by specifying its radius and length. (Check out the SDF specification for a full description of the <cylinder> parameters.) The <pose> element sets the reference frame of the population's region.
+```
+ <model_count>10</model_count>
 
-| Tag | Description |
-| --- | ----------- |
-| \<name> | 모델의 이름 |
-| \<version> | 모델의 버전을 필요로 한다. <br/> Note:이것은 모델이 사용하는 sdf의 버전이 아니라 model.sdf파일 내에 유지되는 정보이다. |
-| \<sdf> | 이 모델을 나타내는 SDF, URDF파일의 이름을 필요로 한다. version atrribute는 파일이 사용하는 SDF 버전이 무엇인지를 나타내며 URDF의 버전은 필요로 하지 않는다. 다양한 sdf 버전을 사용하기 위해 다양한 sdf 요소 또한 사용되어 질 수 있다. |
-| \<author> | 모델의 작가 이름을 필요로 하는 \<name>과 작가의 이메일을 필요로 하는 \<email>을 필요로 한다. |
-| \<description> | 모델이 무엇인지(robot, table, cup...), 플러그인이 무엇을 하는지(모델의 기능)를 포함해야 한다. |
-| \<depend> |  옵션이며 이 모델의 모든 의존성들이다. 이것은 보통 다른 모델들이다. |
-| \<model> | 옵션이며 \<uri>는 종속모델의 URI를 필요로 하며 \<version>은 모델의 버전을 필요로 한다. |
+```
+위에서 당신은 모델의 수를 볼수있습니다
+어떤 양수이든 허용이 됩니다.
+그러나 너무높은 수는 성능을 저하시킵니다.
+```
+      <distribution>
+        <type>random</type>
+      </distribution>
 
+```
+<distribution>은 오브젝트가 지역에 어떻게 배치가 되는지 설명합니다.
 
-## 9. Model SDF
+# Distribution types
+  1. random : 무작위 위치로 복제됨
+  2. uniform : 모델은 2d 패턴으로 위치합니다. 우리는 k-mean을 이용합니다. 지역내에 위치를 최적화 합니다.
+  3. grid : 2d grid pattern에 위치합니다. 이 배포는 또한 당신이 rows nomber, col number, 엘리먼트사이 거리를 특정해야 합니다.
+            이 <model_count> 는 이 배포에서 무시됩니다.
+            오브젝트의 번호는 시물레이션에 삽입이 됩니다. 이 시물레이션은 행,열의 넘버와 같게됩니다.
+  4. Linear -x : 모델은 x축을따라 row로 배치됩니다.
+  4. Linear -y : 모델은 y축을따라 row로 배치됩니다.
+  4. Linear -z : 모델은 z축을따라 row로 배치됩니다.
+ 
+좀더 많은 진보된 예제를 당신은 population.world 에서 볼수있습니다.
+그리고 물론 당신은 이것을 테스트해볼수 있습니다.
+```
+gazebo worlds/population.world
+```
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/model_population/files/gazebo_population.png)
 
-각 모델은 모델의 Simulator Description Format을 포함하는 model.sdf파일을 필요로 한다.
-SDF 관련 정보는 http://sdformat.org 에서 찾을 수 있다.
-
-
-## 10. Model SDF.ERB
-
-Standard SDF 파일은 ruby code를 포함 할 수 있다. 이 옵션은 Embedded ruby code templese를 사용하여 프로그램적으로 sdf 파일을 생성하는데 사용될 수 있다. ruby conversion은 수동으로 행해져야 한다.(erb model.sdf.erb > model.sdf) 그리고 최종적으로 model.sdf 파일은 model.sdf.efr와 함께 업로드 되어야 된다.
-
-sdf.efr 파일의 예들은 gazebo_models repository에서 이용할 수 있고, 쉬운 ERB file은 flocking.world.erb이며 이는 단순한 루프를 사용한다.
