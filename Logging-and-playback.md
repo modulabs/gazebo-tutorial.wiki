@@ -1,117 +1,155 @@
-11111111111111111
-## 1. Overview
+# Overview
 
-가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
+This tutorial explains how to use the Gazebo logging capabilities to record your simulation and then reproduce it afterwards, using either the GUI or the command line.
 
-가제보의 모델들은 동역학, 기구학, 시각적 요소들의 물리적인 정보를 정의한다. 게다가 모델은 하나 혹은 그 이상의 플러그인들을 포함한다. 이런 플러그인들은 모델의 행동에 영향을 준다. 모델은 단순한 형태에서 복잡한 로봇까지 어떤 것들이나 표현 할 수 있다. 심지어 지면까지 모델이다.
+# Gazebo log files
+Gazebo log files are compressed .log files which contain an initial full description of the whole world, followed by a series of "world states".
 
-가제보는 시뮬레이션 내에 사용할 수 있는 모델을 저장하거나 유지하기 위해 데이터베이스에 의존한다. 모델 데이터베이스는 공동자원이다. 따라서 사용자가 만든 모델을 업로드하거나 유지해주기를 바란다.
+The initial description contains complete information about everything in the world, from the scene to the entities present.
 
-## 2. The Model Database Repository
+After that, every time something changes in simulation, a new world state is recorded. World states are much simpler, as they only contain information about what changed, such as:
 
-모델의 데이터베이스는 https://bitbucket.org/osrf/gazebo_models 에서 찾을 수 있다.
+Simulation statistics such as the current simulation time and the number of physics iterations.
 
-    $ hg clone https://bitbucket.org/osrf/gazebo_models
+Current state of each model in the scene, as well as the state of each link and joint in the model. This includes information such as instantaneous pose, velocity, acceleration and forces.
 
-## 3. Model Database Structure
+Current pose of each light in the world.
 
-모델의 데이터베이스는 특정 폴더와 파일 구조에 따라야 한다. 모델 데이터베이스의 root는 각 모델에 대한 하나의 폴더와 모델 데이터베이스의 관련된 정보를 가진 database.config파일을 포함한다. 각 모델의 폴더는 모델에 관련된 meta data를 포함하는 model.config 파일을 가지고 있다. 모델의 폴더는 모델의 대한 SDF와 물질, 메시, 플러그인들을 포함한다.
+Tip: You can find the whole spec for the world state here.
 
-구조는 아래와 같다.(이번 예제에서 데이터베이스는 model_1이라 불리는 단 하나의 모델만 가진다)
+In this tutorial we will record a few log files and then take a peek inside them at the end.
 
-    Database
-        database.config : Meta data about the database. This is now populated automatically from CMakeLists.txt
-        model_1 : A directory for model_1
-            model.config : Meta-data about model_1
-            model.sdf : SDF description of the model
-            model.sdf.erb : Ruby embedded SDF model description
-            meshes : A directory for all COLLADA and STL files
-            materials : A directory which should only contain the textures and scripts subdirectories
-                textures : A directory for image files (jpg, png, etc).
-                scripts : A directory for OGRE material scripts
-            plugins: A directory for plugin source and header files
+# Record a log
+## Logging from the GUI
+  1.Start your simulation. Here, as an example, we have a simple world with a double pendulum.
+  2.Click on the logging icon on the top right, or hit Ctrl+D to bring up the Data Logger.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logging_playback/files/data_logger.png)
+  3. You can choose the directory where your log file will be saved by clicking the Browse button. By default, log files go to the ~/.gazebo/log directory. In this example, we will save it in the ~/logs/double_pendulum/ directory.
 
-## 4. Plugins Directory
+  4. Click on the red button to start recording. You should see the number of bytes in your log file increasing on the right.
+  Note: For efficiency, only models and lights which move over time are logged. If your scene is static, the number of bytes in your log file will not increase. This also means that the number of samples in your log file may be different from the number of iterations in simulation.
 
-이 폴더는 선택적인 폴더이며 모델에 대한 모든 플러그인들을 포함한다.
+5. Click on the red button again to stop logging.
 
-## 5. Meshes Directory
+6. Expand Recordings to see the path to the state.log file which was generated. It will be inside a time-stamped directory.
 
-이 폴더는 선택적인 폴더이며 모델에 대한 COLLADA, STL 파일들을 포함한다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logging_playback/files/recordings.png)
 
-## 6. Material Directory
+# Logging from the command line
+From the command line, it is possible to log the whole simulation from the moment Gazebo starts running until it stops, or to trigger logging from an arbitary time.
 
-이 폴더는 선택적인 폴더이며 모델에 대한 texture, image, OGRE script들을 포함한다. Texture image들은 반드시 textures의 하위 폴더에 있어야하며, OGRE scripts 파일들은 scripts 폴더에 위치해야 한다.
-
-## 7. Database Config
-
-모델 데이터베이스 root에 있는 database.config 파일이다. 이 파일은 모델에 대한 라이센스 정보, 데이터베이스의 이름, 유요한 모델의 리스트 정보를 포함한다.
-
-Note: database.config 파일은 오직 online repositories를 위해 필요하다. 사용자의 local 컴퓨터에 전체 모델의 폴더는 database.config 파일을 필요로 하지 않는다.
-
-database.config의 포맷은 아래와 같다.
-
-```xml
-    <?xml version='1.0'?>
-    <database>
-      <name>name_of_this_database</name>
-      <license>Creative Commons Attribution 3.0 Unported</license>
-      <models
-        <uri>file://model_directory</uri>
-      </models>
-    </database>
+## Logging the whole simulation
+As an example, you can record the random_velocity.world as follows:
 ```
-
-| Tag  | Description  |
-| ----- | ----- |
-| \<name> | 데이터베이스의 이름, 이것은 GUI와 다른 툴에 의해 사용된다. |
-| \<license> | 데이터베이스 내에 있는 모델의 라이센스, <br/> 우리는 Creative Commons Atrribution 3.0 Unported 라이센스를 강력히 추천 |
-| \<model> | 데이터베이스 내의 모든 모델들의 URI들의 리스트 |
-| \<uri> | 모델에 대한 URI, file://model_directory_name |
-
-
-## 8. Model Config
-
-각 모델은 반드시 모델의 대한 메타 정보를 포함하는 root 폴더내에 model.config 파일을 포함해야 한다. model.config의 포맷은 아래와 같다.
-
-```xml
-    <?xml version="1.0"?>
-
-    <model>
-      <name>My Model Name</name>
-      <version>1.0</version>
-      <sdf version='1.5'>model.sdf</sdf>
-
-      <author>
-        <name>My name</name>
-        <email>name@email.address</email>
-      </author>
-
-      <description>
-        A description of the model
-      </description>
-    </model>
+gazebo -r --record_path ~/logs/random_velocity worlds/random_velocity.world
 ```
+You can see a list of all of the available logging options by running gazebo --help.
 
-| Tag | Description |
-| --- | ----------- |
-| \<name> | 모델의 이름 |
-| \<version> | 모델의 버전을 필요로 한다. <br/> Note:이것은 모델이 사용하는 sdf의 버전이 아니라 model.sdf파일 내에 유지되는 정보이다. |
-| \<sdf> | 이 모델을 나타내는 SDF, URDF파일의 이름을 필요로 한다. version atrribute는 파일이 사용하는 SDF 버전이 무엇인지를 나타내며 URDF의 버전은 필요로 하지 않는다. 다양한 sdf 버전을 사용하기 위해 다양한 sdf 요소 또한 사용되어 질 수 있다. |
-| \<author> | 모델의 작가 이름을 필요로 하는 \<name>과 작가의 이메일을 필요로 하는 \<email>을 필요로 한다. |
-| \<description> | 모델이 무엇인지(robot, table, cup...), 플러그인이 무엇을 하는지(모델의 기능)를 포함해야 한다. |
-| \<depend> |  옵션이며 이 모델의 모든 의존성들이다. 이것은 보통 다른 모델들이다. |
-| \<model> | 옵션이며 \<uri>는 종속모델의 URI를 필요로 하며 \<version>은 모델의 버전을 필요로 한다. |
+  -p [--play] arg: Play a log file.
 
+  -r [ --record ]: Record a log from the moment Gazebo is opened until it is closed.
 
-## 9. Model SDF
+  --record_encoding arg: Compression encoding format for log data. The options are zlib (default), bz2 and txt.
 
-각 모델은 모델의 Simulator Description Format을 포함하는 model.sdf파일을 필요로 한다.
-SDF 관련 정보는 http://sdformat.org 에서 찾을 수 있다.
+The log file will only be terminated when Gazebo is closed. You can check the file was created by looking into the path given:
+```
+$ ls ~/logs/random_velocity/
+state.log
 
+```
+## Logging part of the simulation
+Gazebo also provides the gz log tool, which can be used to trigger logging at any moment. While Gazebo is running, open another terminal and run the following to start recording:
+```
+gz log -d 1
+```
+And to stop:
+```
+gz log -d 0
+```
+Check out gz log --help for other options.
 
-## 10. Model SDF.ERB
+## Play back a log file
+Once you have a log file, you can replay it visually or introspect it in several ways.
 
-Standard SDF 파일은 ruby code를 포함 할 수 있다. 이 옵션은 Embedded ruby code templese를 사용하여 프로그램적으로 sdf 파일을 생성하는데 사용될 수 있다. ruby conversion은 수동으로 행해져야 한다.(erb model.sdf.erb > model.sdf) 그리고 최종적으로 model.sdf 파일은 model.sdf.efr와 함께 업로드 되어야 된다.
+# Visualize in GUI
 
-sdf.efr 파일의 예들은 gazebo_models repository에서 이용할 수 있고, 쉬운 ERB file은 flocking.world.erb이며 이는 단순한 루프를 사용한다.
+Currently, it is not possible to open a log file from the GUI, so playback must be started from the command line. Simply start Gazebo using the -p option to specify a log file, such as the one we recorded earlier:
+```
+gazebo -u -p ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
+
+```
+Tip: The -u option starts the log paused.
+
+Gazebo will open in playback mode. You can play, pause, rewind and step through the playback.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logging_playback/files/playback_gui.png)
+
+   . Use Play / Pause to stop the playback.
+
+   . Use Rewind / Forward to skip to the beginning / end of the file.
+
+   . Use Step back / Step forward to skip samples. The number of samples skipped each time you press a step button can be changed in the box below. Samples might be any number of iterations and seconds apart.
+
+   . Drag the current time marker and drop it to skip through the log.
+
+   . Input a current time on the right to skip to that sample.
+
+# Command line tools
+As mentioned above, the gz log tool provides several options for introspecting your log file. Check out this tutorial for log filtering, for example.
+
+Here, let's quickly go over how you would take a look at the recorded states.
+
+We'll use -s to step through a recorded file, like this:
+
+```
+gz log -s -f ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
+
+```
+You'll see the full initial SDF representation of the world, something like this:
+
+```
+<?xml version='1.0'?>
+<gazebo_log>
+<header>
+<log_version>1.0</log_version>
+<gazebo_version>7.0.0~pre1</gazebo_version>
+<rand_seed>10622214</rand_seed>
+<log_start>43 380000000</log_start>
+<log_end>69 651000000</log_end>
+</header>
+
+<chunk encoding='txt'><![CDATA[
+<sdf version ='1.6'>
+<world name='default'>
+  (...)
+  <light name='sun' type='directional'>
+    (...)
+  </light>
+  <model name='ground_plane'>
+    (...)
+  </model>
+  <model name='double_pendulum_with_base'>
+    (...)
+  </model>
+</world>
+</sdf>]]></chunk>
+
+--- Press space to continue, 'q' to quit ---
+
+```
+As you press space, you will step through the subsequent states. You'll note that the states are more compact and only contain information about what has changed in the world. Here's an example of a state:
+
+```
+<chunk encoding='txt'><![CDATA[
+<sdf version='1.6'>
+<state world_name='default'>
+<sim_time>43 380000000</sim_time>
+<real_time>43 478499228</real_time>
+<wall_time>1453763389 677873530</wall_time>
+<iterations>43380</iterations>
+<model name='double_pendulum_with_base'><pose>1.140 -1.074 -0.000 0.000 -0.000 0.000 </pose><scale>1.000 1.000 1.000</scale><link name='base'><pose>1.13998 -1.07367 -0.00000 0.00000 0.00000 -0.00042 </pose><velocity>-0.0000 0.0000 -0.0005 0.0004 0.0030 0.0001 </velocity></link><link name='lower_link'><pose>1.38969 -1.79815 1.41059 -2.45351 0.00000 -0.00042 </pose><velocity>0.0042 -0.2557 0.2659 1.9694 0.0048 0.0001 </velocity></link><link name='upper_link'><pose>1.13999 -1.07367 2.10000 2.33144 -0.00000 -0.00042 </pose><velocity>0.0063 -0.0008 -0.0005 -0.3739 0.0032 0.0001 </velocity></link></model><model name='ground_plane'><pose>0.000 0.000 0.000 0.000 -0.000 0.000 </pose><scale>1.000 1.000 1.000</scale><link name='link'><pose>0.00000 0.00000 0.00000 0.00000 -0.00000 0.00000 </pose><velocity>0.0000 0.0000 0.0000 0.0000 -0.0000 0.0000 </velocity></link></model></state></sdf>
+]]></chunk>
+
+--- Press space to continue, 'q' to quit ---
+
+```
+Note that there's no information for the sun or the ground_plane, since they are not moving.
