@@ -123,6 +123,65 @@ $ GAZEBO_RESOURCE_PATH="$GAZEBO_RESOURCE_PATH:/tmp" gazebo /tmp/volcano.world
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/gazebo_sthelens.png)
 
 # How do I get a DEM file of my region of interest?
+다음,우리는 특정지역의 DEM 화일을 얻는 한가지 방법에 대해 기술을 할것입니다.
+
+Global Land Cover Facility 는 높은 해상도의 디지털 사진그래픽 데이터 베이스(지구)를 유지관리하고 있습니다.
+그것의 "Search and Preview tool"로 가세요, 당신은 아래와 비슷한 이미지를 보게될것입니다.
+모든 지형PATH는 툴을 이용하기 전에 알고있어야할 유일한 고유의 PATH와 ROW를 갖습니다
+우리는 관심지역의 PATH,ROW를 알기위해서 QGIS를 사용합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/glcf_search_tool.png)
+
+QGIS는 교차플랫폼 오픈소스 지리학 정보 시스템 프로그램 입니다(데이타를 보고, 편집하고,해석)
+QGIS를 다음의 
+[instructions detailed on the QGIS website](instructions detailed on the QGIS website)
+
+.를 따라해서 다운을 받으세요
+
+
+QGIS를 열고, 좌측 칼럼 아이콘 "WMS/WMTS layer"를 클릭하세요
+default servers 를 클리하세요
+Lizardtech server를 선택하세요
+그리고 CONNECT를 누르세요
+그리고 MODIS를 선택하고 ADD를 누르세요
+팝업윈도우를 닫습니다.
+다음 스텝은 다른 가능한 PATH 로 다른 LAYER를 추가하세요
+this shapefile 를 다운로드 하고, 압축을 푸세요
+QGIS로 되돌아가서 Add Vector Layer 를 누르세요
+Browse를 클릭하고, 당신의 앞의 압축푼 wrs2descending.shp file. 을 선택하세요
+윈도우에서 오픈을 누릅니다
+이제 당신은 MAIN WINDOWDP E두 LAYER를 보게될것입니다.
+wrs2descending layer의 투명도를 변경하세요(두 LAYER를 동시에 볼수있도록)
+on wrs2_descending layer,를 더블클릭하세요
+그리고 그것의 투명도를 수정하세요(약 85%)
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/qgis.png)
+
+스크롤, 좌측 버튼을 이용해서 관심지역으로 이동이 가능합니다.
+상단 BAR의 the icon labeled Identify Features를 클릭합니다.
+당신의 관심지역을 클릭하고, 그지역의 모든 지형패치가 하일라이트 됩니다.
+새로운 팝업윈도우가 하이라이트된 패치마다 PATH/ROW를 보여줍니다.
+당신이 PATH,ROW(DEM PATCH:LAS Palmas를 포함한)를 볼수있있습니다
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/qgis_las_palmas.png)
+
+GLCF 서치툴을 가진 당신의 브로우져로 되돌아 가세요
+그리고 PATH/ROW를 밸류를 Start Path and Start Row에 입력하세요
+그다음 Submit Query를 누르세요
+결과를 보기위해 Preview and Download를 누르세요
+당신의 지역의 화일을 선택하고 다운로드를 누르세요
+마지막으로 당신의 화일( .GZ)를 선택하고,
+그것을 좋아하는 폴더에 압축을 풀어놓습니다.
+Global Land Cover Facility files 은 GeoTiff format, 입니다.
+가장 일반적인 DEM화일 FORMAT 입니다
+
+# Preparing DEM data for use in Gazebo
+
+
+
+
+
+
 
 
 111111111111
