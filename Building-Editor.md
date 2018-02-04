@@ -82,138 +82,89 @@ $ gazebo
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_stairs.png)
 
 # Add levels
+우리는 1층 거의 되었고, 다른층을 만드세요
+2d view 끝단에 click on + 를 누르세요, 또는 오른쪽키 2d-view 와 add a level을 누르세요~
+새로운 레벨이 추가될때, 바닥은 자동으로 삽입이 됩니다. 만일 층계가 있다면, 계단위의 홀은 바닥으로 부터 없어질 겁니다( 빌딩이 저장될때)
+  note : 현재, 모든 바닥은 사각형입니다.
+  tip : 레벨 추가전에, 당신이 현재 레벨상 벽을 갖고있음을 확인하세요
+  tip : 현재, 모든 레벨에서의 벽은 새로운 레벨로 ㄹ복사도비니다. 디폴트 물질,
+        다른 어떤 특성도 복사되지 않습니다. 당신은 수작업으로 벽을 삭제해야 합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_level.png)
 
 
+# Edit your building
+notes : 주의하세요, 당신의 빌딩을 편집할때, 에디터는 현재 당신의 undo할 옵션이 없습니다. 즉 undo 기능을 사용할수 없습니다. 
+   tip : 모든 측정은 미터 임
+
+# Change levels
+우리는 레벨을 추가했으므로, 우리는 새로운 레벨로 가게될수 있습니다.
+당신은 레벨1으로 대돌아갈수 있습니다
+top-down 리스트로 부터 그것을 선택하면 됩니다.
+    tip; 현재 선택된 레벨은 반투명으로 나나탈 겁니다, 3d-view상으로 나타납니다. 그리고 모든 레벨은 불투명 하게 나타납닏.
+         상위 레벨은 숨겨집니다. 그러나 당신의 빌딩에 여전히 남아있습니다.
+
+우리는 어떤 레벨를 편집할수 있습니다.
+  . 2d-view 더블클릭을 하면  inspector 가 열립니다. 또한 오른쪽키에서 Open Level Inspector를 선택해도 되니다.
+당신은 또한 당신이 원치않는 레벨을 추가할수도 있습니다. 이를 삭제하기 위해 레벨을 삭제할수 있습니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_level.png)
+
+# Edit walls
+우리는 많은 벽을 좀더 쉽게 그렸습니다, 그러나 아마도 원하는 만큼 정확치는 않습니다.
+  . 2d-view에서, 담장이 편집이 되도록 클릭 합니다.
+    a. 새로운 위치로 드레깅 함으로써 이동시킴니다.
+    b. 끝점 선택 드래깅으로 크지 재조정, 회전을 시킴니다.
+         tip; 벽은 디폴트로 15도, 0.25m 씩 움직입니다, 바꾸기 위해선 shift를 누르고 그리세요
+  . 2d view에 벽을 더블클릭하세요, inspector가 열립니다. 또는 오른쪽키 Open Wall Inspector를 선택해도 됩니다. 편집후 apply를 누릅니다.
+  . 벽을 지우기 위해선 delete 를 누릅니다, 또는 오른쪽키를 누르고 delet를 선택합니다
+
+    Tip: Editing a wall takes attached walls into account.
+
+    Tip: Deleting a wall deletes all doors and windows attached to it.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_walls.png)
+
+# Edit windows and doors
+이제 윈도우와 벽을 둘러봅니다.
+우리는 이들을 변경할수 있습니다, 몇가지 다른 방법으로
+
+  . 2d view 에서, 편집될 특성을 선택하세요
+    a. 새로운 위치로 드래깅으로 이동시키세요, 기억하세요 윈도우와 문은 자동으로 벽에 스냅됩니다. and it doesn't make much sense to have them detached from any walls, as they represent holes in a wall.
+    b. 특성을 드래깅으로 회전시키세요, 현재 당신이 벽에 붙이는한, 그들의 방향은 다름을 만들지 않습니다.
+    c. 피쳐의 끝점을 선택해서 크기 조정을 합니다.
+  . 2d view에서 특성을 더블클릭을 합니다. 그러면 inspector가 열립니다. 아니면 오른쪽키 Open Window/Door Inspector 를 선택해도 됩니다.
+  . 특성을 삭제하기 위해선 delete를 사용합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_windows_doors.png)
+
+# Edit stairs
+  . 2d view에서, 계탁을 더블클릭 합니다.
+    a. 드래깅으로 위치이동
+    b. 드래깅을 회전시키기
+    c. 재 사이징
+  . 계단 더블클릭한다, 그러면 inspector가 열립니다. 또는 오른쪽키 Open Stairs Inspector. 선택합니다.
+  . 삭제하기위해서는 deldete를 누릅니다.
+    tip : 2d-view에서, 계산은 시작과 끝 둘다 보여집니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_stairs.png)
 
 
+# Add colors and textures
+이에 모든것이 위치되어있습니다. 이젠 당신은 색깔과 표면을 벽,바닥,계단에 줄겁니다.
+기억하세요 윈도우와 문은 단지 홀 입니다.
+그래서 물질을 갖을수 없습니다.
+  tip 디폴트 칼라는 흰색입니다. 디폴트 texture는 none 입니다.
+색갈과 texture를 추가하는 두가지 방법이 있습니다.
 
+## From Inspectors
+당신은 벽등에 색깔을 Wall Inspector 로 줄수가 있습니다.
+단순히 inspector를 열고. 물질선택, 적용을 시키면 됩니다.
 
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/color_texture_inspector.png)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
-
-가제보의 모델들은 동역학, 기구학, 시각적 요소들의 물리적인 정보를 정의한다. 게다가 모델은 하나 혹은 그 이상의 플러그인들을 포함한다. 이런 플러그인들은 모델의 행동에 영향을 준다. 모델은 단순한 형태에서 복잡한 로봇까지 어떤 것들이나 표현 할 수 있다. 심지어 지면까지 모델이다.
-
-가제보는 시뮬레이션 내에 사용할 수 있는 모델을 저장하거나 유지하기 위해 데이터베이스에 의존한다. 모델 데이터베이스는 공동자원이다. 따라서 사용자가 만든 모델을 업로드하거나 유지해주기를 바란다.
-
-## 2. The Model Database Repository
-
-모델의 데이터베이스는 https://bitbucket.org/osrf/gazebo_models 에서 찾을 수 있다.
-
-    $ hg clone https://bitbucket.org/osrf/gazebo_models
-
-## 3. Model Database Structure
-
-모델의 데이터베이스는 특정 폴더와 파일 구조에 따라야 한다. 모델 데이터베이스의 root는 각 모델에 대한 하나의 폴더와 모델 데이터베이스의 관련된 정보를 가진 database.config파일을 포함한다. 각 모델의 폴더는 모델에 관련된 meta data를 포함하는 model.config 파일을 가지고 있다. 모델의 폴더는 모델의 대한 SDF와 물질, 메시, 플러그인들을 포함한다.
-
-구조는 아래와 같다.(이번 예제에서 데이터베이스는 model_1이라 불리는 단 하나의 모델만 가진다)
-
-    Database
-        database.config : Meta data about the database. This is now populated automatically from CMakeLists.txt
-        model_1 : A directory for model_1
-            model.config : Meta-data about model_1
-            model.sdf : SDF description of the model
-            model.sdf.erb : Ruby embedded SDF model description
-            meshes : A directory for all COLLADA and STL files
-            materials : A directory which should only contain the textures and scripts subdirectories
-                textures : A directory for image files (jpg, png, etc).
-                scripts : A directory for OGRE material scripts
-            plugins: A directory for plugin source and header files
-
-## 4. Plugins Directory
-
-이 폴더는 선택적인 폴더이며 모델에 대한 모든 플러그인들을 포함한다.
-
-## 5. Meshes Directory
-
-이 폴더는 선택적인 폴더이며 모델에 대한 COLLADA, STL 파일들을 포함한다.
-
-## 6. Material Directory
-
-이 폴더는 선택적인 폴더이며 모델에 대한 texture, image, OGRE script들을 포함한다. Texture image들은 반드시 textures의 하위 폴더에 있어야하며, OGRE scripts 파일들은 scripts 폴더에 위치해야 한다.
-
-## 7. Database Config
-
-모델 데이터베이스 root에 있는 database.config 파일이다. 이 파일은 모델에 대한 라이센스 정보, 데이터베이스의 이름, 유요한 모델의 리스트 정보를 포함한다.
-
-Note: database.config 파일은 오직 online repositories를 위해 필요하다. 사용자의 local 컴퓨터에 전체 모델의 폴더는 database.config 파일을 필요로 하지 않는다.
-
-database.config의 포맷은 아래와 같다.
-
-```xml
-    <?xml version='1.0'?>
-    <database>
-      <name>name_of_this_database</name>
-      <license>Creative Commons Attribution 3.0 Unported</license>
-      <models
-        <uri>file://model_directory</uri>
-      </models>
-    </database>
-```
-
-| Tag  | Description  |
-| ----- | ----- |
-| \<name> | 데이터베이스의 이름, 이것은 GUI와 다른 툴에 의해 사용된다. |
-| \<license> | 데이터베이스 내에 있는 모델의 라이센스, <br/> 우리는 Creative Commons Atrribution 3.0 Unported 라이센스를 강력히 추천 |
-| \<model> | 데이터베이스 내의 모든 모델들의 URI들의 리스트 |
-| \<uri> | 모델에 대한 URI, file://model_directory_name |
-
-
-## 8. Model Config
-
-각 모델은 반드시 모델의 대한 메타 정보를 포함하는 root 폴더내에 model.config 파일을 포함해야 한다. model.config의 포맷은 아래와 같다.
-
-```xml
-    <?xml version="1.0"?>
-
-    <model>
-      <name>My Model Name</name>
-      <version>1.0</version>
-      <sdf version='1.5'>model.sdf</sdf>
-
-      <author>
-        <name>My name</name>
-        <email>name@email.address</email>
-      </author>
-
-      <description>
-        A description of the model
-      </description>
-    </model>
-```
-
-| Tag | Description |
-| --- | ----------- |
-| \<name> | 모델의 이름 |
-| \<version> | 모델의 버전을 필요로 한다. <br/> Note:이것은 모델이 사용하는 sdf의 버전이 아니라 model.sdf파일 내에 유지되는 정보이다. |
-| \<sdf> | 이 모델을 나타내는 SDF, URDF파일의 이름을 필요로 한다. version atrribute는 파일이 사용하는 SDF 버전이 무엇인지를 나타내며 URDF의 버전은 필요로 하지 않는다. 다양한 sdf 버전을 사용하기 위해 다양한 sdf 요소 또한 사용되어 질 수 있다. |
-| \<author> | 모델의 작가 이름을 필요로 하는 \<name>과 작가의 이메일을 필요로 하는 \<email>을 필요로 한다. |
-| \<description> | 모델이 무엇인지(robot, table, cup...), 플러그인이 무엇을 하는지(모델의 기능)를 포함해야 한다. |
-| \<depend> |  옵션이며 이 모델의 모든 의존성들이다. 이것은 보통 다른 모델들이다. |
-| \<model> | 옵션이며 \<uri>는 종속모델의 URI를 필요로 하며 \<version>은 모델의 버전을 필요로 한다. |
-
-
-## 9. Model SDF
-
-각 모델은 모델의 Simulator Description Format을 포함하는 model.sdf파일을 필요로 한다.
-SDF 관련 정보는 http://sdformat.org 에서 찾을 수 있다.
-
-
-## 10. Model SDF.ERB
-
-Standard SDF 파일은 ruby code를 포함 할 수 있다. 이 옵션은 Embedded ruby code templese를 사용하여 프로그램적으로 sdf 파일을 생성하는데 사용될 수 있다. ruby conversion은 수동으로 행해져야 한다.(erb model.sdf.erb > model.sdf) 그리고 최종적으로 model.sdf 파일은 model.sdf.efr와 함께 업로드 되어야 된다.
-
-sdf.efr 파일의 예들은 gazebo_models repository에서 이용할 수 있고, 쉬운 ERB file은 flocking.world.erb이며 이는 단순한 루프를 사용한다.
+## From the Palette
+칼라와 표면은 팔렛에서 선택될수 있습니다.
+당신의 빌딩의 아이템에  배정이 됩니다.
+  1. 팔렛에서 색상 및 표면을 선택합니다. 
+  2. 당신이 마무스를 움직일때, 특성은 하이라이트 됩니다, 선택된 물질의 미리보기를 디스플레이 하기위함 입니다.
