@@ -36,7 +36,7 @@ world에서 physics을 선택합니다.
 
   .The SOR parameter stands for successive over-relaxation, which can be used to try to speed the convergence of the iterative method.
 
-**The constraints block : **
+**The constraints block:**
 
 The constraints block contains several parameters related to solving constraints:
 
