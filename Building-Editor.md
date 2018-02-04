@@ -1,5 +1,67 @@
-11111111111111111
-## 1. Overview
+# 1. Overview
+# Open the Building Editor
+  1. 가제보를 설치합니다.
+  2. 가제포를 시작합니다.
+```
+$ gazebo
+```
+  3. edit 메뉴=>B uilding Editor, or hit Ctrl+B 를 클릭합니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/empty_editor.png)
+
+# Graphical user interface
+이 에디터는 아래의 3가지 지역으로 구성이 되어있습니다.
+  1. Palette : 당신은 당신의 빌딩에서 특성 및 재질을 선택할수있습니다.
+  2. 2d view : 당신은 바닥,벽,윈도우,문,층계를 선택할수 있습니다.
+  3. 3d view : 당신은 당신빌딩의 미리보기 모습을 볼수있습니다. 이것은 또한 당신은 색상과 표면을 지정할수 있습니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/editor_zones.png)
+
+
+# Import a floor plan
+당신은 장면을 생성할수 있습니다. 스크레치 또는 존재하는 다른 이미지로 부터.
+이 이미지는 예를 들면 빌딩의 2d laser scan 이 될수도 있습니다.
+
+예제바닥을 얻시고 , 아래 같이 진행하세요~
+  1. import버튼 클릭, import image 화면이 나납니다.
+  2. step 1 : 당신이 저장해놓은 이미지를 선택하세요
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/import_step_1.png)
+  3. step 2 : 담장을 확실히 하기위해, 당은 올바른 스케일로되어진 이미지를 추적을 해야한다
+              당신은 이미지의 해상도를 셋팅 해야합니다.
+              우리가 만일 해상도를 안다면, 우리는 직접 타이핑 할수가 있습니다다.
+              이번 예시에서 우리는 결과를 모릅니다.그러나 우리는 실제세계거리(이미지상의 2지점간의 거리)압니다
+              그리서 우리는 해상도를 계산하는데 이용할수 있습니다.
+     a. 벽의 한쪽끝을 클릭합니다. 당신은 마우스를 움직일때, 오렌지 라인은 아래에 보이는것처럼 나타납니다.
+     b. 라인은 완료하기 위해 다른쪽 벽 끝을 클릭합니다.
+     c. 이제 다이알로상의 7.5m를 타이핑 합니다. 해상도는 자동으로 계산됩니다
+     d. 다신은 그때 클릭합니다 ok
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/import_step_2.png)
+  4. 이미지는 2d-view에 정상적이 스케일로 나타납니다.
+
+```
+우리가 좀더 많은 레벨을 만들면, 당신은 같은 프로세스 반복적으로 import 할수 있습니다.
+
+```
+
+# Add features
+## Add walls
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 가제보는 모델들을 프로그램이나 GUI를 통해 시뮬레이션에 로드 할 수 있다. 모델은 다운로드 하거나 사용자가 만들어서 사용자 컴퓨터에 저장 시킬 수 있다. 이번 튜토리얼은 가제보 모델의 폴더 구조와 모델 폴더 내에 필요한 파일에 대해 설명한다.
 
