@@ -7,7 +7,7 @@ SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니
 
 이 지짐서는 Inkscape 로 SVG 화일을 만들고 , 로봇에 조립하기위해 가제보로 import 하는 방법에 대해 보여줍니다.
 
-## Inkscape SVG editor 사용하기
+# Inkscape SVG editor 사용하기
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape_logo.jpg)
 
@@ -58,7 +58,7 @@ PATH로 변경이 됩니다.
 ## 도형을 저장하세요
 가제보에서 사용할수있도록 저장은 SVG화일로 저장을 하세요~
 
-## 가제보 모델 만들기
+# 가제보 모델 만들기
 Model Editor 모드로 전환합니다.
 인서트 탭 선택 =>ADD 버튼을 클릭합니다.
 
