@@ -47,12 +47,27 @@ $ gazebo
 # Add features
 ## Add walls
 
+아래처럼 바닥위이 모든 벽을 추적하라
+마음속으로 생각하라, 이후에 윈도우,문들을 설치해야 한다는것을 항상 생각하라
+벽이 완벽치 않아도 걱정치 마라,이후 수정이 가능하다.
+  1. 팔렛에서 wall을 클릭합니다.
+  2. 2d-view에서, 벽이 시작되는곳을 클릭한다. 당신이 마우스를 움직이고, 벽의 길이는 디스플레이 된다.
+  3. 현재 벽의 끝점을 클리하고, 벽을 시작한다.
+  4.  더블클릭하라, 담을 끝내기 위해서, 새로운것을 시작함이 없이한다
+    tip : 당신은 오른쪽 클릭을 하거나 esc를 누르세요 ( 현재 벽 세그먼트를 그리는것을 취소하기 위해)
+    tip : 담은 15도 0.25m씩  증가합니다
+  
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_walls.png)
 
 
+# Add windows and doors
+현재, 윈도우와 도어는 간단한 홀들 입니다.
+윈도우를 시작합니다에서 윈도우,도어,등등
+   1. 파렛에서 클릭 온 window door를 인서트 합니다.
+   2. 당신이2d-view에서  마우스를 움직일때 , 인서트된 특성은 그것와 함께 움직입니다, 3d-view의 그것의 카운터 파트와 같이 연동되어 움직입니다.
+    tip : 윈도우와 문은 당신이 그들위로 맴돌때 자동적으로 벽에 스냅이 됩니다. 벽의 끝점의 거리는 당신이 움직일때 디스플레이 됩니다.
 
-
-
-
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_windows_doors.png)
 
 
 
