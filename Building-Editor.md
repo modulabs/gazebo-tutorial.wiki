@@ -168,3 +168,42 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
 당신의 빌딩의 아이템에  배정이 됩니다.
   1. 팔렛에서 색상 및 표면을 선택합니다. 
   2. 당신이 마무스를 움직일때, 특성은 하이라이트 됩니다, 선택된 물질의 미리보기를 디스플레이 하기위함 입니다.
+  3. 하이라이트된 특성을 선택합니다. 당신은 원하는 대로 많은 특성을 선택할수 있습니다.
+  4. 물질선택이 끝나면, 3d view를 더블클릭 하거나, 다른 특성의 바깥쪽을 클릭하면, material 모드를 나갈수 있습니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/color_texture_palette.png)
+ new in 가제보 5.1 : 좀더 많은 색상을 위해서는 팔렛의 more를 클릭하세요, 대화창이 열립니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/custom_color.png)
+
+   tip : 각각의 특성은 하나의 색상 및 표면을 갖습니다, 같은 물질은 모든 면에 적용이 됩니다.
+   note : 현재빌딩에디터에서 사용자 표면을 입히는것을 불가능 합니다.
+
+# Saving your building
+저장은  directory, SDF and config files 을 생성합니다.
+저장전에 팔렛상의이름을 주세요
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_name.png)
+
+메뉴상의 상단에, 화일, save as 를선택하세요
+대화창이 생깁니다. 당신의 모델의 위치를 선택할수 있는 상자입니다.
+ tip  진보된 옵션, 당신은 meta-data를 당신의 빌에 적용할수 있습니다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/save_dialog.png)
+
+# exit
+ 당신이 빌딩 에디터를 떠날때, 당신의 빌딩 에디터는 더이상 편집가능한 상태가 아닙니다.
+ 당신이 새로운 빌딩을 만들었을때, 그리고 당신이 그것을 저장했을때, ile and then Exit Building Editor.로 가세요
+ 당신의 빌딩은 메인 위도우를 보여줄 겁니다.
+ 미래에 당산은 당신의 inset tab에서 볼수있습니다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/saved_building.png)
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/saved_building.png)
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/final_model_angles.png)
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/final_model_angles.png)
+
+
+
+
+
+
+
+
