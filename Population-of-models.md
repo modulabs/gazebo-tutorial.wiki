@@ -68,7 +68,7 @@ gazebo can_population.world
 당신은 소다캔의 복제품을 보게됩니다( 랜덤으로 위치되어 있는)
 이 캔들은 BOX 컨테이너 (2*2*2 미터)이내에 배열이 됩니다.
 
-#The world explained
+# The world explained
 좀더 가봅시다. 다른 can_population.world 의 요소를 이해합니다.
 ```
     <population name="can_population1">
