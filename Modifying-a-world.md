@@ -5,7 +5,7 @@
 ```
 $ gazebo
 ```
-#Scene Properties
+# Scene Properties
 world에서 scene을 선택하세요
 화면 하단의 삼각형을 누르면, 각 수치를 수정할수 있습니다.
 
