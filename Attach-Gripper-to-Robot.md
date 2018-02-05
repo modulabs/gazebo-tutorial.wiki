@@ -4,134 +4,6 @@ Make a Mobile Robot tutorial 에서 간단한 mobile robot을 만들었었다. �
 
 일단 [Mobile Robot 파일](https://github.com/modulabs/gdyn-gazebo-tutorial/blob/master/build_a_robot/attach_gripper_to_robot/simple_mobile_base_2/mobile_base.sdf)은 좀 더 크게 수정한다.
 
-```
-    $ gedit ~/.gazebo/models/my_robot/model.sdf
-```
-
-```xml
-<?xml version='1.0'?>
-<sdf version='1.5'>
-  <model name="mobile_base">
-    <link name='chassis'>
-      <pose>0 0 .25 0 0 0</pose>
-
-      <inertial>
-        <mass>20.0</mass>
-        <pose>-0.1 0 -0.1 0 0 0</pose>
-        <inertia>
-          <ixx>0.5</ixx>
-          <iyy>1.0</iyy>
-          <izz>0.1</izz>
-        </inertia>
-      </inertial>
-
-      <collision name='collision'>
-        <geometry>
-          <box>
-            <size>2 1 0.3</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <visual name='visual'>
-        <geometry>
-          <box>
-            <size>2 1 0.3</size>
-          </box>
-        </geometry>
-      </visual>
-
-      <collision name='caster_collision'>
-        <pose>-0.8 0 -0.125 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>.125</radius>
-          </sphere>
-        </geometry>
-
-        <surface>
-          <friction>
-            <ode>
-              <mu>0</mu>
-              <mu2>0</mu2>
-            </ode>
-          </friction>
-        </surface>
-      </collision>
-
-      <visual name='caster_visual'>
-        <pose>-0.8 0 -0.125 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>.125</radius>
-          </sphere>
-        </geometry>
-      </visual>
-    </link>
-    <link name="left_wheel">
-      <pose>0.8 0.6 0.125 0 1.5707 1.5707</pose>
-      <collision name="collision">
-        <geometry>
-          <cylinder>
-            <radius>.125</radius>
-            <length>.05</length>
-          </cylinder>
-        </geometry>
-      </collision>
-      <visual name="visual">
-        <geometry>
-          <cylinder>
-            <radius>.125</radius>
-            <length>.05</length>
-          </cylinder>
-        </geometry>
-      </visual>
-    </link>
-
-    <link name="right_wheel">
-      <pose>0.8 -0.6 0.125 0 1.5707 1.5707</pose>
-      <collision name="collision">
-        <geometry>
-          <cylinder>
-            <radius>.125</radius>
-            <length>.05</length>
-          </cylinder>
-        </geometry>
-      </collision>
-      <visual name="visual">
-        <geometry>
-          <cylinder>
-            <radius>.125</radius>
-            <length>.05</length>
-          </cylinder>
-        </geometry>
-      </visual>
-    </link>
-
-    <joint type="revolute" name="left_wheel_hinge">
-      <pose>0 0 -0.03 0 0 0</pose>
-      <child>left_wheel</child>
-      <parent>chassis</parent>
-      <axis>
-        <use_parent_model_frame>true</use_parent_model_frame>
-        <xyz>0 1 0</xyz>
-      </axis>
-    </joint>
-
-    <joint type="revolute" name="right_wheel_hinge">
-      <pose>0 0 0.03 0 0 0</pose>
-      <child>right_wheel</child>
-      <parent>chassis</parent>
-      <axis>
-        <use_parent_model_frame>true</use_parent_model_frame>
-        <xyz>0 1 0</xyz>
-      </axis>
-    </joint>
-
-  </model>
- </sdf>
-```
-
 ## Aseembling a Composite Robot
 
 다음으로 base와 gripper를 조립할 manipulator 모델을 생성한다. 모델 폴더를 생성하고,
@@ -204,7 +76,7 @@ model.config 파일은 기존과 비슷하게 생성한다.
 </sdf>
 ```
 
-이 때, 유의할 점은 각 노드에 삽입되는 모델 이름인데 include, uri 노드에 'model://~' 부분은 각 모델 디렉토리 이름을, joint 노드에 링크로 들어가는 이름은 *.sdf 파일에 기재된 모델 이름이다. 모델 간의 관계는 include, pos 노드에 static하게 기술되고 <joint> 노드에서는 child, parent가 어떤 링크인지만 기재된다.
+이 때, 유의할 점은 각 노드에 삽입되는 모델 이름인데 ``include``, ``uri`` 노드에 `'model://~'` 부분은 각 모델 디렉토리 이름을, joint 노드에 링크로 들어가는 이름은 *.sdf 파일에 기재된 모델 이름이다. 모델 간의 관계는 include, pose 노드에 static하게 기술되고 <joint> 노드에서는 child, parent가 어떤 링크인지만 기재된다.
 
 참고로, gripper palm에 hokuyo 센서도 부착하였는데, 원래는 hokuyo 모델은 없으면 자동으로 download가 되지만 자동으로 잘 되지 않을 때는 수동으로 받아야 한다.
 
