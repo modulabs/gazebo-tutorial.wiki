@@ -1,4 +1,4 @@
-SDF 1.5부터는 model 파일 안에 직접 텍스트로 model 파일을 삽입할 수도 있다. 하나의 model SDE 파일 안에 또 model이 들어간 것을 Nested model이라고 한다. 그 모델과 모델 사이에 조인트도 한 파일에서 기술할 수 있다. 다음은 간단한 예제이다.
+SDF 1.5부터는 model 파일 안에 직접 텍스트로 model 파일을 삽입할 수도 있다. 하나의 model SDF 파일 안에 또 model이 들어간 것을 Nested model이라고 한다. 그 모델과 모델 사이에 조인트도 한 파일에서 기술할 수 있다. 다음은 간단한 예제이다.
 
 ```xml
 <sdf version="1.6">
