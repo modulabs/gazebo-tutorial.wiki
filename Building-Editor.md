@@ -3,7 +3,7 @@
 # Open the Building Editor
   1. 가제보를 설치합니다.
   2. 가제보를 시작합니다.
-  3. 
+
 ```
 $ gazebo
 ```
