@@ -18,4 +18,6 @@ layer는 현재 0, 1, 2 등의 숫자로 설정할 수 있고 visual 노드 안�
 
 gazebo에서 제공하는 예제 world를 실행해보면 Layer 탭에서 0, 1, 2로 생성되어 있고 check 해제를 하면 visual이 layer별로 사라지는 것을 확인할 수 있다.
 
+```
     $ gazebo worlds/shapes_layers.world
+```
