@@ -5,7 +5,7 @@ SVG 화일은 Inkscape 또는 Illustrator 프로그램으로 만들수 있습니
 
 시작하기 전에 , 가제보의 Model Editor 사용법을 익힐필요가 있습니다.
 
-이 지짐서는 Inkscape 로 SVG 화일을 만들고 , 로봇에 조립하기위해 가제보로 import 하는 방법에 대해 보여줍니다.
+이 지침서는 Inkscape 로 SVG 화일을 만들고 , 로봇에 조립하기위해 가제보로 import 하는 방법에 대해 보여줍니다.
 
 # Inkscape SVG editor 사용하기
 
@@ -23,13 +23,12 @@ SVG editor는 많이 있으나, 여기서는 open source Inkscape program을 사
 잉크스케이프를 시작합니다.
 이것은 빈 문서를 만들겁니다.
 먼저, 우리의 바퀴크기에 맞도록 문서크기를 변경하세요.
-File->Document properties menu, select the Page tab , 
-change the document size to a custom size of 100.0 x 100.0 mm.
+``File -> Document properties menu`` 로 들어가셔서 ``Page`` 탭을 클릭하세요. 그리고 도큐멘트 사이즈를 100.0 x 100.0 mm 로 변경해 줍니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-page-tab.png)
 
 
-Then, in the same dialog, select the Grids tab, press the New button to create a custom grid. Then, check the Enabled, Visible, and Snap to visible grid lines only options. Change Spacing X and Spacing Y to be 10.
+동일한 다이얼로그에서 ``Grids`` 탭을 선택하고 ``New``버튼을 클릭해서 custom grid를 생성하세요. ``Enabled``, ``Visible``, ``Snap to visible grid lines only``에 체크하시고, ``Spacing X``와 ``Spacing Y``를 10으로 변경하세요. 
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-grids-tab.png)
 
@@ -39,8 +38,9 @@ Then, in the same dialog, select the Grids tab, press the New button to create a
 
 
 ## Draw
+
 도형을 만들기 위해 여러가지 다른 툴(pen, text, stars and shapes, etc.)을 사용할수가 있습니다.
-이 예제에서는 , 원으로 만들었습니다(시프트 누르면 중심부터 원을 시작할수 있음)
+이 예제에서는 바퀴는 원으로 만들었습니다(시프트 누르면 중심부터 원을 시작할수 있음, 컨트롤 키를 누르면 원의 크기를 고정할 수 있음)
 원들은 서로 합쳐질수가 있습니다.
 원의 경로가 닫히도록 해야합니다
 그리고 적당한 두께를 주세요
@@ -49,8 +49,8 @@ Note: a stick figure or two circles that touch each other would not result in va
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/extrude_svg/files/inkscape-simple-wheel.png)
 
-가제보는 단지 도형의 PATHS만을 IMPORT 합니다. 따라서 잉크스케이프에서 도형을 PATH로 변경해주어야 합니다.
-방법은  Select Select All from the Edit menu. Then select the Path -> Object to Path menu item 을 실행하면
+가제보는 단지 도형의 ``PATHS`` 만을 IMPORT 합니다. 따라서 잉크스케이프에서 도형을 PATH로 변경해주어야 합니다.
+방법은  ``Select All`` from the ``Edit`` menu. Then select the ``Path -> Object to Path`` menu item 을 실행하면
 PATH로 변경이 됩니다.
 또한 가제보는 그룹핑을 지원치 않습니다. 도형을 그룹핑 하면 않됩니다.
 
