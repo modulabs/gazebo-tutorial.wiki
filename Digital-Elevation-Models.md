@@ -1,8 +1,9 @@
 # Overview
+
 디지털 고도 모델(DEM)은 지형표면에 대한 3D 표현입니다. 이 지형표면은 빌딩이나 초목들이 없는상태입니다.
 DEMS는 라이다,레이더,카메라같은 센서를 사용해서 만들어집니다.
 지형고도는 같은 고도를 이은 선으로 샘플링 됩니다.
-Wikipedia는 DEMS관련한 더 상세한것들을 얻기위한 소스입니다.
+Wikipedia는 DEMS와 관련한 더 상세한것들을 얻기위한 소스입니다.
 The term DEM is just a generic denomination, not a specific format. In fact, the DEMs can be represented as a grid of elevations (raster) or as a vector-based triangular irregular network (TIN). Currently, Gazebo only supports raster data in the supported formats available in GDAL.
 
 DEMS를 가제보에서 사용하게된 동기는 실제의 지형에서 시물레이션을 할수있다는 점이다.
@@ -10,23 +11,26 @@ DEMS를 가제보에서 사용하게된 동기는 실제의 지형에서 시물�
 
 # Bring DEM support to Gazebo
 DEM 화일을 사용하기 위해서는 GDAL 라이브러리를 설치해야 합니다.
+
 ```
 $ sudo apt-get install gdal-bin libgdal-dev python-gdal
 ```
 
 # DEM file and the definition into SDF format
+
 고도데이터를 제공하는 기관은 많이 있습니다.
 예를들어, Mount St.helens (80년대 화산폭발 전후)DEM 화일을 다운로드 받으세요
 이 화일들은 공개된 도메인이고,USGS에서 배포합니다.
 
 압축을 푸시고 이름을 "mtsthelens.dem" 로 하세요~
-```
-cd ~/Downloads
-wget https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/mtsthelens_before.zip
-unzip ~/Downloads/mtsthelens_before.zip -d /tmp
-mv /tmp/30.1.1.1282760.dem /tmp/mtsthelens.dem
 
 ```
+$ cd ~/Downloads
+$ wget https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/mtsthelens_before.zip
+$ unzip ~/Downloads/mtsthelens_before.zip -d /tmp
+$ mv /tmp/30.1.1.1282760.dem /tmp/mtsthelens.dem
+```
+
 보통, DEM 화일은 큰 해상도를 갖고있습니다.
 그래서 가제보로 다룰수 없습니다.
 그래서 DE화일의 해상도를 최적화 하기위한 좋은 방법이 있습니다.
@@ -37,10 +41,11 @@ mv /tmp/30.1.1.1282760.dem /tmp/mtsthelens.dem
 $ mkdir -p /tmp/media/dem/
 $ gdalwarp -ts 129 129 /tmp/mtsthelens.dem /tmp/media/dem/mtsthelens_129.dem
 ```
+
 가제보안에서 DEM 화일은 Heightmap image를 로드하는 방법과 같은 방법으로 로드 됩니다.
 가제보는 이 화일이 평면 이미지 또는 DEM 화일임을 자동으로 감지합니다.
 volcano.world 화일을 생성합니다. 그리고 다음 콘텐츠로 복사합니다.
-당신이 원하는 곳으로 화일을 저장합니다. 예를 들어 in /tmp
+당신이 원하는 곳으로 화일을 저장합니다.
 
 ```
 <?xml version="1.0" ?>
@@ -177,9 +182,11 @@ Global Land Cover Facility files 은 GeoTiff format, 입니다.
 
 DEM data는 보통 매우높은 해상도를 갖습니다.
 가제보에서 사용할수있을정도의 수준으로 해상도를 줄이기 위해 gdalwarp를 사용합니다.
+
 ```
 $ gdalwarp -ts <width> <height> <srcDEM> <targetDEM>
 ```
+
 DEM DATA는 종종 "holes" or "void" 지역을 포함합니다.
 이 섹션은 DEM화일 생성중에 데이타가 수집되지 않은 지역과 연관이 있습니다.
 HOLE CASE의 경우에, THE HOLE은 DEM안에 사용되는 데이타 타입중에서 최대 또는 최소수치에 해당이 됩니다.
@@ -194,6 +201,7 @@ HOLES들은 채워집니다.
 첫번째로 합치기를 원하는 DEMS 셋을 다운로드 합니다.
 패치는 다른것에 오버랩 되어있습니다,GDAL은 그들을 균일하게 합칠것입니다.
 당신의 현재 디렉토리가 합쳐질 준비가 된 Geotiff files를 포함하고 있다면, 다음 명령어를 수행하세요
+
 ```
 $ gdal_merge.py *.tif -o dem_merged.tif
 
