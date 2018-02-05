@@ -1,19 +1,29 @@
 # 1. Overview
+
 # Open the Building Editor
   1. 가제보를 설치합니다.
-  2. 가제포를 시작합니다.
+  2. 가제보를 시작합니다.
+  3. 
 ```
 $ gazebo
 ```
-  3. edit 메뉴=>B uilding Editor, or hit Ctrl+B 를 클릭합니다.
+
+  3. ``edit`` 메뉴 -> ``Building Editor``, or hit ``Ctrl+B`` 를 클릭합니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/empty_editor.png)
 
 # Graphical user interface
+
 이 에디터는 아래의 3가지 지역으로 구성이 되어있습니다.
-  1. Palette : 당신은 당신의 빌딩에서 특성 및 재질을 선택할수있습니다.
-  2. 2d view : 당신은 바닥,벽,윈도우,문,층계를 선택할수 있습니다.
-  3. 3d view : 당신은 당신빌딩의 미리보기 모습을 볼수있습니다. 이것은 또한 당신은 색상과 표면을 지정할수 있습니다.
+
+
+  - Palette : 당신은 당신의 빌딩에서 특성 및 재질을 선택할수있습니다.
+
+
+  - 2d view : 당신은 바닥,벽,윈도우,문,층계를 선택할수 있습니다.
+
+
+  - 3d view : 당신은 당신빌딩의 미리보기 모습을 볼수있습니다. 이것은 또한 당신은 색상과 표면을 지정할수 있습니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/editor_zones.png)
 
@@ -22,21 +32,30 @@ $ gazebo
 당신은 장면을 생성할수 있습니다. 스크레치 또는 존재하는 다른 이미지로 부터.
 이 이미지는 예를 들면 빌딩의 2d laser scan 이 될수도 있습니다.
 
-예제바닥을 얻시고 , 아래 같이 진행하세요~
+예제바닥을 얻으시고 , 아래 같이 진행하세요~
+
   1. import버튼 클릭, import image 화면이 나납니다.
-  2. step 1 : 당신이 저장해놓은 이미지를 선택하세요
+
+
+  2. 당신이 저장해놓은 이미지를 선택하세요
+
+
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/import_step_1.png)
+
+
   3. step 2 : 담장을 확실히 하기위해, 당은 올바른 스케일로되어진 이미지를 추적을 해야한다
-              당신은 이미지의 해상도를 셋팅 해야합니다.
-              우리가 만일 해상도를 안다면, 우리는 직접 타이핑 할수가 있습니다다.
-              이번 예시에서 우리는 결과를 모릅니다.그러나 우리는 실제세계거리(이미지상의 2지점간의 거리)압니다
-              그리서 우리는 해상도를 계산하는데 이용할수 있습니다.
+  당신은 이미지의 해상도를 셋팅 해야합니다.
+  우리가 만일 해상도를 안다면, 우리는 직접 타이핑 할수가 있습니다다.
+  이번 예시에서 우리는 결과를 모릅니다.그러나 우리는 실제세계거리(이미지상의 2지점간의 거리)압니다
+  그리서 우리는 해상도를 계산하는데 이용할수 있습니다.
      a. 벽의 한쪽끝을 클릭합니다. 당신은 마우스를 움직일때, 오렌지 라인은 아래에 보이는것처럼 나타납니다.
      b. 라인은 완료하기 위해 다른쪽 벽 끝을 클릭합니다.
      c. 이제 다이알로상의 7.5m를 타이핑 합니다. 해상도는 자동으로 계산됩니다
-     d. 다신은 그때 클릭합니다 ok
+     d. 당신은 그때 클릭합니다 ok
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/import_step_2.png)
+
+
   4. 이미지는 2d-view에 정상적이 스케일로 나타납니다.
 
 ```
@@ -74,9 +93,9 @@ $ gazebo
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/view_floorplan.png)
 
 # Add stairs
-바닥우에 계단이 업습니다. 어디딘 삽입하게 됩니다.
-  1. 팔렛에서, staur를 선택합니다.
-  2. 당신이ㅣ 2d view로 마우스를 움직일때,  계단은 그것과 함께 움직입니다. 3d view도 같이 움직입니다.  
+바닥위에 계단이 없습니다. 어디든 삽입하게 됩니다.
+  1. 팔렛에서, stair를 선택합니다.
+  2. 당신이 2d view로 마우스를 움직일때,  계단은 그것과 함께 움직입니다. 3d view도 같이 움직입니다.  
   3. 당신의 계단을 위한 위치를 선택하세요, 그리고 위치를 잡기위해 클릭하세요~
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_stairs.png)
@@ -85,17 +104,20 @@ $ gazebo
 우리는 1층 거의 되었고, 다른층을 만드세요
 2d view 끝단에 click on + 를 누르세요, 또는 오른쪽키 2d-view 와 add a level을 누르세요~
 새로운 레벨이 추가될때, 바닥은 자동으로 삽입이 됩니다. 만일 층계가 있다면, 계단위의 홀은 바닥으로 부터 없어질 겁니다( 빌딩이 저장될때)
-  note : 현재, 모든 바닥은 사각형입니다.
-  tip : 레벨 추가전에, 당신이 현재 레벨상 벽을 갖고있음을 확인하세요
-  tip : 현재, 모든 레벨에서의 벽은 새로운 레벨로 ㄹ복사도비니다. 디폴트 물질,
+  
+  * NOTE : 현재, 모든 바닥은 사각형입니다.
+  * TIP : 레벨 추가전에, 당신이 현재 레벨상 벽을 갖고있음을 확인하세요
+  * TIP : 현재, 모든 레벨에서의 벽은 새로운 레벨로 복사됩니다. 디폴트 물질,
         다른 어떤 특성도 복사되지 않습니다. 당신은 수작업으로 벽을 삭제해야 합니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_level.png)
 
 
 # Edit your building
-notes : 주의하세요, 당신의 빌딩을 편집할때, 에디터는 현재 당신의 undo할 옵션이 없습니다. 즉 undo 기능을 사용할수 없습니다. 
-   tip : 모든 측정은 미터 임
+
+* NOTE : 주의하세요, 당신의 빌딩을 편집할때, 에디터는 현재 당신의 undo할 옵션이 없습니다. 즉 undo 기능을 사용할수 없습니다. 
+
+* TIP : 모든 측정은 미터 임
 
 # Change levels
 우리는 레벨을 추가했으므로, 우리는 새로운 레벨로 가게될수 있습니다.
