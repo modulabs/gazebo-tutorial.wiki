@@ -3,6 +3,18 @@ Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 �
 
 이전처럼 Gazebo를 바로 실행해서 모델들을 Insert할 수 있지만 *.world 파일을 이용하면 처음부터 원하는 모델을을 Insert한 채로 Gazebo를 실행할 수 있다. 다음은 gripper.world 파일 예시다.
 
+world 파일을 위한 디렉토리 생성
+
+```
+$ mkdir -p ~/.gazebo/simple_gripper_tutorial
+```
+
+world 파일 생성
+
+```
+$ gedit ~/.gazebo/simple_gripper_tutorial/gripper.world
+```
+
 ```xml
 <?xml version="1.0"?>
   <sdf version="1.4">
@@ -25,14 +37,22 @@ Gazebo 설치하면 home 폴더에 ~/.gazebo/models 폴더가 생성되는데 �
     </world>
   </sdf>
 ```
+
 world에서 ground_plane, sun, my_gripper 모델을 불러들이고 있다. 참고로 'model://' 다음에 오는 이름은 model.config 파일과 *.sdf 파일들이 생성되는 디렉토리 이름이다.
 
 먼저 모델 파일 생성을 위해서 ~/.gazebo/models에 해당 디렉토리를 생성한다.
 
+```
     $ mkdir -p ~/.gazebo/models/my_gripper
     $ cd ~/.gazebo/models/my_gripper
+```
 
 Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한다. (model.config 파일은 이름을 임의로 지을 수 없다!)
+
+```
+$ gedit ~/.gazebo/models/my_gripper/model.config
+```
+
 
 ```xml
 <?xml version="1.0"?>
@@ -52,6 +72,11 @@ Gripper 모델 파일은 model.config, simple_gripper.sdf 두 개를 생성한�
   </description>
 </model>
 ```
+
+```
+$ gedit ~/.gazebo/models/my_gripper/simple_gripper.sdf
+```
+
 ```xml
 <?xml version="1.0"?>
 <sdf version="1.4">
@@ -310,9 +335,11 @@ model.config와 simple_gripper.sdf 파일에 대한 설명은 생략한다.
 
 다음으로 world 파일을 실행한다.
 
-    $ gazebo ~/simple_gripper_tutorial/gripper.world
+```
+    $ gazebo ~/.gazebo/simple_gripper_tutorial/gripper.world
+```
 
 설명한대로 ground_plane, simple_gripper 가 기본으로 Insert되어 있는 Gazebo 화면을 볼 수 있다.
-모델에 우클릭을 하고 "View->Joints"와 "View->Wireframe"을 선택해주면 조인트가 좌표계로 디스플레이 되는 것을 볼 수 있다.
+모델에 우클릭을 하고 ``View``->``Joints``와 ``View``->``Wireframe``을 선택해주면 조인트가 좌표계로 디스플레이 되는 것을 볼 수 있다.
 
 또한 모델의 조인트에 힘을 가해볼 수 있는데 오른쪽 가운데 표시된 핸들을 왼쪽으로 드래그 하면 Joints 탭이 생긴다. 그 다음 모델을 클릭해주면 Force, Position, Velocity 탭에서 각 조인트들에 힘이나 위치, 속도 등을 가해볼 수 있다.
