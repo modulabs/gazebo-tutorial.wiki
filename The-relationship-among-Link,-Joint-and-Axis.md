@@ -2,11 +2,9 @@
 
 ## 2. Link - Link 관계
 
-## 3. Link - Link 관계
+## 3. Link - Joint 관계
 
-## 4. Link - Joint 관계
-
-## 5. Joint - Axis 관계
+## 4. Joint - Axis 관계
 
 ```xml
     <?xml version="1.0"?>
