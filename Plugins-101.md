@@ -144,35 +144,35 @@ $ make
 ````
 $ export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:~/gazebo_plugin_tutorial/build
 ````
-    Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, **~/.bashrc** 파일에 위 내용을 추가해라.
+ Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, **~/.bashrc** 파일에 위 내용을 추가해라.
 
 # Using a Plugin
 
-Once you have a plugin compiled as a shared library (see above), you can attach it to a world or model in an SDF file (see SDF documentation for more info). On startup, Gazebo parses the SDF file, locates the plugin, and loads the code. It is important that Gazebo is capable of finding the plugin. Either the full path to the plugin is specified, or the plugin exists in one of the paths in the GAZEBO_PLUGIN_PATH environment variable.
+플러그인을 위와같이 공유 라이브러리로 컴파일하면, world, model, 또는 SDF 파일 (상세 정보는 [SDF 문서](http://sdformat.org/spec) 참고)에 연결할 수 있다. 시작 시 가제보는 SDF 파일을 분석(parsing)하고, 플러그인을 찾아 코드를 로드한다. 가제보가 플러그인을 찾을 수 있는 것이 중요하다. 플러그인에 대한 전체 경로가 지정되었거나 플러그인이 GAZEBO_PLUGIN_PATH 환경변수의 경로에 존재해야 한다.
 
-Create a world file and copy the code below into it. The example world file can also be found in examples/plugins/hello_world/hello.world.
+world 파일을 만들고 아래 코드를 복사한다. 예제 파일은 [examples/plugins/hello_world/hello.world](https://bitbucket.org/osrf/gazebo/src/gazebo6/examples/plugins/hello_world/hello.world?fileviewer=file-view-default)에서 찾을 수 있다.
 
-$ gedit ~/gazebo_plugin_tutorial/hello.world
-
+    $ gedit ~/gazebo_plugin_tutorial/hello.world
+````xml
 <?xml version="1.0"?>
 <sdf version="1.4">
   <world name="default">
     <plugin name="hello_world" filename="libhello_world.so"/>
   </world>
 </sdf>
+````
+이제 가제보와 함께 실행한다:
 
-Now open it with gzserver:
+    $ gzserver ~/gazebo_plugin_tutorial/hello.world --verbose
 
-$ gzserver ~/gazebo_plugin_tutorial/hello.world --verbose
+아래와 비슷한 결과를 볼 수 있다:
 
-You should see output similar to:
+```Gazebo multi-robot simulator, version 6.1.0```
+```Copyright (C) 2012-2015 Open Source Robotics Foundation.```
+```Released under the Apache 2 License.```
+```http://gazebosim.org```
 
-Gazebo multi-robot simulator, version 6.1.0
-Copyright (C) 2012-2015 Open Source Robotics Foundation.
-Released under the Apache 2 License.
-http://gazebosim.org
-
-[Msg] Waiting for master.
-[Msg] Connected to gazebo master @ http://127.0.0.1:11345
-[Msg] Publicized address: 172.23.1.52
-Hello World!
+```[Msg] Waiting for master.```
+```[Msg] Connected to gazebo master @ http://127.0.0.1:11345```
+```[Msg] Publicized address: 172.23.1.52```
+```Hello World!```
