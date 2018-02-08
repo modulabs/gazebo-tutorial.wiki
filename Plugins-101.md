@@ -43,4 +43,32 @@
 
 먼저 debian에서 가제보를 설치했다면, 가제보 개발 파일을 설치했는지 확인해라. 만약 source로부터 가제보를 설치했다면, 이 단계를 무시할 수 있다. 만약 가제보 6가 아닌 다른 버전을 가지고 있다면, 버전을 6으로 바꾸어라.
 
-   sudo apt-get install libgazebo6-dev
+    sudo apt-get install libgazebo6-dev
+
+Next, make a directory and a .cc file for the new plugin:
+
+    $ mkdir ~/gazebo_plugin_tutorial
+    $ cd ~/gazebo_plugin_tutorial
+    $ gedit hello_world.cc
+
+Copy the following into hello_world.cc:
+
+    #include <gazebo/gazebo.hh>
+    
+    namespace gazebo
+    {
+      class WorldPluginTutorial : public WorldPlugin
+      {
+        public: WorldPluginTutorial() : WorldPlugin()
+                {
+                  printf("Hello World!\n");
+                }
+    
+        public: void Load(physics::WorldPtr _world, sdf::ElementPtr _sdf)
+                {
+                }
+      };
+      GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
+    }
+
+The above code is also located in the Gazebo sources: [examples/plugins/hello_world/hello_world.cc](examples/plugins/hello_world/hello_world.cc), along with an appropriate CMakeLists.txt file.
