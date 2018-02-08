@@ -30,3 +30,9 @@
   * [[Log filtering]]
   * [[Applying Force/Torque]]
   * [[Instrument HDF5 Datasets]]
+* Write a plugin
+  * [[Plugins 101]]
+  * [[Model plugins]]
+  * [[World plugins]]
+  * [[Programmatic World Control]]
+  * [[System Plugin]]
