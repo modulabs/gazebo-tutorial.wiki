@@ -135,6 +135,6 @@ $ make
 
     $ fg
 
-> 그리고 `Ctrl-C`를 눌러 종료한다. 아니면, gzserver process를 강제종료(kill)한다:
+> 그리고 `Ctrl-C`를 눌러 종료한다. 아니면, gzserver process를 종료시킨다(kill):
 
     $ killall gzserver
