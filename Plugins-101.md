@@ -81,21 +81,21 @@ namespace gazebo
 {
 ```
 
-[gazebo/gazebo.hh](https://bitbucket.org/osrf/gazebo/src/gazebo6/gazebo/gazebo_core.hh?fileviewer=file-view-default) 파일은 기본 가제보 함수의 핵심 요소를 포함하고 있다.It doesn't include gazebo/physics/physics.hh, gazebo/rendering/rendering.hh, or gazebo/sensors/sensors.hh as those should be included on a case by case basis. All plugins must be in the gazebo namespace.
-
+[gazebo/gazebo.hh](https://bitbucket.org/osrf/gazebo/src/gazebo6/gazebo/gazebo_core.hh?fileviewer=file-view-default) 파일은 기본 가제보 함수의 핵심 요소를 포함하고 있다. **gazebo/physics/physics.hh**, 또는 **gazebo/rendering/rendering.hh**, **gazebo/sensors/sensors.hh**는 사례별로 포함되어야 하므로 포함되어있지 않다. 모든 플러그인은 가제보 네임스페이스 (namespace)가 있어야 한다.
+```cpp
   class WorldPluginTutorial : public WorldPlugin
   {
     public: WorldPluginTutorial() : WorldPlugin()
             {
               printf("Hello World!\n");
             }
-
-Each plugin must inherit from a plugin type, which in this case is the WorldPlugin class.
-
+```
+ 플로그인은 플러그인 타입을 상속해야 하며, 이 경우는 WorldPlugin class를 상속한 것이다.
+```cpp
     public: void Load(physics::WorldPtr _world, sdf::ElementPtr _sdf)
             {
             }
-
+```
 The only other mandatory function is Load which receives an SDF element that contains the elements and attributes specified in loaded SDF file.
 
   GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
