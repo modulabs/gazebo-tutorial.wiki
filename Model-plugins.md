@@ -57,7 +57,7 @@ namespace gazebo
 # Compiling the Plugin
 
 [Hello WorldPlugin tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)을 해보았다면, `~/gazebo_plugin_tutorial/CMakeLists.txt`파일에 아래 행을 추가해야 한
-````
+````cmake
 add_library(model_push SHARED model_push.cc)
 target_link_libraries(model_push ${GAZEBO_LIBRARIES})
 ````
