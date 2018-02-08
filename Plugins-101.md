@@ -81,7 +81,7 @@ namespace gazebo
 {
 ```
 
-[gazebo/gazebo.hh](https://bitbucket.org/osrf/gazebo/src/gazebo6/gazebo/gazebo_core.hh?fileviewer=file-view-default) 파일은 기본 가제보 함수의 핵심 요소를 포함하고 있다. **gazebo/physics/physics.hh**, 또는 **gazebo/rendering/rendering.hh**, **gazebo/sensors/sensors.hh**는 사례별로 포함되어야 하므로 포함되어있지 않다. 모든 플러그인은 가제보 네임스페이스 (namespace)가 있어야 한다.
+[gazebo/gazebo.hh](https://bitbucket.org/osrf/gazebo/src/gazebo6/gazebo/gazebo_core.hh?fileviewer=file-view-default) 파일은 기본 가제보 함수의 핵심 요소를 포함하고 있다. `gazebo/physics/physics.hh`, 또는 `gazebo/rendering/rendering.hh`, `gazebo/sensors/sensors.hh`는 사례별로 포함되어야 하므로 포함되어있지 않다. 모든 플러그인은 가제보 네임스페이스 (namespace)가 있어야 한다.
 ```cpp
   class WorldPluginTutorial : public WorldPlugin
   {
@@ -90,7 +90,7 @@ namespace gazebo
               printf("Hello World!\n");
             }
 ```
-플러그인은 플러그인 타입을 상속해야 하며, 이 경우는 **WorldPlugin** class를 상속한 것이다.
+플러그인은 플러그인 타입을 상속해야 하며, 이 경우는 `WorldPlugin` class를 상속한 것이다.
 ```cpp
     public: void Load(physics::WorldPtr _world, sdf::ElementPtr _sdf)
             {
@@ -100,7 +100,7 @@ namespace gazebo
 ```cpp
   GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
 ```
-마지막으로, 플러그인은 GZ_REGISTER_WORLD_PLUGIN 매크로(macro)를 사용하여 시뮬레이터에 등록해야 한다. 이 매크로의 유일한 파라미터(parameter)는 클래스 이름이다. 각 플러그인 타입에 따라 사용하는 매크로가 있다: **GZ_REGISTER_MODEL_PLUGIN**, **GZ_REGISTER_SENSOR_PLUGIN**, **GZ_REGISTER_GUI_PLUGIN**, **GZ_REGISTER_SYSTEM_PLUGIN** and **GZ_REGISTER_VISUAL_PLUGIN**.
+마지막으로, 플러그인은 `GZ_REGISTER_WORLD_PLUGIN` 매크로(macro)를 사용하여 시뮬레이터에 등록해야 한다. 이 매크로의 유일한 파라미터(parameter)는 클래스 이름이다. 각 플러그인 타입에 따라 사용하는 매크로가 있다: `GZ_REGISTER_MODEL_PLUGIN`, `GZ_REGISTER_SENSOR_PLUGIN`, `GZ_REGISTER_GUI_PLUGIN`, `GZ_REGISTER_SYSTEM_PLUGIN` and `GZ_REGISTER_VISUAL_PLUGIN`.
 
 다음 섹션에서는 이 플러그인을 컴파일 하는 방법에 대하여 설명한다. 
 
@@ -108,7 +108,7 @@ namespace gazebo
 
 가제보가 올바르게 [설치](http://gazebosim.org/tutorials?cat=install)되어있는지 확인한다.
 
-위 플러그인을 컴파일하려면 **~/gazebo_plugin_tutorial/CMakeLists.txt*을 생성해야 한다:
+위 플러그인을 컴파일하려면 `~/gazebo_plugin_tutorial/CMakeLists.txt`을 생성해야 한다:
 
     $ gedit ~/gazebo_plugin_tutorial/CMakeLists.txt
 
@@ -138,17 +138,17 @@ $ cd ~/gazebo_plugin_tutorial/build
 $ cmake ../
 $ make
 ````
-컴파일하면 가제보 시뮬레이션에 삽입할 수 있는 공유라이브러리가 생성된다: **~/gazebo_plugin_tutorial/build/libhello_world.so**
+컴파일하면 가제보 시뮬레이션에 삽입할 수 있는 공유라이브러리가 생성된다: `~/gazebo_plugin_tutorial/build/libhello_world.so`
 
 마지막으로 라이브러리 경로를 GAZEBO_PLUGIN_PATH에 추가한다:
 ````
 $ export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:~/gazebo_plugin_tutorial/build
 ````
- Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, **~/.bashrc** 파일에 위 내용을 추가해라.
+ Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, `~/.bashrc` 파일에 위 내용을 추가해라.
 
 # Using a Plugin
 
-플러그인을 위와같이 공유 라이브러리로 컴파일하면, world, model, 또는 SDF 파일 (상세 정보는 [SDF 문서](http://sdformat.org/spec) 참고)에 연결할 수 있다. 시작 시 가제보는 SDF 파일을 분석(parsing)하고, 플러그인을 찾아 코드를 로드한다. 가제보가 플러그인을 찾을 수 있는 것이 중요하다. 플러그인에 대한 전체 경로가 지정되었거나 플러그인이 GAZEBO_PLUGIN_PATH 환경변수의 경로에 존재해야 한다.
+플러그인을 위와같이 공유 라이브러리로 컴파일하면, world, model, 또는 SDF 파일 (상세 정보는 [SDF 문서](http://sdformat.org/spec) 참고)에 연결할 수 있다. 시작 시 가제보는 SDF 파일을 분석(parsing)하고, 플러그인을 찾아 코드를 로드한다. 가제보가 플러그인을 찾을 수 있는 것이 중요하다. 플러그인에 대한 전체 경로가 지정되었거나 플러그인이 `GAZEBO_PLUGIN_PATH` 환경변수의 경로에 존재해야 한다.
 
 world 파일을 만들고 아래 코드를 복사한다. 예제 파일은 [examples/plugins/hello_world/hello.world](https://bitbucket.org/osrf/gazebo/src/gazebo6/examples/plugins/hello_world/hello.world?fileviewer=file-view-default)에서 찾을 수 있다.
 
@@ -166,13 +166,14 @@ world 파일을 만들고 아래 코드를 복사한다. 예제 파일은 [examp
     $ gzserver ~/gazebo_plugin_tutorial/hello.world --verbose
 
 아래와 비슷한 결과를 볼 수 있다:
+```
+Gazebo multi-robot simulator, version 6.1.0
+Copyright (C) 2012-2015 Open Source Robotics Foundation.
+Released under the Apache 2 License.
+http://gazebosim.org
 
-```Gazebo multi-robot simulator, version 6.1.0```
-```Copyright (C) 2012-2015 Open Source Robotics Foundation.```
-```Released under the Apache 2 License.```
-```http://gazebosim.org```
-
-```[Msg] Waiting for master.```
-```[Msg] Connected to gazebo master @ http://127.0.0.1:11345```
-```[Msg] Publicized address: 172.23.1.52```
-```Hello World!```
+[Msg] Waiting for master.
+[Msg] Connected to gazebo master @ http://127.0.0.1:11345
+[Msg] Publicized address: 172.23.1.52```
+Hello World!
+```
