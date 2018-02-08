@@ -52,23 +52,23 @@
     $ gedit hello_world.cc
 
 Copy the following into hello_world.cc 에 아래 내용을 복사한다: 
+````
+#include <gazebo/gazebo.hh>
 
-    #include <gazebo/gazebo.hh>
-    
-    namespace gazebo
-    {
-      class WorldPluginTutorial : public WorldPlugin
-      {
-        public: WorldPluginTutorial() : WorldPlugin()
-                {
-                  printf("Hello World!\n");
-                }
-    
-        public: void Load(physics::WorldPtr _world, sdf::ElementPtr _sdf)
-                {
-                }
-      };
-      GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
-    }
+namespace gazebo
+{
+  class WorldPluginTutorial : public WorldPlugin
+  {
+    public: WorldPluginTutorial() : WorldPlugin()
+            {
+              printf("Hello World!\n");
+            }
 
+    public: void Load(physics::WorldPtr _world, sdf::ElementPtr _sdf)
+            {
+            }
+  };
+  GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
+}
+```` 
 위 코드는 the Gazebo sources에 있으며, 그에 맞는 CMakeLists.txt 파일도 함께있다: [examples/plugins/hello_world/hello_world.cc](examples/plugins/hello_world/hello_world.cc), 
