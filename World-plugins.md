@@ -180,7 +180,7 @@ class Factory : public WorldPlugin
 # Compile
 
 [Plugin Overview Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101) 과정을 거쳤다면, 위 코드를 `~/gazebo_plugin_tutorial/factory.cc`로 저장하고 `~/gazebo_plugin_tutorial/CMakeLists.txt`에 다음행을 추가하면 된다. 
-````
+````cmake
 add_library(factory SHARED factory.cc)
 target_link_libraries(factory
   ${GAZEBO_LIBRARIES}
