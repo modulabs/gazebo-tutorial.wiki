@@ -35,13 +35,13 @@
 
 각 플러그인은 가제보의 다른 요소로 관리된다. 예를 들어, Model Plugin은 가제보의 특정 모델에 첨부하여 제어된다. 마찬가지로 World plugin 은 world에, Sensor plugin은 특정 센서에 적용된다. System plugin은 명령줄 (command line)에서 지정되고, 가제보가 시작하는 동안 로딩된다. 이 플러그인은 사용자가 시작 프로세스(Startup process)를 제어할 수 있도록 제공한다.
 
-플러그인은 원하는 기능을 기반으로 선택해야 한다. World plugin은 물리 엔진, 주변 조명 등의 world 속석을 제어하는데 사용해라. Model plugin 은 모델의 조인트 및 상태를 제어하는데 사용해라. Sensor plugin은 센서 정보를 수집하고 센서 속성을 제어하는데 사용해라.
+플러그인은 원하는 기능을 기반으로 선택해야 한다. World plugin은 물리 엔진, 주변 조명 등의 world 속성을 제어하는데 사용한다. Model plugin 은 모델의 조인트 및 상태를 제어하는데 사용한다. Sensor plugin은 센서 정보를 수집하고 센서 속성을 제어하는데 사용한다.
 
 # Hello WorldPlugin!
 
 플러그인은 단순하게 설계되어있다. Bare bones world plugin은 몇 가지 멤버 함수가 있는 클래스로 구성되어있다.
 
-먼저 debian에서 가제보를 설치했다면, 가제보 개발 파일을 설치했는지 확인해라. 만약 source로부터 가제보를 설치했다면, 이 단계를 무시할 수 있다. 만약 가제보 6가 아닌 다른 버전을 가지고 있다면, 버전을 6으로 바꾸어라.
+먼저 debian에서 가제보를 설치했다면, 가제보 개발 파일을 설치했는지 확인해라. 만약 source로 가제보를 설치했다면, 이 단계를 무시할 수 있다. 만약 가제보 6가 아닌 다른 버전을 가지고 있다면, 버전을 6으로 바꾸어라.
 
     sudo apt-get install libgazebo6-dev
 
@@ -51,7 +51,7 @@
     $ cd ~/gazebo_plugin_tutorial
     $ gedit hello_world.cc
 
-Copy the following into hello_world.cc 에 아래 내용을 복사한다: 
+`hello_world.cc` 에 아래 내용을 복사한다: 
 ````cpp
 #include <gazebo/gazebo.hh>
 
@@ -81,7 +81,7 @@ namespace gazebo
 {
 ```
 
-[gazebo/gazebo.hh](https://bitbucket.org/osrf/gazebo/src/gazebo6/gazebo/gazebo_core.hh?fileviewer=file-view-default) 파일은 기본 가제보 함수의 핵심 요소를 포함하고 있다. `gazebo/physics/physics.hh`, 또는 `gazebo/rendering/rendering.hh`, `gazebo/sensors/sensors.hh`는 사례별로 포함되어야 하므로 포함되어있지 않다. 모든 플러그인은 가제보 네임스페이스 (namespace)가 있어야 한다.
+[gazebo/gazebo.hh](https://bitbucket.org/osrf/gazebo/src/gazebo6/gazebo/gazebo_core.hh?fileviewer=file-view-default) 파일은 기본 가제보 함수의 핵심 요소를 포함하고 있다. `gazebo/physics/physics.hh`, 또는 `gazebo/rendering/rendering.hh`, `gazebo/sensors/sensors.hh`는 필요시에 포함되어야하므로 포함되어있지 않다. 모든 플러그인은 가제보 네임스페이스 (namespace)가 있어야 한다.
 ```cpp
   class WorldPluginTutorial : public WorldPlugin
   {
@@ -96,7 +96,7 @@ namespace gazebo
             {
             }
 ```
-`Load` 함수의 다른 인자는 SDF인데, 로드된 SDF 파일에는 요소(elements)와 속성(attributes)이 포함되어있다. 
+`Load` 함수의에서 다른 인자는 SDF인데, 로드된 SDF 파일에는 요소(elements)와 속성(attributes)이 포함되어있다. 
 ```cpp
   GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
 ```
@@ -140,15 +140,15 @@ $ make
 ````
 컴파일하면 가제보 시뮬레이션에 삽입할 수 있는 공유라이브러리가 생성된다: `~/gazebo_plugin_tutorial/build/libhello_world.so`
 
-마지막으로 라이브러리 경로를 GAZEBO_PLUGIN_PATH에 추가한다:
+마지막으로 라이브러리 경로를 `GAZEBO_PLUGIN_PATH`에 추가한다:
 ````
 $ export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:~/gazebo_plugin_tutorial/build
 ````
- Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, `~/.bashrc` 파일에 위 내용을 추가해라.
+> Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, `~/.bashrc` 파일에 위 내용을 추가해라.
 
 # Using a Plugin
 
-플러그인을 위와같이 공유 라이브러리로 컴파일하면, world, model, 또는 SDF 파일 (상세 정보는 [SDF 문서](http://sdformat.org/spec) 참고)에 연결할 수 있다. 시작 시 가제보는 SDF 파일을 분석(parsing)하고, 플러그인을 찾아 코드를 로드한다. 가제보가 플러그인을 찾을 수 있는 것이 중요하다. 플러그인에 대한 전체 경로가 지정되었거나 플러그인이 `GAZEBO_PLUGIN_PATH` 환경변수의 경로에 존재해야 한다.
+플러그인을 위와같이 공유 라이브러리로 컴파일하면, world, model, 또는 SDF 파일 (상세 정보는 [SDF 문서](http://sdformat.org/spec) 참고)에 연결할 수 있다. 시작 시 가제보는 SDF 파일을 분석(parsing)하고, 플러그인을 찾아 코드를 로드한다. 가제보가 플러그인을 찾을 수 있게 하는 것이 중요하다. 플러그인에 대한 전체 경로가 지정되었거나 플러그인이 `GAZEBO_PLUGIN_PATH` 환경변수의 경로에 존재해야 한다.
 
 world 파일을 만들고 아래 코드를 복사한다. 예제 파일은 [examples/plugins/hello_world/hello.world](https://bitbucket.org/osrf/gazebo/src/gazebo6/examples/plugins/hello_world/hello.world?fileviewer=file-view-default)에서 찾을 수 있다.
 
