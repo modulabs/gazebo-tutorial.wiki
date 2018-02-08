@@ -45,13 +45,13 @@
 
     sudo apt-get install libgazebo6-dev
 
-Next, make a directory and a .cc file for the new plugin:
+그리고 새로운 플러그인을 위한 디렉토리와 .cc 파일을 만든다:
 
     $ mkdir ~/gazebo_plugin_tutorial
     $ cd ~/gazebo_plugin_tutorial
     $ gedit hello_world.cc
 
-Copy the following into hello_world.cc:
+Copy the following into hello_world.cc 에 아래 내용을 복사한다: 
 
     #include <gazebo/gazebo.hh>
     
@@ -71,4 +71,4 @@ Copy the following into hello_world.cc:
       GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
     }
 
-The above code is also located in the Gazebo sources: [examples/plugins/hello_world/hello_world.cc](examples/plugins/hello_world/hello_world.cc), along with an appropriate CMakeLists.txt file.
+위 코드는 the Gazebo sources에 있으며, 그에 맞는 CMakeLists.txt 파일도 함께있다.: [examples/plugins/hello_world/hello_world.cc](examples/plugins/hello_world/hello_world.cc), 
