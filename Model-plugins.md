@@ -2,19 +2,19 @@
 
 [Overview / HelloWorld](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101) Plugin Tutorial
 
- Note: 만약에 이전 튜토리얼에서 계속 하고있다면, 아래 나오는 튜토리얼에서 적절한 `#include`를 넣어줘야 한다.
+> Note: 만약에 이전 튜토리얼에서 계속 하고있다면, 아래 나오는 튜토리얼에서 적절한 `#include`를 넣어줘야 한다.
 
 Code
 
-Source: gazebo/examples/plugins/model_push
+Source: [gazebo/examples/plugins/model_push](https://bitbucket.org/osrf/gazebo/src/gazebo8/examples/plugins/model_push/)
 
-Plugins allow complete access to the physical properties of models and their underlying elements (links, joints, collision objects). The following plugin will apply a linear velocity to its parent model.
-
+플러그인은 모델의 물리적 속성과 기본 요소 (링크, 조인트, 충돌 객체)에 대한 완벽한 접근을 허용한다. 다음 플러그인은 상위 모델에 선속도를 적용한다.
+````
 $ cd ~/gazebo_plugin_tutorial
 $ gedit model_push.cc
-
+````
 Plugin Code:
-
+````
 #include <functional>
 #include <gazebo/gazebo.hh>
 #include <gazebo/physics/physics.hh>
@@ -53,26 +53,28 @@ namespace gazebo
   // Register this plugin with the simulator
   GZ_REGISTER_MODEL_PLUGIN(ModelPush)
 }
-Compiling the Plugin
+````
+# Compiling the Plugin
 
-Assuming the reader has gone through the Hello WorldPlugin tutorial all that needs to be done is to add the following lines to ~/gazebo_plugin_tutorial/CMakeLists.txt
-
+[Hello WorldPlugin tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)을 해보았다면, `~/gazebo_plugin_tutorial/CMakeLists.txt`파일에 아래 행을 추가해야 한
+````
 add_library(model_push SHARED model_push.cc)
 target_link_libraries(model_push ${GAZEBO_LIBRARIES})
-
-Compiling this code will result in a shared library, ~/gazebo_plugin_tutorial/build/libmodel_push.so, that can be inserted in a Gazebo simulation.
-
+````
+이 코드를 컴파일하면 가제보 시뮬레이션에 삽입할 수 있는 공유 라이브러리 `~/gazebo_plugin_tutorial/build/libmodel_push.so` 가 생성된다.
+````
 $ cd ~/gazebo_plugin_tutorial/build
 $ cmake ../
 $ make
+````
+# Running the Plugin
 
-Running the Plugin
-
-This plugin is used in the world file examples/plugins/model_push/model_push.world.
-
+이 플러그인은 world 파일 `examples/plugins/model_push/model_push.world` 에서 사용된다.
+``` 
 $ cd ~/gazebo_plugin_tutorial
 $ gedit model_push.world
-
+``` 
+``` xml
 <?xml version="1.0"?> 
 <sdf version="1.4">
   <world name="default">
@@ -110,10 +112,13 @@ $ gedit model_push.world
     </model>        
   </world>
 </sdf>
-
+``` 
 플러그인을 모델에 부착하는 후크(hook)는 모델 요소의 마지막에 지정된다:
 
+**복사하지 마시오. 아래는 참고 목적임**
+``` 
 <plugin name="model_push" filename="libmodel_push.so"/>
+```
 
 라이브러리 경로를 `GAZEBO_PLUGIN_PATH`에 추가한다:
 
