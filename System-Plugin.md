@@ -95,17 +95,17 @@ namespace gazebo
 첫 번째 업데이트에서 사용자가 카메라 (그래픽 인터페이스에서 사용된 카메라)에 대한 포인터를 가져와 프레임 저장을 활성화 한다. 
 
 1. 사용자의 카메라를 가져온다
-
+````cpp
     this->userCam = gui::get_active_camera();
-
+````
 2. 프레임 저장을 enable 한다
-
+````cpp
     this->userCam->EnableSaveFrame(true);
-
+````
 3. 프레임이 저장될 위치를 지정한다
-
+````cpp
     this->userCam->SetSaveFramePathname("/tmp/gazebo_frames");
-
+````
 # Compiling Camera Plugin
 
 [Hello WorldPlugin tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)을 거쳤다면 `~/gazebo_plugin_tutorial/CMakeLists.txt`에 아래 내용을 추가한다.
