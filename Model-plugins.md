@@ -2,9 +2,9 @@
 
 [Overview / HelloWorld](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101) Plugin Tutorial
 
-> Note: 만약에 이전 튜토리얼에서 계속 하고있다면, 아래 나오는 튜토리얼에서 적절한 `#include`를 넣어줘야 한다.
+> Note: 만약에 이전 튜토리얼에서 계속 하고있다면, 아래 나오는 튜토리얼에 적절한 `#include`를 넣어줘야 한다.
 
-Code
+# Code
 
 Source: [gazebo/examples/plugins/model_push](https://bitbucket.org/osrf/gazebo/src/gazebo8/examples/plugins/model_push/)
 
