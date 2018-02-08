@@ -115,10 +115,10 @@ $ gedit model_push.world
 ``` 
 플러그인을 모델에 부착하는 후크(hook)는 모델 요소의 마지막에 지정된다:
 
-``` 
 **아래 내용은 복사하지 마시오!!! 아래는 참고 목적임**
+````
 <plugin name="model_push" filename="libmodel_push.so"/>
-```
+````
 
 라이브러리 경로를 `GAZEBO_PLUGIN_PATH`에 추가한다:
 
