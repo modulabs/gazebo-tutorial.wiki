@@ -1,25 +1,25 @@
-Prerequisites:
+# Prerequisites:
 
-    Model Manipulation
-    Plugin Tutorial
+* [Model Manipulation](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Model-plugins)
+* [Plugin Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)
 
-Code:
+# Code:
 
-Source code: gazebo/examples/plugins/factory
+Source code: [gazebo/examples/plugins/factory](https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/factory/)
 
-It can be useful to control what models exist in a running simulation, and when they should be inserted. This tutorial demonstrates how to insert predefined and custom models into Gazebo.
+실행중인 시뮬레이션에서 어떤 모델이 존재하는지 그리고 언제 삽입되어야 하는지를 제어하는 것은 유용할 수 있다. 이번 튜토리얼에서는 사전 정의된 모델과 사용자 정의 모델을 가제보에 삽입하는 방법을 설명한다.
 
-Use the gazebo_plugin_tutorial from the previous plugin tutorials
-
+이전에 설명한 `gazebo_plugin_tutorial`을 사용한다
+````
 $ mkdir ~/gazebo_plugin_tutorial
 $ cd ~/gazebo_plugin_tutorial
+````
+새로운 파일을 생성한다:
 
-Create a new source file:
+    $ gedit factory.cc
 
-$ gedit factory.cc
-
-Copy the following code into the factory.cc file:
-
+`factory.cc` 파일에 아래 내용을 복사한다:
+````cpp
 #include <ignition/math/Pose3.hh>
 #include "gazebo/physics/physics.hh"
 #include "gazebo/common/common.hh"
@@ -95,11 +95,11 @@ class Factory : public WorldPlugin
 // Register this plugin with the simulator
 GZ_REGISTER_WORLD_PLUGIN(Factory)
 }
+````
+# The Code Explained
 
-The Code Explained
-
-The first part of the code creates a world plugin.
-
+코드의 첫부분에 world 러그인을 생성한다.
+````cpp
 #include <ignition/math/Pose3.hh>
 #include "gazebo/physics/physics.hh"
 #include "gazebo/common/common.hh"
@@ -110,8 +110,8 @@ namespace gazebo
 class Factory : public WorldPlugin
 {
   public: void Load(physics::WorldPtr _parent, sdf::ElementPtr /*_sdf*/)
-
-Within the Load function are three different methods for model insertion.
+````
+`Load` 함수에서  Within the  function are three different methods for model insertion.
 
 The first method uses a World method to load a model based on a file in the resource path defined by the GAZEBO_MODEL_PATH environment variable.
 
