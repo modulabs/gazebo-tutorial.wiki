@@ -33,7 +33,7 @@
 5. Visual
 6. GUI (Graphical User Interface)
 
-각 플러그인은 가제보의 다른 요소로 관리된다. 예를 들어, Model Plugin은 가제보의 특정 모델에 첨부하여 제어된다. 마찬가지로 World plugin 은 world에, Sensor plugin은 특정 센서에 적용된다. System plugin은 명령줄 (command line)에서 지정되고, 가제보가 시작하는 동안 로딩된다. 이 플러그인은 사용자가 시작 프로세스(tartup process)를 제어할 수 있도록 제공한다.
+각 플러그인은 가제보의 다른 요소로 관리된다. 예를 들어, Model Plugin은 가제보의 특정 모델에 첨부하여 제어된다. 마찬가지로 World plugin 은 world에, Sensor plugin은 특정 센서에 적용된다. System plugin은 명령줄 (command line)에서 지정되고, 가제보가 시작하는 동안 로딩된다. 이 플러그인은 사용자가 시작 프로세스(Startup process)를 제어할 수 있도록 제공한다.
 
 플러그은 원하는 기능을 기반으로 선택해야 한다. World plugin은 물리 엔진, 주변 조명 등의 world 속석을 제어하는데 사용해라. Model plugin 은 모델의 조인트 및 상태를 제어하는데 사용해라. Sensor plugin은 센서 정보를 수집하고 센서 속성을 제어하는데 사용해라.
 
