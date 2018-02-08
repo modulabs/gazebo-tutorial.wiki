@@ -94,15 +94,15 @@ namespace gazebo
 
 첫 번째 업데이트에서 사용자가 카메라 (그래픽 인터페이스에서 사용된 카메라)에 대한 포인터를 가져와 프레임 저장을 활성화 한다. 
 
-1. Get the user camera
+1. 사용자의 카메라를 가져온다
 
     this->userCam = gui::get_active_camera();
 
-2. Enable save frames
+2. 프레임 저장을 enable 한다
 
     this->userCam->EnableSaveFrame(true);
 
-3. Set the location to save frames
+3. 프레임이 저장될 위치를 지정한다
 
     this->userCam->SetSaveFramePathname("/tmp/gazebo_frames");
 
