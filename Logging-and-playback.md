@@ -1,23 +1,22 @@
 # Overview
-
-This tutorial explains how to use the Gazebo logging capabilities to record your simulation and then reproduce it afterwards, using either the GUI or the command line.
+이 지침서는 GUI 또는 명렁어 라인을 이용하여 당신의 시물레이션을 기록하고, 이후에 다시 제공하는  가제보의 로깅능력을 사용하는 방벙을 설명합니다.
 
 # Gazebo log files
-Gazebo log files are compressed .log files which contain an initial full description of the whole world, followed by a series of "world states".
+가제보 로그화일은 압축된 .log화일 입니다.
+그화일은 "world states"시리즈에 의해 follow되고있는 "whole world"의 초기화된 전체 설명을 포함합니다.
 
-The initial description contains complete information about everything in the world, from the scene to the entities present.
+초기설명은 scene 에서부터 entities present 까지 world안의 모든것들에 대한 정보를 포함하고 있습니다
 
-After that, every time something changes in simulation, a new world state is recorded. World states are much simpler, as they only contain information about what changed, such as:
+그이후 , 매번 시물레이션에서 바꾸고,새로운world 상태는 기록이 됩니다.
+바뀐부분에 대한 정보만을 포함하기 때문에 아래아 같이 world states는 좀더 간단해 집니다.
 
-Simulation statistics such as the current simulation time and the number of physics iterations.
+"the current simulation time and the number of physics iterations"과 같은 시물레이션 통계 수치
+scene에서 각모델의 현상태,모델에서 joint ,link 상태.이것은 즉각적인 pose와 같은 정보를 포함합니다.
+world에서 각 loght 의 현재pose
 
-Current state of each model in the scene, as well as the state of each link and joint in the model. This includes information such as instantaneous pose, velocity, acceleration and forces.
+Tip: 당신은 여기서 world의 전체 spec을 발견할수 있습니다.
 
-Current pose of each light in the world.
-
-Tip: You can find the whole spec for the world state here.
-
-In this tutorial we will record a few log files and then take a peek inside them at the end.
+이 지짐서는 몇가지 log화일을 기록할겁니다, 그리고 끄ㅌ에 그들안의 peekfmf 취할것입니다.
 
 # Record a log
 ## Logging from the GUI
