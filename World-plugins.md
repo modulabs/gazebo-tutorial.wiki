@@ -111,16 +111,16 @@ class Factory : public WorldPlugin
 {
   public: void Load(physics::WorldPtr _parent, sdf::ElementPtr /*_sdf*/)
 ````
-`Load` 함수에서  Within the  function are three different methods for model insertion.
+`Load` 함수에서는 모델 삽입을 위한 세가지 방법이 있다.
 
-The first method uses a World method to load a model based on a file in the resource path defined by the GAZEBO_MODEL_PATH environment variable.
-
+첫번째는 World method를 사용하여 `GAZEBO_MODEL_PATH` 환경 변수로 정의된 리소스 경로에 있는 파일을 기반으로 모델을 로드하는 방법이다.
+````cpp
     // Option 1: Insert model from file via function call.
     // The filename must be in the GAZEBO_MODEL_PATH environment variable.
     _parent->InsertModelFile("model://box");
-
-The second method uses a World method to load a model based on string data.
-
+````
+두번째는 World method를 사용하여 문자열 데이터(string data)로 이루어진 모델 파일을 로드하는 것이다.
+````cpp
     // Option 2: Insert model from string via function call.
     // Insert a sphere model from string
     sdf::SDF sphereSDF;
@@ -147,9 +147,9 @@ The second method uses a World method to load a model based on string data.
     sdf::ElementPtr model = sphereSDF.Root()->GetElement("model");
     model->GetAttribute("name")->SetFromString("unique_sphere");
     _parent->InsertModelSDF(sphereSDF);
-
-The third method uses the message passing mechanism to insert a model. This method is most useful for stand alone applications that communicate with Gazebo over a network connection.
-
+````
+세번째는 메시지 전달 메커니즘을 사용하여 모델을 삽입하는 것이다. 이 방법은 네트워크 연결을 통해 가제보와 통신하는 독립 실행형 응용 프로그램에 가장 유용하다
+````cpp
     // Option 3: Insert model from file via message passing.
     {
       // Create a new transport node
@@ -176,38 +176,38 @@ The third method uses the message passing mechanism to insert a model. This meth
 
       // Send the message
       factoryPub->Publish(msg);
+````
+# Compile
 
-Compile
-
-Assuming the reader has gone through the Plugin Overview Tutorial, all that needs to be done in addition is save the above code as ~/gazebo_plugin_tutorial/factory.cc and add the following lines to ~/gazebo_plugin_tutorial/CMakeLists.txt
-
+[Plugin Overview Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101) 과정을 거쳤다면, 위 코드를 `~/gazebo_plugin_tutorial/factory.cc`로 저장하고 `~/gazebo_plugin_tutorial/CMakeLists.txt`에 다음행을 추가하면 된다. 
+````
 add_library(factory SHARED factory.cc)
 target_link_libraries(factory
   ${GAZEBO_LIBRARIES}
 )
-
-Compiling this code will result in a shared library, ~/gazebo_plugin_tutorial/build/libfactory.so, that can be inserted in a Gazebo simulation.
-
+````
+이 코드를 컴파일 하면, 가제보 시뮬레이션에 삽입할 수 있는 공유 라이브러리 `~/gazebo_plugin_tutorial/build/libfactory.so`가 생성된다
+````
 $ mkdir ~/gazebo_plugin_tutorial/build
 $ cd ~/gazebo_plugin_tutorial/build
 $ cmake ../
 $ make
+````
+# Make the shapes
 
-Make the shapes
-
-Make a models directory with a box and a cylinder inside
-
+모델 디렉토리와 박스, 실린더를 만든다
+````
 $ mkdir ~/gazebo_plugin_tutorial/models
 $ cd ~/gazebo_plugin_tutorial/models
 $ mkdir box cylinder
-
-Create a box model
-
+````
+박스 모델을 만든다
+````
 $ cd box
 $ gedit model.sdf
-
-Copy and paste the following into box/model.sdf
-
+````
+`box/model.sdf`에 아래 내용을 복사한다
+````xml
 <?xml version='1.0'?>
 <sdf version ='1.6'>
   <model name ='box'>
@@ -227,7 +227,7 @@ Copy and paste the following into box/model.sdf
     </link>
   </model>
 </sdf>
-
+````
 `model.config` 파일을 생성한다
 
     $ gedit model.config
