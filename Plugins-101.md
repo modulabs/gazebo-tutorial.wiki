@@ -96,7 +96,7 @@ namespace gazebo
             {
             }
 ```
-**Load** 함수의 다른 인자는 SDF인데, 로드된 SDF 파일에는 요소(elements)와 속성(attributes)이 포함되어있다. 
+`Load` 함수의 다른 인자는 SDF인데, 로드된 SDF 파일에는 요소(elements)와 속성(attributes)이 포함되어있다. 
 ```cpp
   GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
 ```
