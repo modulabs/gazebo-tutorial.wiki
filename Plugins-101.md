@@ -24,18 +24,18 @@
 
 # Plugin Types
 
-There are currently 6 types of plugins
+현재는 6 가지 플러그인이 있다.
 
 1. World
 2. Model
 3. Sensor
 4. System
 5. Visual
-6. GUI
+6. GUI (Graphical User Interface)
 
-Each plugin type is managed by a different component of Gazebo. For example, a Model plugin is attached to and controls a specific model in Gazebo. Similarly, a World plugin is attached to a world, and a Sensor plugin to a specific sensor. The System plugin is specified on the command line, and loads first during a Gazebo startup. This plugin gives the user control over the startup process.
+각 플러그인은 가제보의 다른 요소로 관리된다. 예를 들어, Model Plugin은 가제보의 특정 모델에 첨부하여 제어된다. 마찬가지로 World plugin 은 world에, Sensor plugin은 특정 센서에 적용된다. System plugin은 명령줄 (command line)에서 지정되고, 가제보가 시작하는 동안 로딩된다. 이 플러그인은 사용자가 시작 프로세스(tartup process)를 제어할 수 있도록 제공한다.
 
-A plugin type should be chosen based on the desired functionality. Use a World plugin to control world properties, such as the physics engine, ambient lighting, etc. Use a Model plugin to control joints, and state of a model. Use a Sensor plugin to acquire sensor information and control sensor properties.
+플러그은 원하는 기능을 기반으로 선택해야 한다. World plugin은 물리 엔진, 주변 조명 등의 world 속석을 제어하는데 사용해라. Model plugin 은 모델의 조인트 및 상태를 제어하는데 사용해라. Sensor plugin은 센서 정보를 수집하고 센서 속성을 제어하는데 사용해라.
 
 # Hello WorldPlugin!
 
