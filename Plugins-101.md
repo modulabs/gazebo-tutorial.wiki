@@ -90,22 +90,23 @@ namespace gazebo
               printf("Hello World!\n");
             }
 ```
- 플로그인은 플러그인 타입을 상속해야 하며, 이 경우는 WorldPlugin class를 상속한 것이다.
+플러그인은 플러그인 타입을 상속해야 하며, 이 경우는 **WorldPlugin** class를 상속한 것이다.
 ```cpp
     public: void Load(physics::WorldPtr _world, sdf::ElementPtr _sdf)
             {
             }
 ```
-The only other mandatory function is Load which receives an SDF element that contains the elements and attributes specified in loaded SDF file.
-
+**Load** 함수의 다른 인자는 SDF인데, 로드된 SDF 파일에는 요소(elements)와 속성(attributes)이 포함되어있다. 
+```cpp
   GZ_REGISTER_WORLD_PLUGIN(WorldPluginTutorial)
+```
+마지막으로, 플러그인은 GZ_REGISTER_WORLD_PLUGIN 매크로(macro)를 사용하여 시뮬레이터에 등록해야 한다. 이 매크로의 유일한 파라미터(parameter)는 클래스 이름이다. 각 플러그인 타입에 따라 사용하는 매크로가 있다: **GZ_REGISTER_MODEL_PLUGIN**, **GZ_REGISTER_SENSOR_PLUGIN**, **GZ_REGISTER_GUI_PLUGIN**, **GZ_REGISTER_SYSTEM_PLUGIN** and **GZ_REGISTER_VISUAL_PLUGIN**.
 
-Finally, the plugin must be registered with the simulator using the GZ_REGISTER_WORLD_PLUGIN macro. The only parameter to this macro is the name of the plugin class. There are matching register macros for each plugin type: GZ_REGISTER_MODEL_PLUGIN, GZ_REGISTER_SENSOR_PLUGIN, GZ_REGISTER_GUI_PLUGIN, GZ_REGISTER_SYSTEM_PLUGIN and GZ_REGISTER_VISUAL_PLUGIN.
+다음 섹션에서는 이 플러그인을 컴파일 하는 방법에 대하여 설명한다. 
 
-The following section contains instructions on how to compile this plugin.
-Compiling the Plugin
+# Compiling the Plugin
 
-Please make sure that gazebo has been properly installed.
+가제보가 올바르게 [설치](http://gazebosim.org/tutorials?cat=install)되어있는지 확인한다.
 
 To compile the above plugin, create ~/gazebo_plugin_tutorial/CMakeLists.txt:
 
