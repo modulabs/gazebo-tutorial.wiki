@@ -14,7 +14,7 @@ $ cd ~/gazebo_plugin_tutorial
 $ gedit model_push.cc
 ````
 Plugin Code:
-````
+````cpp
 #include <functional>
 #include <gazebo/gazebo.hh>
 #include <gazebo/physics/physics.hh>
