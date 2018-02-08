@@ -1,26 +1,26 @@
 # Overview of Gazebo Plugins
 
-A plugin is a chunk of code that is compiled as a shared library and inserted into the simulation. The plugin has direct access to all the functionality of Gazebo through the standard C++ classes.
+플러그인은 shared library (공유 라이브러리)로 삽입한다. 플러그인은 standard C++ classes (표준 c++ 클래스)로 모든 기능에 직접 접근하여 사용 가능하다. 
 
-Plugins are useful because they:
+플러그인은 아래와 같은 이유로 유용하다:
 
-* let developers control almost any aspect of Gazebo
-* are self-contained routines that are easily shared
-* can be inserted and removed from a running system
+* 개발자가 가제보의 거의 모든 부분을 제어할 수 있다
+* 쉽게 공유할 수 있는 독립적인 루틴이다
+* 실행중인 시스템에서 삽입 및 제거가 가능하다 
 
-Previous versions of Gazebo utilized controllers. These behaved in much the same way as plugins, but were statically compiled into Gazebo. Plugins are more flexible, and allow users to pick and choose what functionality to include in their simulations.
+이전 버전의 가제보에서는 controllers (컨트롤러)를 사용했다. 컨트롤러는 플러그인과 같은 방식으로 동작하지만, 정적으로 컴파일되었다 (statically compiled). 플러그인은 보다 더 융통성이 있어 (flexible), 사용자가 시뮬레이션에 포함할 기능을 고르고 선택할 수 있다.
 
-You should use a plugin when:
+아래와 같은 경우 플러그인을 사용해야 한다:
 
-* you want to programmatically alter a simulation
+* 프로그래밍 방식 (programmatically)으로 시뮬레이션을 변경하기를 원하는 경우
 
-Ex: move models, respond to events, insert new models given a set of preconditions
+예: 모델 이동, 이벤트 대응, 전제 조건을 가진 새로운 모델 삽입
 
-* you want a fast interface to gazebo, without the overhead of the transport layer
+* 전송 층 (transport layer)의 오버헤드(overhead) 없이 가제보와 빠른 인터페이스를 원하는 경우
 
-Ex: No serialization and deserialization of messages.
+예: 메시지의 직렬화 및 비 직렬화가 없다.
 
-* you have some code that could benefit others and want to share it
+* 다른사람에게 도움이 되거나 공유하기를 원하는 코드가 있는 경우
 
 # Plugin Types
 
