@@ -108,12 +108,12 @@ namespace gazebo
 
 가제보가 올바르게 [설치](http://gazebosim.org/tutorials?cat=install)되어있는지 확인한다.
 
-To compile the above plugin, create ~/gazebo_plugin_tutorial/CMakeLists.txt:
+위 플러그인을 컴파일하려면 **~/gazebo_plugin_tutorial/CMakeLists.txt*을 생성해야 한다:
 
-$ gedit ~/gazebo_plugin_tutorial/CMakeLists.txt
+    $ gedit ~/gazebo_plugin_tutorial/CMakeLists.txt
 
-Copy the following in CMakeLists.txt:
-
+CMakeLists.txt 파일에 아래 내용을 복사한다:
+````cmake
 cmake_minimum_required(VERSION 2.8 FATAL_ERROR)
 
 find_package(gazebo REQUIRED)
@@ -123,28 +123,28 @@ list(APPEND CMAKE_CXX_FLAGS "${GAZEBO_CXX_FLAGS}")
 
 add_library(hello_world SHARED hello_world.cc)
 target_link_libraries(hello_world ${GAZEBO_LIBRARIES})
-
-New in gazebo6: c++11 flags are now required for all downstream software to compile against gazebo. This is done with the following line:
-
+````
+모든 downstream software를 가제보에 컴파일하기 위해서는 c++11 플래그가 필요하다. 아래 내용을 추가한다:
+````cmake
 list(APPEND CMAKE_CXX_FLAGS "${GAZEBO_CXX_FLAGS}")
-
-Create the build directory
-
+````
+빌드 디렉토리를 생성한다
+````
 $ mkdir ~/gazebo_plugin_tutorial/build
 $ cd ~/gazebo_plugin_tutorial/build
-
+````
 # Compile the code.
-
+````
 $ cmake ../
 $ make
+````
+컴파일하면 가제보 시뮬레이션에 삽입할 수 있는 공유라이브러리가 생성된다: **~/gazebo_plugin_tutorial/build/libhello_world.so**
 
-Compiling will result in a shared library, ~/gazebo_plugin_tutorial/build/libhello_world.so, that can be inserted in a Gazebo simulation.
-
-Lastly, add your library path to the GAZEBO_PLUGIN_PATH:
-
+마지막으로 라이브러리 경로를 GAZEBO_PLUGIN_PATH에 추가한다:
+````
 $ export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:~/gazebo_plugin_tutorial/build
-
-    Note: This changes the path only for the current shell. If you want to use your plugin for every new temrinal you open, append the line above to the ~/.bashrc file.
+````
+    Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, **~/.bashrc** 파일에 위 내용을 추가해라.
 
 # Using a Plugin
 
