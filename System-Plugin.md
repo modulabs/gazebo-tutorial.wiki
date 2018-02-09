@@ -113,7 +113,7 @@ namespace gazebo
 add_library(system_gui SHARED system_gui.cc)
 target_link_libraries(system_gui ${GAZEBO_LIBRARIES})
 ````
-다시 빌드하고, `libsystem_gui.so`를 끝낸다
+빌드하여 `libsystem_gui.so`를 생성한다
 ````
 $ cd ~/gazebo_plugin_tutorial/build
 $ cmake ../
