@@ -70,18 +70,18 @@ gz log -d 0
 Check out gz log --help for other options.
 
 ## Play back a log file
-당신이 로그화일을 가지게 되면, 당싱은 그ㄱ서을 비주얼하게 재생할수 있습니다. 또는 다양한 방법으로 그것을 ntrospect할수도 있습니다.
+당신이 로그화일을 가지게 되면, 당싱은 그ㄱ서을 비주얼하게 재생할수 있습니다. 또는 다양한 방법으로 그것을 introspect할수도 있습니다.
 
 # Visualize in GUI
-
-Currently, it is not possible to open a log file from the GUI, so playback must be started from the command line. Simply start Gazebo using the -p option to specify a log file, such as the one we recorded earlier:
+현재,GUI로 부터 로그화일을 여는것은 가능하지 않습니다, 그래서 playback 은 커맨드라인으로 부터 시작을 해야합니다.
+Simply start Gazebo using the -p option to specify a log file, such as the one we recorded earlier:
 ```
 gazebo -u -p ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
 
 ```
 Tip: The -u option starts the log paused.
 
-Gazebo will open in playback mode. You can play, pause, rewind and step through the playback.
+가제보는 playback mode에서 열겁니다. 당신 play, 멈춤등을 할수있습니다
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logging_playback/files/playback_gui.png)
 
    . Use Play / Pause to stop the playback.
@@ -95,16 +95,16 @@ Gazebo will open in playback mode. You can play, pause, rewind and step through 
    . Input a current time on the right to skip to that sample.
 
 # Command line tools
-As mentioned above, the gz log tool provides several options for introspecting your log file. Check out this tutorial for log filtering, for example.
+위에 언급한바와 같이 ,gz툴툴은 당신의 로그화일을 introspecting 를 위해 여러가지 옵션을 제공합니다. 로그 필터링을 위해서 이 지침서를 확인하세요, 예를 들면
 
-Here, let's quickly go over how you would take a look at the recorded states.
-
+여기, 당신이 어떻게 저장된 상태를 볼수있는지 한번 보세요
 We'll use -s to step through a recorded file, like this:
 
 ```
 gz log -s -f ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
 
 ```
+당신은 worldf르르 대표하는 전체초기  sdf를 볼수있습니다, 아래와 같이
 You'll see the full initial SDF representation of the world, something like this:
 
 ```
@@ -153,4 +153,4 @@ As you press space, you will step through the subsequent states. You'll note tha
 --- Press space to continue, 'q' to quit ---
 
 ```
-Note that there's no information for the sun or the ground_plane, since they are not moving.
+sun,ground는 움직임이 없기때문에 어떠한 정보도 없음을 확인하세요
