@@ -182,9 +182,7 @@ class Factory : public WorldPlugin
 [Plugin Overview Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101) 과정을 거쳤다면, 위 코드를 `~/gazebo_plugin_tutorial/factory.cc`로 저장하고 `~/gazebo_plugin_tutorial/CMakeLists.txt`에 다음행을 추가하면 된다. 
 ````cmake
 add_library(factory SHARED factory.cc)
-target_link_libraries(factory
-  ${GAZEBO_LIBRARIES}
-)
+target_link_libraries(factory ${GAZEBO_LIBRARIES})
 ````
 이 코드를 컴파일 하면, 가제보 시뮬레이션에 삽입할 수 있는 공유 라이브러리 `~/gazebo_plugin_tutorial/build/libfactory.so`가 생성된다
 ````
