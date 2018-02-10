@@ -1,4 +1,4 @@
-# Overview
+## Overview
 
 디지털 고도 모델(DEM)은 지형표면에 대한 3D 표현입니다. 이 지형표면은 빌딩이나 초목들이 없는상태입니다.
 DEMS는 라이다,레이더,카메라같은 센서를 사용해서 만들어집니다.
@@ -9,14 +9,14 @@ The term DEM is just a generic denomination, not a specific format. In fact, the
 DEMS를 가제보에서 사용하게된 동기는 실제의 지형에서 시물레이션을 할수있다는 점이다.
 구조나 농업에 있어서, 그들의 로봇이 실네의 지형에서 테스팅되는것에 관심이 있을것 입니다.
 
-# Bring DEM support to Gazebo
+## Bring DEM support to Gazebo
 DEM 화일을 사용하기 위해서는 GDAL 라이브러리를 설치해야 합니다.
 
 ```
 $ sudo apt-get install gdal-bin libgdal-dev python-gdal
 ```
 
-# DEM file and the definition into SDF format
+## DEM file and the definition into SDF format
 
 고도데이터를 제공하는 기관은 많이 있습니다.
 예를들어, Mount St.helens (80년대 화산폭발 전후)DEM 화일을 다운로드 받으세요
@@ -47,7 +47,7 @@ $ gdalwarp -ts 129 129 /tmp/mtsthelens.dem /tmp/media/dem/mtsthelens_129.dem
 volcano.world 화일을 생성합니다. 그리고 다음 콘텐츠로 복사합니다.
 당신이 원하는 곳으로 화일을 저장합니다.
 
-```
+```xml
 <?xml version="1.0" ?>
 <sdf version="1.4">
   <world name="default">
@@ -126,7 +126,7 @@ $ GAZEBO_RESOURCE_PATH="$GAZEBO_RESOURCE_PATH:/tmp" gazebo /tmp/volcano.world
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/dem/files/gazebo_sthelens.png)
 
-# How do I get a DEM file of my region of interest?
+## How do I get a DEM file of my region of interest?
 다음,우리는 특정지역의 DEM 화일을 얻는 한가지 방법에 대해 기술을 할것입니다.
 
 Global Land Cover Facility 는 높은 해상도의 디지털 사진그래픽 데이터 베이스(지구)를 유지관리하고 있습니다.
@@ -178,7 +178,7 @@ GLCF 서치툴을 가진 당신의 브로우져로 되돌아 가세요
 Global Land Cover Facility files 은 GeoTiff format, 입니다.
 가장 일반적인 DEM화일 FORMAT 입니다
 
-# Preparing DEM data for use in Gazebo
+## Preparing DEM data for use in Gazebo
 
 DEM data는 보통 매우높은 해상도를 갖습니다.
 가제보에서 사용할수있을정도의 수준으로 해상도를 줄이기 위해 gdalwarp를 사용합니다.
@@ -195,7 +195,7 @@ HOLE CASE의 경우에, THE HOLE은 DEM안에 사용되는 데이타 타입중�
 HOLES들은 채워집니다.
 수작업으로 수정도 시도하세요 ,gdal tools ,gdal_fillnodata.py. 를 이용합니다.
 
-# Working with multiple DEMs in Gazebo
+## Working with multiple DEMs in Gazebo
 
 가제보가을 직접적으로 DEM을 지원하지는 않치만, GDAL은 DEMS 셋을 하나로 합치기 위한 유틸리티 셋을 가지고 있습니다.
 첫번째로 합치기를 원하는 DEMS 셋을 다운로드 합니다.
