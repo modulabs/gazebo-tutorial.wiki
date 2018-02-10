@@ -1,11 +1,11 @@
 이 플러그인 예제는 프로그래밍 방식으로 중력을 수정한다.
 
-# Prerequisites:
+## Prerequisites:
 
 * [Model Manipulation](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Model-plugins)
 * [Plugin Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)
 
-# Setup:
+## Setup:
 
 Source: [gazebo/examples/plugins/world_edit](https://bitbucket.org/osrf/gazebo/src/gazebo7/examples/plugins/world_edit/)
 
@@ -34,7 +34,7 @@ Source: [gazebo/examples/plugins/world_edit](https://bitbucket.org/osrf/gazebo/s
   </world>
 </sdf>
 ````
-# Code
+## Code
 
 `~/gazebo_plugin_tutorial/world_edit.cc` 파일을 생성한다:
 
@@ -86,7 +86,7 @@ namespace gazebo
   GZ_REGISTER_WORLD_PLUGIN(WorldEdit)
 }
 ````
-# The Code Explained
+## The Code Explained
 ````cpp
       // Create a new transport node
       transport::NodePtr node(new transport::Node());
@@ -115,7 +115,7 @@ namespace gazebo
 ````
 physics message가 생성되고 step time과 중력이 변경된다. 이 메시지는 "~/physics" topic로 게시된다(published).
 
-# Build
+## Build
 
 [Plugin Overview Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)을 한 사용자는, 위의 코드를 `~/gazebo_plugin_tutorial/world_edit.cc`로 저장하고 `~/gazebo_plugin_tutorial/CMakeLists.txt`파일에 아래 내용을 추가한다.
 ````cmake
@@ -129,7 +129,7 @@ $ cd ~/gazebo_plugin_tutorial/build
 $ cmake ../
 $ make
 ````
-# Run Tutorial
+## Run Tutorial
 
 먼저 `GAZEBO_PLUGIN_PATH` 환경변수에 폴더를 추가해야한다.
 
