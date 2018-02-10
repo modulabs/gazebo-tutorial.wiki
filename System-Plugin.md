@@ -1,14 +1,14 @@
-# Prerequisites
+## Prerequisites
 
 [Overview / HelloWorld](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101) Plugin Tutorial
 
-# Overview
+## Overview
 
 Source: [gazebo/examples/plugins/system_gui_plugin](https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/system_gui_plugin/)
 
 이 튜토리얼에서는 `/tmp/gazebo_frames` 디렉토리에 이미지를 저장하도록 설계된 gzclient의 시스템 플러그인 소스파일을 작성한다.
 
-# Source code
+## Source code
 
 `~/gazebo_plugin_tutorial`로 이동하여 `system_gui.cc`파일을 만든다:
 ````
@@ -106,7 +106,7 @@ namespace gazebo
 ````cpp
     this->userCam->SetSaveFramePathname("/tmp/gazebo_frames");
 ````
-# Compiling Camera Plugin
+## Compiling Camera Plugin
 
 [Hello WorldPlugin tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)을 거쳤다면 `~/gazebo_plugin_tutorial/CMakeLists.txt`에 아래 내용을 추가한다.
 ````cmake
@@ -119,7 +119,7 @@ $ cd ~/gazebo_plugin_tutorial/build
 $ cmake ../
 $ make
 ````
-# Running Plugin
+## Running Plugin
 
 먼저 gzserver를 백그라운드(background)로 실행한다:
 
