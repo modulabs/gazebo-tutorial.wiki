@@ -1,4 +1,4 @@
-# 1. Overview
+## 1. Overview
 이 지침서는 당신이 SDF \<population> tag 을 이용해서 어떻게 모델을 복제를 할수있지를 보여줍니다.
 복제는 고유의 모델모음으로 구성이 되어있습니다.
 
@@ -14,8 +14,8 @@
 
 For reference, check the SDF specification for a complete specification of the <population> tag and its parameters.
 
-# Creating an object population
-## Quick start
+## Creating an object population
+### Quick start
 
   1. 이 지침서를 위해 디렉토리를 생성하는것으로 시작하세요
 
@@ -34,7 +34,7 @@ $ wget http://bitbucket.org/osrf/gazebo_tutorials/raw/default/model_population/f
 
 파일엔 아래와 같이 기술되어 있습니다.
 
-``
+```xml
 <?xml version="1.0" ?>
 <sdf version="1.5">
   <world name="default">
@@ -69,25 +69,25 @@ $ wget http://bitbucket.org/osrf/gazebo_tutorials/raw/default/model_population/f
 
   </world>
 </sdf> 
-'''
+```
 
 
 
   3. 가제보를 실행합니다.
 
 
-```
-$ gazebo can_population.world
-```
+
+    $ gazebo can_population.world
+
 
 당신은 소다캔의 복제품을 보게됩니다( 랜덤으로 위치되어 있는)
 이 캔들은 BOX 컨테이너 (2*2*2 미터)이내에 배열이 됩니다.
 
-# The world explained
+## The world explained
 
 좀더 가봅시다. 다른 can_population.world 의 요소를 이해합니다.
 
-```
+```xml
     <population name="can_population1">
       <model name="can1">
         <include>
@@ -111,7 +111,7 @@ $ gazebo can_population.world
 
  We recommend you use the \<population> tag for static models, and exclude mobile entities, such as robots, which often require more precise placement and are fewer in number.
 
-```
+```xml
 <pose>0 0 0 0 0 0</pose>
 <box>
    <size>2 2 0.01</size>
@@ -122,7 +122,7 @@ $ gazebo can_population.world
 이번 경우에서는, 모든 오브제그는 3d기초 박스(2 x 2 x 0.01 m, centered at (0, 0, 0) with orientation (0, 0, 0))에 복제되었습니다
  As an alternative to <box>, a <cylinder> region is also allowed by specifying its radius and length. (Check out the SDF specification for a full description of the <cylinder> parameters.) The <pose> element sets the reference frame of the population's region.
 
-```
+```xml
  <model_count>10</model_count>
 
 ```
@@ -131,7 +131,7 @@ $ gazebo can_population.world
 어떤 양수이든 허용이 됩니다.
 그러나 너무높은 수는 성능을 저하시킵니다.
 
-```
+```xml
       <distribution>
         <type>random</type>
       </distribution>
@@ -140,7 +140,7 @@ $ gazebo can_population.world
 
 <distribution>은 오브젝트가 지역에 어떻게 배치가 되는지 설명합니다.
 
-# Distribution types
+## Distribution types
 
   1. random : 무작위 위치로 복제됨
   2. uniform : 모델은 2d 패턴으로 위치합니다. 우리는 k-mean을 이용합니다. 지역내에 위치를 최적화 합니다.
