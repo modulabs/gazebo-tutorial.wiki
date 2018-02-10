@@ -51,5 +51,3 @@ See the sdf physics documentation for a description of these parameters.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/modifying_world/files/tutorialPhysicsTab.png)
 
-## Next
-Next: How to use DEMs in Gazebo
