@@ -1,9 +1,9 @@
-# Prerequisites:
+## Prerequisites:
 
 * [Model Manipulation](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Model-plugins)
 * [Plugin Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101)
 
-# Code:
+## Code:
 
 Source code: [gazebo/examples/plugins/factory](https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/factory/)
 
@@ -96,7 +96,7 @@ class Factory : public WorldPlugin
 GZ_REGISTER_WORLD_PLUGIN(Factory)
 }
 ````
-# The Code Explained
+## The Code Explained
 
 코드의 첫부분에 world 러그인을 생성한다.
 ````cpp
@@ -177,7 +177,7 @@ class Factory : public WorldPlugin
       // Send the message
       factoryPub->Publish(msg);
 ````
-# Compile
+## Compile
 
 [Plugin Overview Tutorial](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Plugins-101) 과정을 거쳤다면, 위 코드를 `~/gazebo_plugin_tutorial/factory.cc`로 저장하고 `~/gazebo_plugin_tutorial/CMakeLists.txt`에 다음행을 추가하면 된다. 
 ````cmake
@@ -191,7 +191,7 @@ $ cd ~/gazebo_plugin_tutorial/build
 $ cmake ../
 $ make
 ````
-# Make the shapes
+## Make the shapes
 
 모델 디렉토리와 박스, 실린더를 만든다
 ````
@@ -299,7 +299,7 @@ model.config 파일에 아래 내용을 복사한다
   </description>
 </model>
 ````
-# Run the code
+## Run the code
 
 `$GAZEBO_MODEL_PATH`가 새 모델 디렉토리를 참조하는지 확인한다
 
