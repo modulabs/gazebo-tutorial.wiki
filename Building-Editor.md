@@ -1,6 +1,6 @@
-# 1. Overview
+## 1. Overview
 
-# Open the Building Editor
+## Open the Building Editor
   1. 가제보를 설치합니다.
   2. 가제보를 시작합니다.
 
@@ -12,7 +12,7 @@ $ gazebo
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/empty_editor.png)
 
-# Graphical user interface
+## Graphical user interface
 
 이 에디터는 아래의 3가지 지역으로 구성이 되어있습니다.
 
@@ -28,7 +28,7 @@ $ gazebo
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/editor_zones.png)
 
 
-# Import a floor plan
+## Import a floor plan
 당신은 장면을 생성할수 있습니다. 스크레치 또는 존재하는 다른 이미지로 부터.
 이 이미지는 예를 들면 빌딩의 2d laser scan 이 될수도 있습니다.
 
@@ -63,8 +63,8 @@ $ gazebo
 
 ```
 
-# Add features
-## Add walls
+## Add features
+### Add walls
 
 아래처럼 바닥위이 모든 벽을 추적하라
 마음속으로 생각하라, 이후에 윈도우,문들을 설치해야 한다는것을 항상 생각하라
@@ -72,14 +72,14 @@ $ gazebo
   1. 팔렛에서 wall을 클릭합니다.
   2. 2d-view에서, 벽이 시작되는곳을 클릭한다. 당신이 마우스를 움직이고, 벽의 길이는 디스플레이 된다.
   3. 현재 벽의 끝점을 클리하고, 벽을 시작한다.
-  4.  더블클릭하라, 담을 끝내기 위해서, 새로운것을 시작함이 없이한다
+  4. 더블클릭하라, 담을 끝내기 위해서, 새로운것을 시작함이 없이한다
     tip : 당신은 오른쪽 클릭을 하거나 esc를 누르세요 ( 현재 벽 세그먼트를 그리는것을 취소하기 위해)
     tip : 담은 15도 0.25m씩  증가합니다
   
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_walls.png)
 
 
-# Add windows and doors
+## Add windows and doors
 현재, 윈도우와 도어는 간단한 홀들 입니다.
 윈도우를 시작합니다에서 윈도우,도어,등등
    1. 파렛에서 클릭 온 window door를 인서트 합니다.
@@ -92,7 +92,7 @@ $ gazebo
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/view_floorplan.png)
 
-# Add stairs
+## Add stairs
 바닥위에 계단이 없습니다. 어디든 삽입하게 됩니다.
   1. 팔렛에서, stair를 선택합니다.
   2. 당신이 2d view로 마우스를 움직일때,  계단은 그것과 함께 움직입니다. 3d view도 같이 움직입니다.  
@@ -100,7 +100,7 @@ $ gazebo
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_stairs.png)
 
-# Add levels
+## Add levels
 우리는 1층 거의 되었고, 다른층을 만드세요
 2d view 끝단에 click on + 를 누르세요, 또는 오른쪽키 2d-view 와 add a level을 누르세요~
 새로운 레벨이 추가될때, 바닥은 자동으로 삽입이 됩니다. 만일 층계가 있다면, 계단위의 홀은 바닥으로 부터 없어질 겁니다( 빌딩이 저장될때)
@@ -113,13 +113,13 @@ $ gazebo
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/add_level.png)
 
 
-# Edit your building
+## Edit your building
 
 * NOTE : 주의하세요, 당신의 빌딩을 편집할때, 에디터는 현재 당신의 undo할 옵션이 없습니다. 즉 undo 기능을 사용할수 없습니다. 
 
 * TIP : 모든 측정은 미터 임
 
-# Change levels
+## Change levels
 우리는 레벨을 추가했으므로, 우리는 새로운 레벨로 가게될수 있습니다.
 당신은 레벨1으로 대돌아갈수 있습니다
 top-down 리스트로 부터 그것을 선택하면 됩니다.
@@ -132,7 +132,7 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_level.png)
 
-# Edit walls
+## Edit walls
 우리는 많은 벽을 좀더 쉽게 그렸습니다, 그러나 아마도 원하는 만큼 정확치는 않습니다.
   . 2d-view에서, 담장이 편집이 되도록 클릭 합니다.
     a. 새로운 위치로 드레깅 함으로써 이동시킴니다.
@@ -147,7 +147,7 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_walls.png)
 
-# Edit windows and doors
+## Edit windows and doors
 이제 윈도우와 벽을 둘러봅니다.
 우리는 이들을 변경할수 있습니다, 몇가지 다른 방법으로
 
@@ -160,7 +160,7 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_windows_doors.png)
 
-# Edit stairs
+## Edit stairs
   . 2d view에서, 계탁을 더블클릭 합니다.
     a. 드래깅으로 위치이동
     b. 드래깅을 회전시키기
@@ -172,20 +172,20 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_stairs.png)
 
 
-# Add colors and textures
+## Add colors and textures
 이에 모든것이 위치되어있습니다. 이젠 당신은 색깔과 표면을 벽,바닥,계단에 줄겁니다.
 기억하세요 윈도우와 문은 단지 홀 입니다.
 그래서 물질을 갖을수 없습니다.
   tip 디폴트 칼라는 흰색입니다. 디폴트 texture는 none 입니다.
 색갈과 texture를 추가하는 두가지 방법이 있습니다.
 
-## From Inspectors
+### From Inspectors
 당신은 벽등에 색깔을 Wall Inspector 로 줄수가 있습니다.
 단순히 inspector를 열고. 물질선택, 적용을 시키면 됩니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/color_texture_inspector.png)
 
-## From the Palette
+### From the Palette
 칼라와 표면은 팔렛에서 선택될수 있습니다.
 당신의 빌딩의 아이템에  배정이 됩니다.
   1. 팔렛에서 색상 및 표면을 선택합니다. 
@@ -201,7 +201,7 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
    tip : 각각의 특성은 하나의 색상 및 표면을 갖습니다, 같은 물질은 모든 면에 적용이 됩니다.
    note : 현재빌딩에디터에서 사용자 표면을 입히는것을 불가능 합니다.
 
-# Saving your building
+## Saving your building
 저장은  directory, SDF and config files 을 생성합니다.
 저장전에 팔렛상의이름을 주세요
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/edit_name.png)
@@ -212,7 +212,7 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/save_dialog.png)
 
-# exit
+## exit
  당신이 빌딩 에디터를 떠날때, 당신의 빌딩 에디터는 더이상 편집가능한 상태가 아닙니다.
  당신이 새로운 빌딩을 만들었을때, 그리고 당신이 그것을 저장했을때, ile and then Exit Building Editor.로 가세요
  당신의 빌딩은 메인 위도우를 보여줄 겁니다.
@@ -221,11 +221,3 @@ top-down 리스트로 부터 그것을 선택하면 됩니다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/saved_building.png)
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/final_model_angles.png)
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/building_editor/files/final_model_angles.png)
-
-
-
-
-
-
-
-
