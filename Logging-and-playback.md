@@ -1,7 +1,7 @@
-# Overview
+## Overview
 이 지침서는 GUI 또는 명렁어 라인을 이용하여 당신의 시물레이션을 기록하고, 이후에 다시 제공하는  가제보의 로깅능력을 사용하는 방벙을 설명합니다.
 
-# Gazebo log files
+## Gazebo log files
 가제보 로그화일은 압축된 .log화일 입니다.
 그화일은 "world states"시리즈에 의해 follow되고있는 "whole world"의 초기화된 전체 설명을 포함합니다.
 
@@ -18,8 +18,8 @@ Tip: 당신은 여기서 world의 전체 spec을 발견할수 있습니다.
 
 이 지짐서는 몇가지 log화일을 기록할겁니다, 그리고 끄ㅌ에 그들안의 peek를 취할것입니다.
 
-# log 기록
-## GUI환경에서 Logging 하기
+## log 기록
+### GUI환경에서 Logging 하기
   1. 당신의 시물레이션을 시작하세요 . 여기 예제와 같이, 우리는 복진자를 가진 단순한 world 를 갖고있습니다 
   2. 우측상단의 logging icon 을 클릭하세요, 또는 데이터 로거를 불러오기 위해 Ctrl+D를 치세요
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logging_playback/files/data_logger.png)
@@ -31,16 +31,15 @@ Tip: 당신은 여기서 world의 전체 spec을 발견할수 있습니다.
 6. 생성된 로그화일을 패를 보기위해 기록을 expend 하세요, 그것은 타임스탬프 디렉토리에 있을겁니다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logging_playback/files/recordings.png)
 
-# command line 환경에서 Logging 하기
+## command line 환경에서 Logging 하기
 커멘드 라인으로부터, 가제보실행부터 끝날때까지 모든 시물레이션을 로그하는것이 가능합니다.
 or to trigger logging from an arbitary time.
 
-## 전체 시물레이션 Logging 하기
+### 전체 시물레이션 Logging 하기
 예제와 같이 , 당신은 random_velocity.world을 기록할수 있습니다.
 
-```
-gazebo -r --record_path ~/logs/random_velocity worlds/random_velocity.world
-```
+    $ gazebo -r --record_path ~/logs/random_velocity worlds/random_velocity.world
+
 당신은 가제보 실행 --help 실행함으로써, 가능한 모든 로깅옵션 리스트를 볼수있습니다.
 
   -p [--play] arg: Play a log file.
@@ -55,29 +54,28 @@ $ ls ~/logs/random_velocity/
 state.log
 
 ```
-## 시물레이션의 로깅part
+### 시물레이션의 로깅part
 가가제보는 또한 gz 로그 툴을 제공합니다.
 그것은 가제보가 실행중인 상태에서 어떤 순간에 로깅시작을 할때 사용될수 있습니다.
 다른 터미널을 실행하고, 기록을 시작하기 위해 아래 내용을 따라 하세요 :
  
 ```
-gz log -d 1
+$ gz log -d 1
 ```
 And to stop:
 ```
-gz log -d 0
+$ gz log -d 0
 ```
 Check out gz log --help for other options.
 
-## Play back a log file
+### Play back a log file
 당신이 로그화일을 가지게 되면, 당싱은 그ㄱ서을 비주얼하게 재생할수 있습니다. 또는 다양한 방법으로 그것을 introspect할수도 있습니다.
 
-# Visualize in GUI
+## Visualize in GUI
 현재,GUI로 부터 로그화일을 여는것은 가능하지 않습니다, 그래서 playback 은 커맨드라인으로 부터 시작을 해야합니다.
 Simply start Gazebo using the -p option to specify a log file, such as the one we recorded earlier:
 ```
-gazebo -u -p ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
-
+$ gazebo -u -p ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
 ```
 Tip: The -u option starts the log paused.
 
@@ -94,20 +92,18 @@ Tip: The -u option starts the log paused.
 
    . Input a current time on the right to skip to that sample.
 
-# Command line tools
+## Command line tools
 위에 언급한바와 같이 ,gz툴툴은 당신의 로그화일을 introspecting 를 위해 여러가지 옵션을 제공합니다. 로그 필터링을 위해서 이 지침서를 확인하세요, 예를 들면
 
 여기, 당신이 어떻게 저장된 상태를 볼수있는지 한번 보세요
 We'll use -s to step through a recorded file, like this:
 
-```
-gz log -s -f ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
+    $ gz log -s -f ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
 
-```
 당신은 worldf르르 대표하는 전체초기  sdf를 볼수있습니다, 아래와 같이
 You'll see the full initial SDF representation of the world, something like this:
 
-```
+```xml
 <?xml version='1.0'?>
 <gazebo_log>
 <header>
@@ -139,7 +135,7 @@ You'll see the full initial SDF representation of the world, something like this
 ```
 As you press space, you will step through the subsequent states. You'll note that the states are more compact and only contain information about what has changed in the world. Here's an example of a state:
 
-```
+```xml
 <chunk encoding='txt'><![CDATA[
 <sdf version='1.6'>
 <state world_name='default'>
