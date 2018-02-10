@@ -1,4 +1,4 @@
-# Overview of Gazebo Plugins
+## Overview of Gazebo Plugins
 
 플러그인은 shared library (공유 라이브러리)로 삽입한다. 플러그인은 standard C++ classes (표준 c++ 클래스)로 모든 기능에 직접 접근하여 사용 가능하다. 
 
@@ -22,7 +22,7 @@
 
 * 다른사람에게 도움이 되거나 공유하기를 원하는 코드가 있는 경우
 
-# Plugin Types
+## Plugin Types
 
 현재는 6 가지 플러그인이 있다.
 
@@ -37,13 +37,13 @@
 
 플러그인은 원하는 기능을 기반으로 선택해야 한다. World plugin은 물리 엔진, 주변 조명 등의 world 속성을 제어하는데 사용한다. Model plugin 은 모델의 조인트 및 상태를 제어하는데 사용한다. Sensor plugin은 센서 정보를 수집하고 센서 속성을 제어하는데 사용한다.
 
-# Hello WorldPlugin!
+## Hello WorldPlugin!
 
 플러그인은 단순하게 설계되어있다. Bare bones world plugin은 몇 가지 멤버 함수가 있는 클래스로 구성되어있다.
 
 먼저 debian에서 가제보를 설치했다면, 가제보 개발 파일을 설치했는지 확인해라. 만약 source로 가제보를 설치했다면, 이 단계를 무시할 수 있다. 만약 가제보 6가 아닌 다른 버전을 가지고 있다면, 버전을 6으로 바꾸어라.
 
-    sudo apt-get install libgazebo6-dev
+    $ sudo apt-get install libgazebo6-dev
 
 그리고 새로운 플러그인을 위한 디렉토리와 .cc 파일을 만든다:
 
@@ -73,7 +73,7 @@ namespace gazebo
 ```` 
 위 코드는 the Gazebo sources에 있으며, 그에 맞는 CMakeLists.txt 파일도 함께있다: [examples/plugins/hello_world/hello_world.cc](https://bitbucket.org/osrf/gazebo/src/gazebo6/examples/plugins/hello_world/)
 
-# Code Explained
+## Code Explained
 ```cpp
 #include <gazebo/gazebo.hh>
 
@@ -104,7 +104,7 @@ namespace gazebo
 
 다음 섹션에서는 이 플러그인을 컴파일 하는 방법에 대하여 설명한다. 
 
-# Compiling the Plugin
+## Compiling the Plugin
 
 가제보가 올바르게 [설치](http://gazebosim.org/tutorials?cat=install)되어있는지 확인한다.
 
@@ -133,7 +133,7 @@ list(APPEND CMAKE_CXX_FLAGS "${GAZEBO_CXX_FLAGS}")
 $ mkdir ~/gazebo_plugin_tutorial/build
 $ cd ~/gazebo_plugin_tutorial/build
 ````
-# Compile the code.
+## Compile the code.
 ````
 $ cmake ../
 $ make
@@ -146,7 +146,7 @@ $ export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:~/gazebo_plugin_tutorial/build
 ````
 > Note: 이것은 현재 쉘 경로만 변경한다. 만약 새로운 터미널을 열때마다 너의 플러그인을 사용하고 싶다면, `~/.bashrc` 파일에 위 내용을 추가해라.
 
-# Using a Plugin
+## Using a Plugin
 
 플러그인을 위와같이 공유 라이브러리로 컴파일하면, world, model, 또는 SDF 파일 (상세 정보는 [SDF 문서](http://sdformat.org/spec) 참고)에 연결할 수 있다. 시작 시 가제보는 SDF 파일을 분석(parsing)하고, 플러그인을 찾아 코드를 로드한다. 가제보가 플러그인을 찾을 수 있게 하는 것이 중요하다. 플러그인에 대한 전체 경로가 지정되었거나 플러그인이 `GAZEBO_PLUGIN_PATH` 환경변수의 경로에 존재해야 한다.
 
