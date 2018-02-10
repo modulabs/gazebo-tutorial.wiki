@@ -1,4 +1,4 @@
-# Overview
+## Overview
 
 이 지침서는 장면과 물리적 성질을 수정하는 방법입니다.
 가제보를 실행하세요
@@ -9,7 +9,7 @@ $ gazebo
 ```
 
 
-# Scene Properties
+## Scene Properties
 
 
 world에서 scene을 선택하세요
@@ -20,7 +20,7 @@ world에서 scene을 선택하세요
 이 성질은 은은한 빛을 변경합니다.
 sky사용이 설정되어 있으면, 배경색은 변화되지 않습니다.
 
-# Physics Properties
+## Physics Properties
 
 world에서 physics을 선택합니다.
 
@@ -51,5 +51,5 @@ See the sdf physics documentation for a description of these parameters.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/modifying_world/files/tutorialPhysicsTab.png)
 
-# Next
+## Next
 Next: How to use DEMs in Gazebo
