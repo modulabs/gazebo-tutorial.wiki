@@ -1,14 +1,14 @@
-# Introduction
+## Introduction
 
 이지침서는 시물레이션중에 토크와 힘을 모델에 가하는 방법에 대해 기술합니다.
 
-# Applying force and torque examples
+## Applying force and torque examples
 가제보를 여시고, insert tab으로 부터 simple arm을 insert 합니다.
 그리고 툴 박스로 부터 박스를 삽입입니다, 이때 시물레이션을 멈추지 마세요
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/insert_models.png)
 
-## Apply force to a link
+### Apply force to a link
 우리는 심플암의 특정링크에 힘을 가하기를 원합니다.
 다른 world tree에서 , arm_wrist_lift 우측 마우스클릭하고  Apply Force/Torqu를 선택하니다.
 대화창은 팝업되고, 당신은 직선 화살표와 커브(암에 접촉되어있는)를 보게될겁니다.
@@ -20,13 +20,13 @@
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/apply_force.png)
 
-## Apply torque to a link
+### Apply torque to a link
 링크에 적용하는데, 팔의 엘보우를 선택합니다, 화살표는 이 링크를 움직입니다.
 토크아래에서 100nm z축을 입력하고 약간의 시간을 적용합니다. 회전하는것을 보기위해.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/apply_torque.png)
 
-## Apply force with an offset
+### Apply force with an offset
 이제 박스에 힘을 적용합니다.
 오른쪽키 를 박스에 클릭하고, Apply Force/Torque을 선택합니다.
 새로은 대화참이 나옵니다.
@@ -39,12 +39,12 @@
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/apply_force_torque/files/apply_force_offset.png)
 
-# The interface explained
+## The interface explained
 
 Note: 당신이 힘이나 토크를 시물레이션 멈추었을때 준다면, 그들은 압축할겁니다.
 그리고 시물레이션이 정지가 풀렸을때 한꺼번에 적용이 됩니다.
 
-## Force
+### Force
 . X, Y, Z : 각각의 필드는 얼마나 많은 힘이 방향에 적용이 되는지 명확화 합니다, 이 프레임은 link 에 고정이 되어있습니다.
 
 . Mag: The total magnitude of the force which will be applied, which is the Euclidean norm of the 3 forces above. Changing the magnitude changes the XYZ fields proportionally, maintaining the force direction.
@@ -57,7 +57,7 @@ Note: 당신이 힘이나 토크를 시물레이션 멈추었을때 준다면, �
 
 . Apply Force: 한번 스텝에 한번의 힘을 적용할때 클릭하세요, 시간스텝은 밀리초의 순서라는것을 잊지마세요, 그래서 큰 충돌을 주기위해서는 큰 힘을 줄 필요가 있습니다.
 
-## Torque
+### Torque
  . X, Y, Z: 각 필드는 얼마나 많은 토크가 적용이 되는지 보여줍니다. 이 프레임은 링크에 고정되어 있습니다.
 
  . Mag: The total magnitude of the torque which will be applied, which is the Euclidean norm of the 3 torques above. Changing the magnitude changes the XYZ fields proportionally, maintaining the torque direction.
@@ -69,13 +69,11 @@ Note: 당신이 힘이나 토크를 시물레이션 멈추었을때 준다면, �
    Note: 토크는 항상 질량중심에 적용이 됩니다.
 
 
-## Apply All
+### Apply All
 Force and torque are applied at the same time, i.e. apply a wrench. Hold enter or click it repeatedly to apply multiple times.
 
 
-## Rotation tool
+### Rotation tool
 The arrows directions will always match the directions specified in the dialog. From the dialog, the direction can be changed by editing the numbers on the XYZ fields. From the scene, the direction can be changed by dragging the pink circles around the arrows.
 
   Tip: The pink circles are attached to the highlighted arrow. To rotate the other arrow, first click it to attach the circles to it and then drag them normally.
-
-
