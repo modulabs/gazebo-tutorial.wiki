@@ -1,7 +1,7 @@
 
 이 지침서는 static 과 dynamic object를 가진 world를 생성하는 과정을 설명합니다.
 
-# Terminology
+## Terminology
 
   World : 로봇과 빌딩,테이블 등과 같은 오브젝트 그리고 하늘, 은은한 불빛 등의 물리적인 성질을 가진 글로벌 파라메타를 묘사하는데 사용됩니다.
 
@@ -11,7 +11,7 @@
 
   Dynamic : SDF 화일내에서 \<static>을 없애거나, false로 셋팅을 하면, 오브젝트는 관성과 충돌 영향이 적용이 됩니다.
 
-# Setup
+## Setup
   1. 가제보를 설치합니다.
   2. ground plane을 가진 world 를 실행합니다.
 
@@ -23,7 +23,7 @@
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/build_world/files/empty_world.png)
 
 
-# Adding Objects
+## Adding Objects
 가제보는 가제보에 오브젝트를 추가하는 2가지의 방법을 제공합니다.
 
 
@@ -35,7 +35,7 @@
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/build_world/files/empty_world_insert_highlighted.png)
 
-# Adding Simple Shapes
+## Adding Simple Shapes
 박스,구,실린더를 아이콘을 클릭해서 윈도우에 추가할수 있으며, 각각의 형태들은 단위크기가 있습니다.
 
   - Box: 1x1x1 meter
@@ -48,7 +48,7 @@
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/build_world/files/simple_shapes.png)
 
-# Adding Model from the Model Database
+## Adding Model from the Model Database
 
 
 가제보의 모델 데이터 베이느슨 모든 타입의 모델(로봇,테이블,빌딩등 포함)의 저장소 입니다.
@@ -69,12 +69,12 @@
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/build_world/files/added_models_to_empty_world.png)
 
-# Position Models
+## Position Models
 각 모델의 위치는 이동 및 회전이 될수 있습니다.
 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/build_world/files/empty_rts.png)
 
-## Translation
+### Translation
 
 이동툴은 오브젝트를 x,y,z축으로 이동을 시킵니다. 원하는 위치로 이동을 시킬수 있습니다.
 
@@ -83,24 +83,24 @@
   - ctrl키를 누르면 1 미터단위로 움직입니다.
   - shift를 누르면 축 방향으로 정렬이 되어 이동합니다.
 
-##Rotation
+### Rotation
   . 회전툴은 축 을 기준으로 회전을 시킵니다
   . 오브젝트 자체를 클릭해서 클릭해서 회전시킵니다.
   . ctrl을 클릭하면 45도 단위로 회전을 시킵니다.
   . shift를 정렬되어 회전시킵니다.
 
-## Scale
+### Scale
   . 스케일툴은 축 을 기준으로 스케일을 조정합니다.
   . ctrl을 클릭하면 1m 단위로 조정합니다.
 
-#Delete Models
+##Delete Models
 모델을 선택하고 , Delete 키로 삭제를 합니다.
 
-#Saving a World
+##Saving a World
 원하는 모습으로 되었으면, file 메뉴에서 Save World as를 선택한다
 팝업이 나타나면 새로운 이름을 "my_world.sdf"로 하고, 엔터를 친다.
 
-# Loading a World
+## Loading a World
 저장된 world는 터미널 창에서 실행을 시킵니다.
 
 ```
