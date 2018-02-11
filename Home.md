@@ -8,7 +8,7 @@ code 쪽 README.md에는 주로 코드 실행 방법 등을 기술하고 개념�
 ## Table of Contents
 
 - Build a Robot
-  - [Model structure and requirements](#Model-structure-and-requirements)
+  - [Model structure and requirements](Model-structure-and-requirements)
   - How to contribute a model
   - Make a model
   - Make a Mobile Robot
