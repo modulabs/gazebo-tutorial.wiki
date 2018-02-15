@@ -43,13 +43,13 @@
   
    ``` # cd && sh /media/isoimage/install ``` 
 
-   - 마운트한 폴더에서 설치 실행시 오류가 발생한다.(가상드라이브 write permission 관련)
+   - (오류발생시-->) 마운트한 폴더에서 설치 실행시 오류가 발생한다.(가상드라이브 write permission 관련)
 
      ~~` # cd /media/isoimage `~~
 
      ~~` # ./install `~~
 
-   - eXecute 권한이 없을시엔 추가한다. ` # chmod +x /media/isoimage/install `
+   - (오류발생시-->) eXecute 권한이 없을시엔 추가한다. ` # chmod +x /media/isoimage/install `
 
 **7. 설치 진행**
    - GUI에 따라 설치를 진행한다.
