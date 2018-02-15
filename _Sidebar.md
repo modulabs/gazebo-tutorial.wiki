@@ -33,7 +33,17 @@
 * Write a plugin
   * [[Plugins 101]]
   * [[Model plugins]]
-  * [[Plugins 101]]
   * [[World plugins]]
   * [[Programmatic World Control]]
   * [[System Plugin]]
+
+
+
+<!--Add Horizon Line-->
+
+***
+
+* ROS-Gazebo with MATLab
+  * [[MATLab installation in Linux]]
+  * [Gazebo simulation with MATLab]
+  * 
