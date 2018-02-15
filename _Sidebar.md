@@ -33,6 +33,7 @@
 * Write a plugin
   * [[Plugins 101]]
   * [[Model plugins]]
+  * [[Plugins 101]]
   * [[World plugins]]
   * [[Programmatic World Control]]
   * [[System Plugin]]
