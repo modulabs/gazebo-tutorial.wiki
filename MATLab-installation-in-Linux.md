@@ -3,8 +3,8 @@
 ## 0. 읽어보기
   - 설치시에 superuser 권한 없이도 설치가 되지만, 특정 설치 옵션이 제한되는 경우가 있습니다. 
    (기본 설치 폴더 /usr/local/ 는 sudo 권한이 있어야 접근 가능.) 
-  - 2016b버전부터는 32bit는 지원이 안되며, 32bit에 설치하시기 위해서는 이전버전을 설치하셔야 합니다.
-  - 자세한 설치 방법은 http://kr.mathworks.com/help/install/ug/install-mathworks-software.html 를 참고하
+  - 2016b버전부터는 32bit는 지원이 안되며, 32bit에 설치하시기 위해서는 2016a 이전버전을 설치하셔야 합니다.
+  - 보다 자세한 설치 방법은 http://kr.mathworks.com/help/install/ug/install-mathworks-software.html 를 참고하
 시기 바랍니다.
   - Mathworks 계정 및 라이센스 관련 자세한 내용은 생략합니다.
     * 평가판 라이센스 관련 영상 --> https://www.youtube.com/watch?v=-2j_lj50X00
