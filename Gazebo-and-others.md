@@ -39,40 +39,44 @@
  - MSC. ADAMS 
  - etc.,
 
-| **Software** | **Software license** | **Physics engine** | **Platforms supported** |
-|------|---|---|---|
-| Gazebo | Apache 2.0 | ODE/Bullet/Simbody/DART | Linux, macOS, Windows |
-| Webot | Non-free | based on ODE | Linux, macOS, Windows |
-| V-Rep | Proprietary/GNU GPL | ODE/Bullet/Vortex/Newton | Linux, macOS, Windows |
-| OpenRAVE | GNU LGPL | ODE/Bullet | Linux, macOS, Windows |
-| OpenHRP | Eclipse | ODE/Internal | Linux, Windows |
-| RoboticsLab | Proprietary | ODE/Bullet/etc | Windows |
-| [TBD] | | | |
-- <https://en.wikipedia.org/wiki/Robotics_simulator>
+   #### [Wiki) Simulator comparisons](https://en.wikipedia.org/wiki/Robotics_simulator)  
 
+      | **Software** | **Software license** | **Physics engine** | **Platforms supported** |
+      |------|---|---|---|
+      | Gazebo | Apache 2.0 | ODE/Bullet/Simbody/DART | Linux, macOS, Windows |
+      | Webot | Non-free | based on ODE | Linux, macOS, Windows |
+      | V-Rep | Proprietary/GNU GPL | ODE/Bullet/Vortex/Newton | Linux, macOS, Windows |
+      | OpenRAVE | GNU LGPL | ODE/Bullet | Linux, macOS, Windows |
+      | OpenHRP | Eclipse | ODE/Internal | Linux, Windows |
+      | RoboticsLab | Proprietary | ODE/Bullet/etc | Windows |
+      | [TBD] | | | |  
 
-#### (참고) License  [상세참고](http://blog.naver.com/occidere/220850682345)
-    - GNU GPL(General Public License)
-    - BSD (Berkeley Software Distribution) License
-    - MIT License
-    - Apache License
-    - MPL (Mozilla Public License) 
-    - etc.,
+   #### Robot Simulators (Knowledge and past/present use of simulators)
+      <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/simulators.jpg" width="60%">
+  
+
+   #### (참고) License  [상세참고](http://blog.naver.com/occidere/220850682345)
+      - GNU GPL(General Public License)
+      - BSD (Berkeley Software Distribution) License
+      - MIT License
+      - Apache License
+      - MPL (Mozilla Public License) 
+      - etc.,
       
   
   
   
 ## 접촉 모델 
-[Reference] (Springer book) Contact Force Models for Multibody Dynamics  
-[original_image_link](http://images.slideplayer.com/14/4294487/slides/slide_5.jpg)  
-<img src="http://images.slideplayer.com/14/4294487/slides/slide_5.jpg" width="60%">
+  [Reference] (Springer book) Contact Force Models for Multibody Dynamics  
+  <!--[original_image_link](http://images.slideplayer.com/14/4294487/slides/slide_5.jpg) --> 
+  <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/Overview_of_contact_models.jpg" width="60%">
 
- - **LCP(Linear Complementary Problem) Method + Lemke's Algorithms** *[Rigid][Continuous Contact based]* <== ODE, Mujoco, etc.,
- - **Hertz Methtod** *[Elastic][Impact model & penalty based]* <== MBD, FEM, etc.,
- - etc.,
+   - **LCP(Linear Complementary Problem) Method + Lemke's Algorithms** *[Rigid][Continuous Contact based]* <== ODE, Mujoco, etc.,
+   - **Hertz Methtod** *[Elastic][Impact model & penalty based]* <== MBD, FEM, etc.,
+   - etc.,
 
-**Hertz** model is an idealized model of material defoamtion and contact forces for spherical surfaces that is often applied as an explicit penalty force.   
-**LCP** attemps to resolve all contact forces simultaneously when collisions are detected. 
+  **Hertz** model is an idealized model of material defoamtion and contact forces for spherical surfaces that is often applied as an explicit penalty force.   
+  **LCP** attemps to resolve all contact forces simultaneously when collisions are detected. 
 
 
   
@@ -84,27 +88,27 @@
 ---
 ## **[Additional Readings]**  
 
-[GAZEBO / Willow garage] Extending Open Dynamics Engine for Robotics Simulation    
-<https://pdfs.semanticscholar.org/c00f/2a73816bbd36b304e9ba6a7bcd23cd70d7cf.pdf>
+   - [GAZEBO / Willow garage] Extending Open Dynamics Engine for Robotics Simulation    
+   <https://pdfs.semanticscholar.org/c00f/2a73816bbd36b304e9ba6a7bcd23cd70d7cf.pdf>
 
-[ROSCON2014] Comparison of Rigid Body Dynamic Simulators for Robotic Simulation in Gazebo  
-<https://www.osrfoundation.org/wordpress2/wp-content/uploads/2015/04/roscon2014_scpeters.pdf>  
+   - [ROSCON2014] Comparison of Rigid Body Dynamic Simulators for Robotic Simulation in Gazebo  
+   <https://www.osrfoundation.org/wordpress2/wp-content/uploads/2015/04/roscon2014_scpeters.pdf>  
 
-[arXiv 2014] Tools for dynamics simulation of robots: a survey based on user feedback  
-<https://arxiv.org/pdf/1402.7050.pdf>  
+   - [arXiv 2014] Tools for dynamics simulation of robots: a survey based on user feedback  
+   <https://arxiv.org/pdf/1402.7050.pdf>  
 
-Wikipedia) Contact_mechanics  
-<https://en.wikipedia.org/wiki/Contact_mechanics>
+   - Wikipedia) Contact_mechanics  
+   <https://en.wikipedia.org/wiki/Contact_mechanics>
 
-[ICRA2015] Simulation Tools for Model-Based Robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX  
-<https://homes.cs.washington.edu/~todorov/papers/ErezICRA15.pdf>
+   - [ICRA2015] Simulation Tools for Model-Based Robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX  
+   <https://homes.cs.washington.edu/~todorov/papers/ErezICRA15.pdf>
 
-Survey of a Multibody dynamics software  
-<http://www.cs.rpi.edu/~trink/sim_packages.html>
+   - Survey of a Multibody dynamics software  
+   <http://www.cs.rpi.edu/~trink/sim_packages.html>
 
-Mujoco(Multi-Joint dynamics with Contact) Overview  
-<http://www.mujoco.org/book/index.html>
+   - Mujoco(Multi-Joint dynamics with Contact) Overview   
+   <http://www.mujoco.org/book/index.html>
 
-[IROS2012]MuJoCo: A physics engine for model-based control  
-<https://homes.cs.washington.edu/~todorov/papers/TodorovIROS12.pdf>
+   - [IROS2012]MuJoCo: A physics engine for model-based control  
+   <https://homes.cs.washington.edu/~todorov/papers/TodorovIROS12.pdf>
 
