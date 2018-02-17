@@ -83,7 +83,7 @@
 ## 접촉 모델 
   [Reference] (Springer book) Contact Force Models for Multibody Dynamics  
   <!--[original_image_link](http://images.slideplayer.com/14/4294487/slides/slide_5.jpg) --> 
-  <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/Overview_of_contact_models.jpg" width="60%">
+  <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/Overview_of_contact_models.jpg" width="80%">
 
    - **LCP(Linear Complementary Problem) Method + Lemke's Algorithms** *[Rigid][Continuous Contact based]* <== ODE, Mujoco, etc.,
    - **Hertz Methtod** *[Elastic][Impact model & penalty based]* <== MBD, FEM, etc.,
