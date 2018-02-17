@@ -10,8 +10,8 @@
 
 ## 로봇 시뮬레이터 구성 요소
  - Physics engine (Dynamics/Contact/Collision/etc,.)
+ - Virtual Sensors
  - Interface
- - Sensors
  - GUIs  
 
   
