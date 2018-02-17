@@ -53,6 +53,9 @@
 
 ***
 
+* Solidworks model to URDF
+  * [[Export Solidworks model to URDF]]
+  * [[Import URDF in Gazebo]]
 * ROS-Gazebo with MATLab
   * [[MATLab installation in Linux]]
   * [Gazebo simulation with MATLab]
