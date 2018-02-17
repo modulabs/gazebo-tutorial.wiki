@@ -39,9 +39,13 @@
   * [[World plugins]]
   * [[Programmatic World Control]]
   * [[System Plugin]]
-*  
+* Plugins 
   *
-
+  *
+* Sensors
+  *
+  *  
+  
 <!--Add Horizon Line-->
 
 *** 
