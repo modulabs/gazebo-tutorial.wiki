@@ -1,5 +1,5 @@
 
-# Robot Simulators
+# Ro bot Simulators
 ## Table Of Contents   
  - [로봇 시뮬레이터 구성 요소](#로봇-시뮬레이터-구성-요소)
  - [Gazebo 물리엔진 구성요소](#gazebo-물리엔진-구성-요소)
@@ -19,16 +19,22 @@
   
 ## Gazebo 물리엔진 구성 요소
   - Open Dynamics Engine  
-    - Robotics, gaming <http://bitbucket.org/odedevs/ode>  
+    - Robotics, gaming 
+    - <http://bitbucket.org/odedevs/ode>  
   - Bullet  
-    - Gaming, animation, Sony, AMD, Google <http://github.com/bulletphysics/bullet3>  
+    - Gaming, animation, Sony, AMD, Google 
+    - <http://github.com/bulletphysics/bullet3>  
   - Simbody  
-    - Biomechanics, Stanford <http://github.com/simbody/simbody>  
+    - Biomechanics, Stanford 
+    - <http://github.com/simbody/simbody>  
   - DART  
-    - Robotics, animation, Georgia Tech <http://github.com/dartsim/dart>  
+    - Robotics, animation, Georgia Tech 
+    - <http://github.com/dartsim/dart>  
+  
+   <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/gazebo_archi.jpg" width="70%">  
 
-  
-  
+       
+        
 
 ## 로봇 시뮬레이터 종류
  - ODE(Open Dynamics Engine) (2001~) 
@@ -61,8 +67,6 @@
    #### [2014]Robot Simulators (Most diffused tools for a selection of the research area)  
       <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/diffuse_tool.jpg" width="80%">  
 
-   #### [2014]Robot Simulators (A graphical representation of the software architectures of Gazebo)    
-      <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/gazebo_archi.jpg" width="70%">  
    
    
    #### (참고) License  [상세참고](http://blog.naver.com/occidere/220850682345)
