@@ -1,3 +1,4 @@
+
 # Robot Simulators
 ## Table Of Contents   
  - [로봇 시뮬레이터 구성 요소](#로봇-시뮬레이터-구성-요소)
@@ -12,7 +13,7 @@
  - Physics engine (Dynamics/Contact/Collision/etc,.)
  - Virtual Sensors
  - Interface
- - GUIs  
+ - GUIs & Visualization  
 
   
   
@@ -51,10 +52,19 @@
       | RoboticsLab | Proprietary | ODE/Bullet/etc | Windows |
       | [TBD] | | | |  
 
-   #### Robot Simulators (Knowledge and past/present use of simulators)
-      <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/simulators.jpg" width="60%">
-  
+   #### [2014]Robot Simulators (Knowledge and past/present use of simulators)
+      <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/simulators.jpg" width="70%">  
+   
+   #### [2014]Robot Simulators (Current simulation tools be using)  
+      <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/use_simulators.jpg" width="80%">  
 
+   #### [2014]Robot Simulators (Most diffused tools for a selection of the research area)  
+      <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/diffuse_tool.jpg" width="80%">  
+
+   #### [2014]Robot Simulators (A graphical representation of the software architectures of Gazebo)    
+      <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/gazebo_archi.jpg" width="70%">  
+   
+   
    #### (참고) License  [상세참고](http://blog.naver.com/occidere/220850682345)
       - GNU GPL(General Public License)
       - BSD (Berkeley Software Distribution) License
