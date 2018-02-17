@@ -33,15 +33,33 @@
   
    <img src="https://github.com/eterpega/ros_MATLab_wiki/blob/master/gazebo_archi.jpg" width="70%">  
 
+
+## Gazebo Features
+  - Dynamics Simulation
+   - Access multiple high-performance physics engines including ODE, Bullet, Simbody, and DART.
+  - Advanced 3D Graphics  
+   - Utilizing OGRE, Gazebo provides realistic rendering of environments including high-quality lighting, shadows, and textures.  
+ - Sensors and Noise
+   - Generate sensor data, optionally with noise, from laser range finders, 2D/3D cameras, Kinect style sensors, contact sensors, force-torque, and more.  
+ - Plugins
+   - Develop custom plugins for robot, sensor, and environmental control. Plugins provide direct access to Gazebo's API.  
+ - Robot Models
+   - Many robots are provided including PR2, Pioneer2 DX, iRobot Create, and TurtleBot. Or build your own using SDF.  
+ - TCP/IP Transport
+   - Run simulation on remote servers, and interface to Gazebo through socket-based message passing using Google Protobufs.
+ - Cloud Simulation
+   - Use CloudSim to run Gazebo on Amazon AWS and GzWeb to interact with the simulation through a browser.  
+ - Command Line Tools
+   - Extensive command line tools facilitate simulation introspection and control.  
        
         
 
 ## 로봇 시뮬레이터 종류
  - ODE(Open Dynamics Engine) (2001~) 
  - Mujoco(Multi-Joint dynamics with Contact) (2012~)
- - **Gazebo** [ODE with velocity-based LCP + Bullet Collision + ..] 
- - WeBot
- - RoboticsLab
+ - **Gazebo** [ODE with velocity-based LCP + Bullet Collision + ..] (2012~) 
+ - WeBot (1998~)
+ - RoboticsLab 
  - RecurDyn
  - MSC. ADAMS 
  - etc.,
