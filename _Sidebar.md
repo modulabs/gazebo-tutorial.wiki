@@ -1,5 +1,7 @@
 ### Table of Contents
 * [[Home]]
+* Robot Simulators
+  * [[Gazebo and others]]
 * Build a Robot
   * [[Model structure and requirements]]
   * [[How to contribute a model]]
