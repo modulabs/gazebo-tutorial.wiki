@@ -4,6 +4,7 @@
  - [Gazebo 물리엔진 구성요소](#gazebo-물리엔진-구성-요소)
  - [로봇 시뮬레이터 종류](#로봇-시뮬레이터-종류)
  - [접촉 모델(Contact model)](#접촉-모델)
+ - [TBD][마찰 모델(Friction model)]<!--(#마찰-모델)-->
  - [Additional Readings](#additional-readings)   
 
 
@@ -74,6 +75,9 @@
 **LCP** attemps to resolve all contact forces simultaneously when collisions are detected. 
 
 
+  
+## 마찰-모델  
+  [TBD]
   
   
   
