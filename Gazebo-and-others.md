@@ -1,8 +1,8 @@
-
-# Ro bot Simulators
+Robot Simulators
 ## Table Of Contents   
  - [로봇 시뮬레이터 구성 요소](#로봇-시뮬레이터-구성-요소)
  - [Gazebo 물리엔진 구성요소](#gazebo-물리엔진-구성-요소)
+ - [Gazebo 특징](#gazebo-features)
  - [로봇 시뮬레이터 종류](#로봇-시뮬레이터-종류)
  - [접촉 모델(Contact model)](#접촉-모델)
  - [TBD][마찰 모델(Friction model)]<!--(#마찰-모델)-->
@@ -35,21 +35,21 @@
 
 
 ## Gazebo Features
-  - Dynamics Simulation
+ - **Dynamics Simulation**  
    - Access multiple high-performance physics engines including ODE, Bullet, Simbody, and DART.
-  - Advanced 3D Graphics  
+ - **Advanced 3D Graphics**    
    - Utilizing OGRE, Gazebo provides realistic rendering of environments including high-quality lighting, shadows, and textures.  
- - Sensors and Noise
+ - **Sensors and Noise**  
    - Generate sensor data, optionally with noise, from laser range finders, 2D/3D cameras, Kinect style sensors, contact sensors, force-torque, and more.  
- - Plugins
+ - **Plugins**  
    - Develop custom plugins for robot, sensor, and environmental control. Plugins provide direct access to Gazebo's API.  
- - Robot Models
+ - **Robot Models**  
    - Many robots are provided including PR2, Pioneer2 DX, iRobot Create, and TurtleBot. Or build your own using SDF.  
- - TCP/IP Transport
+ - **TCP/IP Transport**  
    - Run simulation on remote servers, and interface to Gazebo through socket-based message passing using Google Protobufs.
- - Cloud Simulation
+ - **Cloud Simulation**  
    - Use CloudSim to run Gazebo on Amazon AWS and GzWeb to interact with the simulation through a browser.  
- - Command Line Tools
+ - **Command Line Tools**  
    - Extensive command line tools facilitate simulation introspection and control.  
        
         
