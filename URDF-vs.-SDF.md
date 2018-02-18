@@ -306,36 +306,36 @@
 
 ## Additional Readings
 
- - URDF XML specifications  
+ - URDF XML specifications    
    http://wiki.ros.org/urdf/XML
 
- - URDF Tutorials  
+ - URDF Tutorials    
    http://wiki.ros.org/urdf/Tutorials
  
- - Using a URDF in Gazebo
+ - Using a URDF in Gazebo  
    http://gazebosim.org/tutorials/?tut=ros_urdf
 
- - Understanding URDF and XACRO
+ - Understanding URDF and XACRO  
    https://ni.www.techfak.uni-bielefeld.de/files/URDF-XACRO.pdf
 
- - SDF format
+ - SDF format  
    http://sdformat.org/spec
 
- - Using Gazebo plugins with ROS  
+ - Using Gazebo plugins with ROS    
    http://gazebosim.org/tutorials?tut=ros_gzplugins
 
-  - blog) URDF Reference
+  - blog) URDF Reference  
    http://enesbot.me/urdf-reference.html
 
-  - blog) Gazebo Mobile 로봇 모델 만들기
+  - blog) Gazebo Mobile 로봇 모델 만들기  
    https://opentutorials.org/course/2845/16603
 
-  - Introduction to Robotics with ROS
+  - Introduction to Robotics with ROS  
    https://u.cs.biu.ac.il/~yehoshr1/89-685/
 
-  - Programming for Robotics Introduction to ROS
+  - Programming for Robotics Introduction to ROS  
    https://www.ethz.ch/content/dam/ethz/special-interest/mavt/robotics-n-intelligent-systems/rsl-dam/ROS2017/lecture3.pdf
 
-  - ROS lecturenote (urdf sdf) 
+  - ROS lecturenote (urdf sdf)  
    https://u.cs.biu.ac.il/~yehoshr1/89-685/Fall2015/ROS_Lesson9.pdf
 
