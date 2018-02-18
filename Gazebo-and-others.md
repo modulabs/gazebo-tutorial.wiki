@@ -15,7 +15,15 @@ Robot Simulators
  - Interface
  - GUIs & Visualization  
 
-  
+
+## Gazebo Architecture
+ - Server: Runs the physics loop and generates sensor data
+    - Executable: gzserver
+    - Libraries: Physics, Sensors, Rendering, Transport
+ - Client: Provides user interaction and visualization of a simulation.
+    - Executable: gzclient
+    - Libraries: Transport, Rendering, GUI
+    
   
 ## Gazebo 물리엔진 구성 요소
   - Open Dynamics Engine  
