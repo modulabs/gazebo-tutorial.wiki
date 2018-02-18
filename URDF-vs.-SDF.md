@@ -49,7 +49,7 @@
 
   * ### URDF vs. SDF
     - URDF는 하나의 'robot' 모델에 대해 기술하는 포맷이며, 'world'상에서 'robot'의 포즈를 결정 할 수 없는 단점이 있다.  
-      SDF는 'world'상에서 여러개의 'robot' 모델의 포즈를 정의할 수 있을 뿐 만 아니라, 모델간의 'friction' 및 'light', 'heightmaps' 등의 'world'속성 정의도 가능하다.
+    - SDF는 'world'상에서 여러개의 'robot' 모델의 포즈를 정의할 수 있을 뿐 만 아니라, 모델간의 'friction' 및 'light', 'heightmaps' 등의 'world'속성 정의도 가능하다.
 
 
     - 구조적 차이점  
@@ -79,6 +79,20 @@
      ```
      <?xml version="1.0" ?>
      <sdf version="1.5">
+       <world name="default">
+         <physics type="ode">
+          ...
+         </physics>
+    
+         <scene>
+          ...
+         </scene>
+
+         <light>
+          ...
+         </light>
+       </world>
+
        <model name="box">
          <pose>0 0 0.5 0 0 0</pose>
          <static>false</static>
