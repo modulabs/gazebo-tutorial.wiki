@@ -225,21 +225,6 @@
       ```   
 
   * ### SDF structure  
-    - (example) Willowgarage World SDF File   
-       ` $ roslaunch gazebo_ros willowgarage_world.launch `  
-       ```{.xml}
-       <launch>
-         <!-- We resume the logic in empty_world.launch, changing only the name of the world to be launched -->
-         <include file="$(find gazebo_ros)/launch/empty_world.launch">
-           <arg name="world_name" value="worlds/willowgarage.world"/> <!-- Note: the world_name is with respect to GAZEBO_RESOURCE_PATH environmental variable -->
-           <arg name="paused" value="false"/>
-           <arg name="use_sim_time" value="true"/>
-           <arg name="gui" value="true"/>
-           <arg name="headless" value="false"/>
-           <arg name="debug" value="false"/>
-         </include>
-       </launch>
-       ```  
 
     - (example) Willowgarage Model SDF File  
 
@@ -269,6 +254,68 @@
          </model>
        </sdf>  
        ```   
+
+    - link 예제 [(link)](https://github.com/PositronicsLab/Pacer/blob/master/Example/Model/Human/human.generated.sdf)  
+      ```
+      <link name="trunk">
+        <pose>0.0 0.0 1.051 0.0 0.0 0.0</pose>
+        <!-- Height of leg + thigh + 0.5 * trunk-->
+        <inertial>
+          <mass>37.0762</mass>
+          <pose>0.0 0.0 0.0 0.0 0.0 0.0</pose>
+          <!-- Link mass is centered -->
+          <inertia>
+            <ixx>1.674614776</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+            <iyy>0.01679029</iyy>
+            <izz>1.674614776</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <length>0.376</length>
+              <radius>0.02</radius>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <length>0.376</length>
+              <radius>0.02</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <sensor name="trunk_contact" type="contact">
+          <contact>
+            <collision>collision</collision>
+          </contact>
+        </sensor>
+      </link>
+      ```
+
+    - joint 예제 [(link)](https://github.com/PositronicsLab/Pacer/blob/master/Example/Model/Human/human.generated.sdf)  
+      ```
+      <joint name="right_ankle" type="revolute">
+        <parent>right_leg</parent>
+        <child>right_foot</child>
+        <pose>0.0 0.0 -0.041 0.0 -1.570796327 0.0</pose>
+        <axis>
+          <xyz>0.0 1 0.0</xyz>
+          <limit>
+            <lower>-0.680678408</lower>
+            <upper>0.726056969</upper>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      ```
+
 
     - plugin 예제  
       ```{.xml}
