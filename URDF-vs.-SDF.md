@@ -54,26 +54,26 @@
 
     - 구조적 차이점  
 
-     > URDF  
-     ```
-     <?xml version="1.0"?>
-     <robot name="my_robot">
+       > URDF  
+       ```
+       <?xml version="1.0"?>
+       <robot name="my_robot">
 
-        <link name="link">
-          <visual>
-            <origin rpy="1.57075 0 0" xyz="0 0 0"/> 
-          </visual>
-         ...
-        </link>
+          <link name="link">
+            <visual>
+              <origin rpy="1.57075 0 0" xyz="0 0 0"/> 
+            </visual>
+           ...
+          </link>
 
-        <joint name="joint1" type="fixed">
-         ...
-        </joint>
-
-        <plugin filename="libMyPlugin.so" name="my_plugin"/>
-
-    </robot>
-     ```
+          <joint name="joint1" type="fixed">
+           ...
+          </joint>
+  
+          <plugin filename="libMyPlugin.so" name="my_plugin"/>
+  
+      </robot>
+       ```
 
      > SDF  
      ```
