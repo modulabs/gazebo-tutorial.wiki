@@ -75,42 +75,42 @@
       </robot>
        ```
 
-     > SDF  
-     ```
-     <?xml version="1.0" ?>
-     <sdf version="1.5">
-       <world name="default">
-         <physics type="ode">
-          ...
-         </physics>
-    
-         <scene>
-          ...
-         </scene>
+       > SDF  
+       ```
+       <?xml version="1.0" ?>
+       <sdf version="1.5">
+         <world name="default">
+           <physics type="ode">
+            ...
+           </physics>
+      
+           <scene>
+            ...
+           </scene>  
+  
+           <light>
+            ...
+           </light>
+         </world>
 
-         <light>
-          ...
-         </light>
-       </world>
-
-       <model name="box">
-         <pose>0 0 0.5 0 0 0</pose>
-         <static>false</static>
-
-         <link name="link">
-           <pose>0 0 0 0 0 0</pose>
-           ...
-         </link>
-
-         <joint type="revolute" name="my_joint">
-           ...
-         </joint>
-
-         <plugin filename="libMyPlugin.so" name="my_plugin"/>
-
-       </model>
-     </sdf>
-     ```
+         <model name="box">
+           <pose>0 0 0.5 0 0 0</pose>
+           <static>false</static>
+  
+           <link name="link">
+             <pose>0 0 0 0 0 0</pose>
+             ...
+           </link>
+  
+           <joint type="revolute" name="my_joint">
+             ...
+           </joint>
+  
+           <plugin filename="libMyPlugin.so" name="my_plugin"/>
+  
+         </model>
+       </sdf>
+       ```
 
     
 ## xacro 
