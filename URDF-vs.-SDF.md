@@ -225,7 +225,7 @@
       ```   
 
   * ### SDF structure  
-
+    - (example) [Gazebo-9DOF-arm](https://github.com/arvinasokan/Gazebo-9DOF-arm/blob/master/9dof.sdf)
     - (example) Willowgarage Model SDF File  
 
        ```{.xml}
