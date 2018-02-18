@@ -274,6 +274,7 @@
           </inertia>
         </inertial>
         <collision name="collision">
+          <pose>0 0 0.5 0 0 0</pose>
           <geometry>
             <cylinder>
               <length>0.376</length>
