@@ -26,3 +26,45 @@ lift joint, door joint, floor height, control topic은 SDF안에 명시되어있
 ```
 
 이 예에서 _elevator_ 모델은 리프팅을 위한 _lift_, 문 개폐를 위한 _door_ joint와 함게 SDF파일 어딘가에 존재한다. 각 층의 높이는 3.075 미터이고 엘레베이터 플러그인은 _~/elevator_ 토픽상의 요청을 수신한다.
+
+# Example
+완성된 [example world](https://bitbucket.org/osrf/gazebo/src/default/worlds/elevator.world)는 가제보와 함께 배포된다. 아래 코드로 실행시킬 수 있다.
+```
+gazebo worlds/elevator.world
+```
+
+이 world는 두 층과 엘레베이터 하나로 이루어져 있다. 간단한 도형을 층 앞에 두면 층 이동 요청이 Occupied Region Event로 인해 발도오디게 된다.
+
+# Occupied Region Event
+엘레베이터 플러그인은 [SimEventsPlugin](http://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1SimEventsPlugin.html)의 [OccupiedEvent](http://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1OccupiedEventSource.html)와 함께 동작한다. OccupiedEvent는 3D 구역으로 model에 의해 메세지를 발송하게 된다.
+
+# Usage and Example
+
+
+```xml
+<plugin filename="libSimEventsPlugin.so" name="event_plugin">
+
+  <region>
+    <name>region1</name>
+    <volume>
+      <min>0 0 0</min>
+      <max>0 1 1</max>
+    </volume>
+  </region>
+
+  <event>
+    <name>region1_event</name>
+    <type>occupied</type>
+    <region>region1</region>
+    <topic>~/elevator</topic>
+    <msg_data>0</msg_data>
+  </event>
+
+</plugin>
+```
+
+OccupiedEvent를 _libSimEventsPlugin.so_를 예로 들어 설명한다. 이는 _<region>_ 이나 _occupied_ 의 _<type>_을 가지고 있는 _<event>_ 에 의존한다.
+
+다음 예에서 region은 최소점 (0,0,0)과 최대점(1,1,1)로 이루어진 공간이다. 이 공간의 이름은 _region1_이다. occupied _<type>_ 의 _<event>_인 _region1_event 또한 region1을 통해 명시된다. 어떤 모델이 region1에 위치하게 되면 데이터 string message 가 값 "0"을 가지고 _~/elevator_로 전송된다.
+
+
