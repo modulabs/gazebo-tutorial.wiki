@@ -1,5 +1,5 @@
 # Overview
-이 페이지에서는 가제보에서 엘레베이터를 사용하는 방법을 알려준다. 가제 엘레베이터는 문이 달린 칸으로 위아래로 움직일 수 있으며 prismatic joint로 제어도니다.
+이 페이지에서는 가제보에서 엘레베이터를 사용하는 방법을 알려준다. 가제 엘레베이터는 문이 달린 칸으로 위아래로 움직일 수 있으며 prismatic joint로 제어된다.
 
 # Functionality
 엘레베이터의 동작은 [ElevatorPlugin](http://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1ElevatorPlugin.html)을 통해 이루어진다. 이 플러그인은 2개의 prismatic joint를 제어한다.
@@ -11,8 +11,15 @@
 5. Wait for five seconds.
 6. Close the door.
 7. Go to #1.
+
 층 이동 요청은 Queue 형태가 아니며 새로운 요청이 오기 전에 이동을 마칠것이다.
 
 # Parameters
 lift joint, door joint, floor height, control topic은 SDF안에 명시되어있다. 다음은 그 예이다.
+`<plugin filename="libElevatorPlugin.so" name="elevator_plugin">
+  <lift_joint>elevator::lift</lift_joint>
+  <door_joint>elevator::door</door_joint>
+  <floor_height>3.075</floor_height>
+  <topic>~/elevator</topic>
+</plugin>`
 
