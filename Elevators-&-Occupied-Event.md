@@ -16,7 +16,7 @@
 
 # Parameters
 lift joint, door joint, floor height, control topic은 SDF안에 명시되어있다. 다음은 그 예이다.
-```
+```xml
 <plugin filename="libElevatorPlugin.so" name="elevator_plugin">
   <lift_joint>elevator::lift</lift_joint>
   <door_joint>elevator::door</door_joint>
@@ -24,3 +24,5 @@ lift joint, door joint, floor height, control topic은 SDF안에 명시되어있
   <topic>~/elevator</topic>
 </plugin>
 ```
+
+이 예에서 _elevator_ 모델은 리프팅을 위한 _lift_, 문 개폐를 위한 _door_ joint와 함게 SDF파일 어딘가에 존재한다. 각 층의 높이는 3.075 미터이고 엘레베이터 플러그인은 _~/elevator_ 토픽상의 요청을 수신한다.
