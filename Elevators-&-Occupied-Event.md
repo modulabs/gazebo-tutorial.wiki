@@ -16,10 +16,11 @@
 
 # Parameters
 lift joint, door joint, floor height, control topic은 SDF안에 명시되어있다. 다음은 그 예이다.
-`<plugin filename="libElevatorPlugin.so" name="elevator_plugin">
+```
+<plugin filename="libElevatorPlugin.so" name="elevator_plugin">
   <lift_joint>elevator::lift</lift_joint>
   <door_joint>elevator::door</door_joint>
   <floor_height>3.075</floor_height>
   <topic>~/elevator</topic>
-</plugin>`
-
+</plugin>
+```
