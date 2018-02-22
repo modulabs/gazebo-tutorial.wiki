@@ -1,25 +1,22 @@
 # Introduction
 
-This tutorial demonstrates the process of creating a contact sensor and
-getting the contact data via a plugin or a message. A contact sensor detects
-collisions between two objects and reports the location of the contact
-associated forces.
+이번 튜토리얼에서는 contact sensor를 만드는 과정과 plugin 또는 message를 통해 contact data를 얻는 방법에 대해 demonstrate 합니다. Contact sensor는 두 대상 사이에 충돌을 감지하고, 힘과 관련된 contact의 위치를 report한다.
 
 # Setup Tutorial
 
-Start by creating a work directory
+work 폴더를 만들면서 시작한다.
 
 ~~~
 mkdir ~/gazebo_contact_tutorial; cd ~/gazebo_contact_tutorial
 ~~~
 
-Next, make an SDF world file with a box that has a contact sensor.
+다음은, contact 센서를 갖는 박스를 포함한 SDF world 파일을 만든다.
 
 ~~~
 gedit contact.world
 ~~~
 
-Copy the following code into `contact.world`
+아래의 코드를 복사하여, `contact.world`에 붙여넣기 한다.
 
 ````xml
 <?xml version="1.0"?>
@@ -63,24 +60,23 @@ Copy the following code into `contact.world`
   </world>
 </sdf>
 ````
-
-The contact sensor is attached to a link within the box model. It will report collisions between the `box_collision` object and any other object in the world.
+contact sensor는 box model안에 있는 link에 속해있다. 센서는 `box_collision` object와 world의 다른 object 사이에 일어나는 충돌을 report 할 것이다.
 
 # Print Contact Values
 
-Run the `contact.world` using Gazebo:
+Gazebo를 이용해 `contact.world`  실행한다:
 
 ~~~
 gazebo contact.world
 ~~~
 
-In a separate terminal list the topics published by Gazebo
+다른 분리된 terminal(`ctrl-alt-t`)을 열고, 아래 명령어를 이용해 Gazebo로부터 published된 topic list를 열어보자.
 
 ~~~
 gz topic -l
 ~~~
 
-The output should look like:
+결과는 다음과 같을 것이다:
 
 ~~~
 /gazebo/default/pose/info
@@ -108,15 +104,15 @@ The output should look like:
 /gazebo/server/control
 ~~~
 
-The topic we are interested in is called `/gazebo/default/box/link/my_contact`. The `my_contact` contact sensor publishes on this topic.
+우리가 관심있는 topic인 `/gazebo/default/box/link/my_contact`로 부르자. `my_contact`는 contact sensor가 이 topic에 publish 하는것이다. 
 
-Print the value of the contact sensors to the screen:
+아래 명령어를 이용해, contact sensor의 값을 스크린에 프린트하자:
 
 ~~~
 gz topic -e /gazebo/default/box/link/my_contact
 ~~~
 
-The above command will dump the all the contacts to the terminal. You can stop this at anytime using `ctrl-c`.
+위 command는 모든 contact를 terminal로 옴길 것이다. 또한, 당신은 `ctrl-c`를 이용해 멈출수도 있다.
 
 NOTE: If this doesn't work, you may need to add
 
