@@ -21,7 +21,7 @@ gedit contact.world
 
 Copy the following code into `contact.world`
 
-~~~
+````xml
 <?xml version="1.0"?>
 <sdf version="1.6">
   <world name="default">
@@ -62,7 +62,7 @@ Copy the following code into `contact.world`
     </model>
   </world>
 </sdf>
-~~~
+````
 
 The contact sensor is attached to a link within the box model. It will report collisions between the `box_collision` object and any other object in the world.
 
@@ -138,9 +138,9 @@ Start by modifying the `contact.world` SDF file. Add the following line directly
 gedit contact.world
 ~~~
 
-~~~
+````cpp
 <plugin name="my_plugin" filename="libcontact.so"/>
-~~~
+````
 
 This line tells Gazebo to load the `libcontact.so` sensor plugin. Which we will now define.
 
@@ -152,7 +152,7 @@ gedit ContactPlugin.hh
 
 and paste in the following content:
 
-~~~
+````cpp
 #ifndef _GAZEBO_CONTACT_PLUGIN_HH_
 #define _GAZEBO_CONTACT_PLUGIN_HH_
 
@@ -189,7 +189,7 @@ namespace gazebo
   };
 }
 #endif
-~~~
+````
 
 Create a source file called `ContactPlugin.cc`:
 
@@ -199,7 +199,7 @@ gedit ContactPlugin.cc
 
 and paste in the  following content:
 
-~~~
+````cpp
 #include "ContactPlugin.hh"
 
 using namespace gazebo;
@@ -262,13 +262,13 @@ void ContactPlugin::OnUpdate()
     }
   }
 }
-~~~
+````
 
 ### The Code Explained
 
 The following code from the `Load` function gets pointer to the contact sensor through the `_sensor` parameter. We then test to make sure the pointer is valid, and create a connection to the contact sensor's `updated` event. The last line guarantees that the sensor is initialized.
 
-~~~
+````cpp
   // Get the parent sensor.
   this->parentSensor =
     std::dynamic_pointer_cast<sensors::ContactSensor>(_sensor);
@@ -286,11 +286,11 @@ The following code from the `Load` function gets pointer to the contact sensor t
 
   // Make sure the parent sensor is active.
   this->parentSensor->SetActive(true);
-~~~
+````
 
 The `OnUpdate` function is called whenever the contact sensor is updated. In this function we print out the contact values.
 
-~~~
+````cpp
 void ContactPlugin::OnUpdate()
 {
   // Get all the contacts.
@@ -315,7 +315,7 @@ void ContactPlugin::OnUpdate()
     }
   }
 }
-~~~
+````
 
 ## Compiling the code
 
@@ -327,7 +327,7 @@ cd ~/gazebo_contact_tutorial; gedit CMakeLists.txt
 
 Copy in the following code and save the file:
 
-~~~
+````cmake
 cmake_minimum_required(VERSION 2.8 FATAL_ERROR)
 
 find_package(gazebo REQUIRED)
@@ -338,7 +338,7 @@ list(APPEND CMAKE_CXX_FLAGS "${GAZEBO_CXX_FLAGS}")
 
 add_library(contact SHARED ContactPlugin.cc)
 target_link_libraries(contact ${GAZEBO_libraries})
-~~~
+````
 
 Next, create a build directory and make the plugin:
 
