@@ -380,12 +380,12 @@ IMU noise 모델을 테스트 하기 위해:
 
 1. `/gazebo/default/imu/link/imu/imu` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다.  당신은 IMU data를 보여주는 Text View window를 얻을 수 있을 것이다.
 
+IMU와 같은 복잡한 시스템을 갖는 high-rate 센서의 노이즈를 평가하는것은 매우 어렵다. 당신은 noise and/or bias parameter에 의해 큰
+non-zero 평균값의 영향을 볼 수 있을 것이다.
 
-It can be difficult to appreciate noise on a high-rate sensor like an IMU, especially in a complex system.  You should be able to see the effect of large non-zero means in the noise and/or bias parameters.
+노이즈를 조정하기 위해, `model.sdf` 에 있는 평균값과 표준편차값을 가지고 간단히 놀면 된다. Rate noise, bias의 단위는 rad/s, accel noise, bias의 단위는 m/s^2.
 
-To adjust the noise, simply play with the mean and standard deviation values in the `model.sdf`.  Units for rate noise and rate bias are rad/s, for accel noise and accel bias are m/s^2.
-
-~~~
+````xml
 <angular_velocity>
   <x>
     <noise type="gaussian">
@@ -438,6 +438,6 @@ To adjust the noise, simply play with the mean and standard deviation values in 
     </noise>
   </z>
 </linear_acceleration>
-~~~
+````
 
-These are reasonable values for a high-quality IMU.
+high-quality 를 갖는 IMU의 Reasonable한 값을 볼 수 있을 것이다.
