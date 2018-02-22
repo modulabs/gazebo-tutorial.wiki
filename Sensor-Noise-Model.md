@@ -241,27 +241,27 @@ Camera 노이즈 모델을 테스트 하기 위해서:
 좋은 디지털 카메라의 Reasonable한 값을 볼 수 있을 것이다.
 
 ## IMU noise
-For IMU sensors, we model two kinds of disturbance to angular rates and linear accelerations: noise and bias.  Angular rates and linear accelerations are considered separately, leading to 4 sets of parameters for this model: rate noise, rate bias, accel noise, and accel bias.  No noise is applied to the IMU's orientation data, which is extracted as a perfect value in the world frame (this should change in the future).
+IMU센서의 경우, 우리는 angular rates, linear accelerations (센서값)에 작용하는 두 종류의 disturbance를 모델링한다: noise and bias. Angular rates and linear accelerations는 각각 고려해야 하는데, 이는 4 set의 파라미터가 필요함을 뜻한다: rate noise, rate bias, accel noise, and accel bias. IMU's orientation data에 적용되는 노이즈가 없음은 world frame 안에서 이상적인 데이터를 뽑아냈다는 것이다. (this should change in the future??).
 
-Noise is additive, sampled from a Gaussian distribution.  You can set the mean and the standard deviation of the Gaussian distributions (one for rates and one for accels) from which noise values will be sampled.   A noise value is sampled independently for each component (X,Y,Z) of each sample, and added to that component.
+Noise는 Gaussian distribution의 sample을 통해 더할 수 있다. 당신은 노이즈 값을 샘플링할 Gaussian distribution(하나는 rates, 다른 하나는 accels)의 평균값(the mean), 표준편차(the standard deviation)를 설정할 수 있다. 노이즈값은 각 component (X,Y,Z) 마다 독립적으로 샘플링되고, 각 component에 더해진다.
 
-Bias is also additive, but it is sampled once, at the start of simulation. You can set the mean and the standard deviation of the Gaussian distributions (one for rates and one for accels) from which bias values will be sampled.   Bias will be sampled according to the provided parameters, then with equal probability negated; the assumption is that the provided mean indicates the magnitude of the bias and that it's equal likely to be biased in either direction.  Thereafter, bias is a fixed value, added to each component (X,Y,Z) of each sample.
+Bias는 더할 수 있지만, 시뮬레이션이 시작하는 때 한번만 sampled 된다. 당신은 노이즈 값을 샘플링할 Gaussian distribution(하나는 rates, 다른 하나는 accels)의 평균값(the mean), 표준편차(the standard deviation)를 설정할 수 있다.Bias는 동일한 확률이 부정된 parameter에 따라 함께 샘플링 될 것이다; 이 가정은 제공된 평균값이 bias의 크기를 의미하고, 이것은 양쪽 방향으로 편향된(biased) 것과 같다(?). 그러므로, bias는 고정된 값이고, 각 sample마다 각 component (X,Y,Z)에 더해진다.
 
-**Note:** depending on the system being simulated and the configuration of the physics engine, it can happen that the simulated IMU data is already quite noisy because the system is not being solved all the way to convergence.  So it may not be necessary to add noise, depending on your application.
+**Note:** 시뮬레이션 시스템, 물리엔진의 구조에 따라, 시뮬레이션된 IMU 데이터가 꽤 noisy하는 경우가 발생할 수 있다. 왜냐하면, 시스템이 항상 수렴하는 방향으로 풀리진 않기 때문이다. 따라서, 당신이 적용하는 application에 따라서, 아마 노이즈를 추가하는것이 필요하지 않을수도 있다.
 
-To test the IMU noise model:
+IMU noise 모델을 테스트 하기 위해:
 
-1. Create a model directory:
+1. 모델 폴더를 만든다:
 
         mkdir -p ~/.gazebo/models/noisy_imu
 
-1.  Create a model config file:
+1.  모델 config file을 생성한다:
 
         gedit ~/.gazebo/models/noisy_imu/model.config
 
-1.  Paste in the following contents:
+1.  아래 내용을 복사, 붙여넣기한다:
 
-    ~~~
+    ````xml
     <?xml version="1.0"?>
     <model>
       <name>Noisy IMU</name>
@@ -277,15 +277,15 @@ To test the IMU noise model:
         My noisy IMU.
       </description>
     </model>
-    ~~~
+    ````
 
-1.  Create a `~/.gazebo/models/noisy_imu/model.sdf` file.
+1.  `~/.gazebo/models/noisy_imu/model.sdf` 파일을 생성한다.
 
         gedit ~/.gazebo/models/noisy_imu/model.sdf
 
-1. Paste in the following:
+1. 아래 내용을 복사, 붙여넣기한다.
 
-    ~~~
+    ````xml
     <?xml version="1.0" ?>
     <sdf version="1.6">
       <model name="imu">
@@ -368,17 +368,18 @@ To test the IMU noise model:
         </link>
       </model>
     </sdf>
-    ~~~
+    ````
 
-1. Start Gazebo:
+1. Gazebo를 실행한다:
 
         gazebo
 
-1. Insert a noisy IMU: in the left pane, select the `Insert` tab, then click on `Noisy IMU`.  Drop your IMU somewhere in the world.
+1. noisy IMU 모델을 삽입한다: 왼쪽 패널에서, `Insert` 탭을 선택하고, 이어서 `Noisy IMU`를 선택한다. IMU를 world 어딘가에 놓는다.
 
-1. Visualize the noisy IMU: click on Window->Topic Visualization (or press Ctrl-T) to bring up the Topic Selector.
+1. noisy IMU를 Visualize 한다: Topic selector를 가져오기 위해, Window->Topic Visualization (or press Ctrl-T) 클릭한다.
 
-1. Find the the topic with a name like `/gazebo/default/imu/link/imu/imu` and click on it, then click `Okay`.  You'll get get a Text View window that shows you the IMU data.
+1. `/gazebo/default/imu/link/imu/imu` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다.  당신은 IMU data를 보여주는 Text View window를 얻을 수 있을 것이다.
+
 
 It can be difficult to appreciate noise on a high-rate sensor like an IMU, especially in a complex system.  You should be able to see the effect of large non-zero means in the noise and/or bias parameters.
 
