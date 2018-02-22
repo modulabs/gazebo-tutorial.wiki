@@ -8,7 +8,7 @@ Matlab 또는 OpenCV와 같은 카메라 캘리브레이션 툴을 이용하면,
 
 Gazebo는 [Brown's distortion model](http://en.wikipedia.org/wiki/Distortion_(optics)#Software_correction)을 기반으로 한 카메라 시뮬레이션을 제공한다. 이것은 5개의 distortion coefficients `k1`, `k2`, `k3`, `p1`, `p2`를 나타내는데, 당신은 camera calibration tools로부터 얻을 수 있다. `k` coefficients는 radial components of the distortion model이고, `p` coefficients는  the tangential components이다.
 
-There are a few limitations with the current implementation that needs to be taken into account:
+현재 이를 수행하기 위해, 설명이 필요한 몇가지 한계점들이 있다:
 
 1. In Gazebo versions 5 and 6, only barrel distortion is supported, which typically has a negative `k1` value. Pincushion model is added in Gazebo 7.7.
 
