@@ -1,7 +1,7 @@
 ## Table Of Contents   
  - [export된 파일 수정](#export된-파일-수정)
  - [model.config 파일 작성](#modelconfig-파일-작성)
- - [.wolrld 파일 작성](#wolrld-파일-작성)
+ - [[생략가능].wolrld 파일 작성](#생략가능wolrld-파일-작성)
  - [패키지 폴더 복사 및 Gazebo실행](#패키지-폴더-복사-및-gazebo실행)
  - [Additional Readings](#additional-readings)   
 
@@ -32,7 +32,7 @@
    ```
 
 
-## .wolrld 파일 작성
+## [생략가능].wolrld 파일 작성
 
    ` $ sudo gedit (world_name).world `   
 
