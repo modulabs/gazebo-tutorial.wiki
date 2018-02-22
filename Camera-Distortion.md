@@ -32,7 +32,7 @@ To add a camera model with distortion:
 
 1.  Paste in the following contents:
 
-    ~~~
+    ````xml
     <?xml version="1.0"?>
     <model>
       <name>Distorted Camera</name>
@@ -48,7 +48,7 @@ To add a camera model with distortion:
         My distorted camera.
       </description>
     </model>
-    ~~~
+    ````
 
 1.  Create a `~/.gazebo/models/distorted_camera/model.sdf` file.
 
@@ -58,7 +58,7 @@ To add a camera model with distortion:
 
 1. Paste in the following, which is a copy of the standard camera model with the addition of distortion:
 
-    ~~~
+    ````xml
     <?xml version="1.0" ?>
     <sdf version="1.5">
       <model name="distorted_camera">
@@ -113,7 +113,7 @@ To add a camera model with distortion:
         </link>
       </model>
     </sdf>
-    ~~~
+    ````
 
 1. Start Gazebo:
 
