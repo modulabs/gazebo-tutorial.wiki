@@ -9,6 +9,8 @@ Gazebo는 아래와 같은 센서 타입에 노이즈를 추가할 수 있다:
 
 ## Ray (laser) noise
 
+Ray 센서의 경우, 우리는 각 빔의 범위에 Gaussian noise를 추가할 수 있다. 당신은 노이즈 값을 샘플링할 가우스 분포(Gaussian distribution)의 평균값(the mean), 표준편차(the standard deviation)를 설정할 수 있다. 노이즈값은 각 빔마다 독립적으로 샘플링된다.
+
 For ray sensors, we add Gaussian noise to the range of each beam.  You can set the mean and the standard deviation of the Gaussian distribution from which noise values will be sampled.  A noise value is sampled independently for each beam.  After adding noise, the resulting range is clamped to lie between the sensor's minimum and maximum ranges (inclusive).
 
 To test the ray noise model:
