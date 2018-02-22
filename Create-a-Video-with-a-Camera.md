@@ -6,7 +6,7 @@ Gazebo는 카메라 이미지를 디스크에 자동적으로 저장이 가능�
 이를 위해, `<save>` tag가 camera sensor에 반드시 추가되어야 한다.
 
 ## Create a world with a camera
-Download and save [this world.](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/camera_tutorial.world) as `camera_tutorial.world`
+[this world.](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/camera_tutorial.world)를 다운로드하고 `camera_tutorial.world`로 저장한다.
 
 ````xml
 <?xml version="1.0"?>
@@ -62,7 +62,7 @@ Download and save [this world.](http://bitbucket.org/osrf/gazebo_tutorials/raw/d
 </sdf>
 ````
 
-The important parts are here.
+중요한 부분은 다음과 같다.
 
 ````xml
 <sensor name="my_camera">
@@ -81,12 +81,7 @@ The important parts are here.
 </sensor>
 ````
 
-The `<save>` tag has an attribute `enabled` that must be set to `true` for images to be saved.
-The child tag `<path>` is a directory in which the camera images will be saved.
-If the directory does not exist, gazebo will try to create it.
-`<width>` and `<height>` set the resolution of the images.
-`update_rate` is the number of images per second that will be saved.
-This camera will output images with 1920x1080 resolution at 30 frames per second.
+`<save>` tag는 `enabled` 라는 특성이 있는데, 이는 반드시 저장되어야할 이미지를 위해 `true`로 설정되어야 한다. child tag `<path>`는 카메라 이미지가 저장되는 폴더이다. 만약 폴더가 존재하지 않는다면, gazebo에서 이를 만들것이다. `<width>` and `<height>`는 이미지의 resolution을 설정한다. `update_rate`는 일초에 저장되는 이미지 파일의 수를 말한다. 이 카메라는 1초에 30프레임, 1920x1080 resolution를 갖는 이미지를 출력한다.
 
 ## Run the world
 Navigate to the folder where the world was downloaded and start gazebo.
