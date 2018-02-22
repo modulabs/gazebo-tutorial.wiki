@@ -130,9 +130,7 @@ Hokuyo laser의 Reasonable한 값을 볼 수 있을 것이다.
 
 카메라 센서 경우, 우리는 각 픽셀에 독립적으로 Gaussian-sampled disturbance를 추가한 [output amplifier noise](http://en.wikipedia.org/wiki/Image_noise#Amplifier_noise_.28Gaussian_noise.29)를 모델링한다. 당신은 노이즈 값을 샘플링할 가우스 분포(Gaussian distribution)의 평균값(the mean), 표준편차(the standard deviation)를 설정할 수 있다. 노이즈값은 각 pixel 마다 독립적으로 샘플링되는데, 즉 이 노이즈 값은 이 픽셀의 각각의 color channel 마다 독립적으로 추가된다. 노이즈를 추가한 후에, color channel의 결과값은 0과 1사이에 놓인다; floating point color 값은 결국 이미지 안에서 마치 unsigned integer가 되는데, 대게 0과 255사이가. (8bits per channel). 
 
-이 노이즈 모델은 [GLSL](http://www.opengl.org/documentation/glsl/)로 수행된다.
-
-This noise model is implemented in a [GLSL](http://www.opengl.org/documentation/glsl/) shader and requires a GPU to run.
+이 노이즈 모델은 [GLSL](http://www.opengl.org/documentation/glsl/) shader로 수행되고, 동작하기 위한 GPU가 필요하다.
 
 To test the camera noise model:
 
