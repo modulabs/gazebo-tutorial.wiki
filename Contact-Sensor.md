@@ -70,7 +70,7 @@ Gazebo를 이용해 `contact.world`  실행한다:
 gazebo contact.world
 ~~~
 
-다른 분리된 terminal(`ctrl-alt-t`)을 열고, 아래 명령어를 이용해 Gazebo로부터 published된 topic list를 열어보자.
+다른 분리된 terminal`ctrl-alt-t`을 열고, 아래 명령어를 이용해 Gazebo로부터 published된 topic list를 열어보자.
 
 ~~~
 gz topic -l
@@ -114,13 +114,11 @@ gz topic -e /gazebo/default/box/link/my_contact
 
 위 command는 모든 contact를 terminal로 옴길 것이다. 또한, 당신은 `ctrl-c`를 이용해 멈출수도 있다.
 
-NOTE: If this doesn't work, you may need to add
+**NOTE: 만약 동작하지 않으면, terminal에서 결과를 얻기 위해 `</contact>` and `</sensor>` tags 사이에 아래 term을 추가해라
 
-~~~
+````xml
 <update_rate> 5 </update_rate>
-~~~
-
-Between the `</contact>` and `</sensor>` tags in order to get output on the terminal. The rate "5" can be changed to a different frequency if desired.
+````
 
 # Contact Sensor Plugin
 
