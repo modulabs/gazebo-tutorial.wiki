@@ -91,10 +91,6 @@
    http://wiki.ros.org/sw_urdf_exporter/Tutorials/Export%20an%20Assembly
 
 
-  - sldwks Gazebo plugin  install and documents
-   https://usfirst.collab.net/sf/go/projects.solidworks_robot_exporter/frs.solidworks_gazebo_export_plugin    
-   https://s3.amazonaws.com/screensteps_live/exported/Wpilib/2078/2237/Exporting_overview.pdf?1478643518  
-
 
 ---
 
@@ -112,3 +108,10 @@
  #### tutorial movie   
      
       https://www.youtube.com/watch?v=O_oK98bh5E0
+
+
+ #### sldwks Gazebo plugin  install and documents   
+
+      https://usfirst.collab.net/sf/go/projects.solidworks_robot_exporter/frs.solidworks_gazebo_export_plugin    
+
+      https://s3.amazonaws.com/screensteps_live/exported/Wpilib/2078/2237/Exporting_overview.pdf?1478643518  
