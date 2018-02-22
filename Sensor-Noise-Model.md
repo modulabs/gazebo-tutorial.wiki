@@ -24,7 +24,7 @@ Ray 노이즈 모델을 테스트 하기 위해서:
 
 1.  아래 내용을 복사, 붙여넣기한다:
 
-    ~~~
+    ````xml
     <?xml version="1.0"?>
     <model>
       <name>Noisy laser</name>
@@ -40,7 +40,7 @@ Ray 노이즈 모델을 테스트 하기 위해서:
         My noisy laser.
       </description>
     </model>
-    ~~~
+    ````
 
 1.  `~/.gazebo/models/noisy_laser/model.sdf` 파일을 생성한다.
 
