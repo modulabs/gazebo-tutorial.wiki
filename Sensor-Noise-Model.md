@@ -9,22 +9,20 @@ Gazebo는 아래와 같은 센서 타입에 노이즈를 추가할 수 있다:
 
 ## Ray (laser) noise
 
-Ray 센서의 경우, 우리는 각 빔의 범위에 Gaussian noise를 추가할 수 있다. 당신은 노이즈 값을 샘플링할 가우스 분포(Gaussian distribution)의 평균값(the mean), 표준편차(the standard deviation)를 설정할 수 있다. 노이즈값은 각 빔마다 독립적으로 샘플링된다.
+Ray 센서의 경우, 우리는 각 빔의 범위에 Gaussian noise를 추가할 수 있다. 당신은 노이즈 값을 샘플링할 가우스 분포(Gaussian distribution)의 평균값(the mean), 표준편차(the standard deviation)를 설정할 수 있다. 노이즈값은 각 빔마다 독립적으로 샘플링된다. 노이즈를 추가한 후에, 결과 범위는 센서의 최소 및 최대 범위에 놓여진다? (포함?)
 
-For ray sensors, we add Gaussian noise to the range of each beam.  You can set the mean and the standard deviation of the Gaussian distribution from which noise values will be sampled.  A noise value is sampled independently for each beam.  After adding noise, the resulting range is clamped to lie between the sensor's minimum and maximum ranges (inclusive).
+Ray 노이즈 모델을 테스트 하기 위해서:
 
-To test the ray noise model:
-
-1. Create a model directory:
+1. 모델 폴더를 만든다:
 
         mkdir -p ~/.gazebo/models/noisy_laser
 
 
-1.  Create a model config file:
+1.  모델 config file을 생성한다:
 
         gedit ~/.gazebo/models/noisy_laser/model.config
 
-1.  Paste in the following contents:
+1.  아래 내용을 복사, 붙여넣기한다:
 
     ~~~
     <?xml version="1.0"?>
@@ -44,13 +42,13 @@ To test the ray noise model:
     </model>
     ~~~
 
-1.  Create a `~/.gazebo/models/noisy_laser/model.sdf` file.
+1.  `~/.gazebo/models/noisy_laser/model.sdf` 파일을 생성한다.
 
     ~~~
     gedit ~/.gazebo/models/noisy_laser/model.sdf
     ~~~
 
-1. Paste in the following, which is a copy of the standard Hokuyo model with the addition of noise:
+1. 아래 내용을 복사, 붙여넣기한다. 이 내용은 부가적인 노이즈가 포함된 표준 Hokuyo model의 복사본이다.
 
     ~~~
     <?xml version="1.0" ?>
@@ -100,7 +98,7 @@ To test the ray noise model:
     </sdf>
     ~~~
 
-1. Start Gazebo:
+1. Gazebo를 실행한다:
 
         gazebo
 
