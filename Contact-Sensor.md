@@ -114,7 +114,7 @@ gz topic -e /gazebo/default/box/link/my_contact
 
 위 command는 모든 contact를 terminal로 옴길 것이다. 또한, 당신은 `ctrl-c`를 이용해 멈출수도 있다.
 
-**NOTE: 만약 동작하지 않으면, terminal에서 결과를 얻기 위해 `</contact>` and `</sensor>` tags 사이에 아래 term을 추가해라
+**NOTE:** 만약 동작하지 않으면, terminal에서 결과를 얻기 위해 `</contact>` and `</sensor>` tags 사이에 아래 term을 추가해라
 
 ````xml
 <update_rate> 5 </update_rate>
