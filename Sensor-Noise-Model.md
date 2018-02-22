@@ -102,32 +102,35 @@ Ray 노이즈 모델을 테스트 하기 위해서:
 
         gazebo
 
-1. Insert a noisy laser: in the left pane, select the `Insert` tab, then click on `Noisy laser`.  Drop your laser somewhere in the world and place a box in front of it.
+1. noisy laser 모델을 삽입한다: 왼쪽 패널에서, `Insert` 탭을 선택하고, 이어서 `Noisy laser`를 선택한다. laser를 world 어딘가에 놓고, 박스를 그 앞에 위치시킨다. 
 
     [[file:files/Noisy_laser_inserted.png|640px]]
 
-1. Visualize the noisy laser: click on Window->Topic Visualization (or press Ctrl-T) to bring up the Topic Selector.
+1. noisy laser를 Visualize 한다: Topic selector를 가져오기 위해, Window->Topic Visualization (or press Ctrl-T) 클릭한다.
 
     [[file:files/Topic_visualizer.png|640px]]
 
-1. Find the the topic with a name like `/gazebo/default/hokuyo/link/laser/scan` and click on it, then click `Okay`.  You'll get get a Laser View window that shows you the laser data.
+1. `/gazebo/default/hokuyo/link/laser/scan` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다. 당신은 Laser data를 보여주는 Laser View window를 얻을 수 있을 것이다.
 
     [[file:files/Noisy_laser_visualizer.png|640px]]
 
-As you can see, the scan is noisy.  To adjust the noise, simply play with the mean and standard deviation values in the `model.sdf`, where the units are meters:
+당신도 알다시피, Scan은 noisy하다. 노이즈를 조정하기 위해, `model.sdf` 에 있는 평균값과 표준편차값을 가지고 간단히 놀면 된다 (단위는 m):
 
-~~~
+````xml
 <noise>
   <type>gaussian</type>
   <mean>0.0</mean>
   <stddev>0.01</stddev>
 </noise>
-~~~
+````
 
-These are reasonable values for Hokuyo lasers.
+Hokuyo laser의 Reasonable한 값을 볼 수 있을 것이다.
 
-# Camera noise
-For camera sensors, we model [output amplifier noise](http://en.wikipedia.org/wiki/Image_noise#Amplifier_noise_.28Gaussian_noise.29), which adds a Gaussian-sampled disturbance independently to each pixel.  You can set the mean and the standard deviation of the Gaussian distribution from which noise values will be sampled.  A noise value is sampled independently for each pixel, then that noise value is added independently to each color channel for that pixel.  After adding noise, the resulting color channel value is clamped to lie between 0.0 and 1.0; this floating point color value will end up as an unsigned integer in the image, usually between 0 and 255 (using 8 bits per channel).
+## Camera noise
+
+카메라 센서 경우, 우리는 각 픽셀에 독립적으로 Gaussian-sampled disturbance를 추가한 [output amplifier noise](http://en.wikipedia.org/wiki/Image_noise#Amplifier_noise_.28Gaussian_noise.29)를 모델링한다. 당신은 노이즈 값을 샘플링할 가우스 분포(Gaussian distribution)의 평균값(the mean), 표준편차(the standard deviation)를 설정할 수 있다. 노이즈값은 각 pixel 마다 독립적으로 샘플링되는데, 즉 이 노이즈 값은 이 픽셀의 각각의 color channel 마다 독립적으로 추가된다. 노이즈를 추가한 후에, color channel의 결과값은 0과 1사이에 놓인다; floating point color 값은 결국 이미지 안에서 마치 unsigned integer가 되는데, 대게 0과 255사이가. (8bits per channel). 
+
+이 노이즈 모델은 [GLSL](http://www.opengl.org/documentation/glsl/)로 수행된다.
 
 This noise model is implemented in a [GLSL](http://www.opengl.org/documentation/glsl/) shader and requires a GPU to run.
 
@@ -143,7 +146,7 @@ To test the camera noise model:
 
 1.  Paste in the following contents:
 
-    ~~~
+    ````xml
     <?xml version="1.0"?>
     <model>
       <name>Noisy camera</name>
@@ -159,7 +162,7 @@ To test the camera noise model:
         My noisy camera.
       </description>
     </model>
-    ~~~
+    ````
 
 1.  Create a `~/.gazebo/models/noisy_camera/model.sdf` file.
 
