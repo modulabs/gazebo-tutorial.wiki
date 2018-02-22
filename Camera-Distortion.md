@@ -1,12 +1,12 @@
 # Introduction
 
-Cameras lenses typically exhibit some degree of optical distortions, which result in warping of images. An example is a fisheye camera that is commonly used in robotics applications to obtain a wider field of view of the environment for object recognition or navigation tasks.
+카메라 렌즈는 전형적으로 약 몇도 수준의 optical distortion를 보이는데, 이는 이미지에 반영되는 결과를 초래한다. 예를들면, object recognition or navigation task를 수행하기 위한 환경에서, 보다 넓은 각도를 얻기위해 로봇 분야에서 널리 사용되는 fishete camera
 
-Using camera calibration tools such as Matlab or OpenCV, it is possible to extract distortion coefficients along with other camera intrinsic parameters. With these distortion coefficient, users can now create distorted camera sensor image data in Gazebo.
+Matlab 또는 OpenCV와 같은 카메라 캘리브레이션 툴을 이용하면, 다른 카메라의 intrinsic parameters와 함께 distortion coefficients를 추출할 수 있다. 이제 유저는 Gazebo환경에서 distorted camera sensor의 이미지 데이터를 생성할 것이다.
 
 ## Implementation
 
-Gazebo supports simulation of camera based on the [Brown's distortion model](http://en.wikipedia.org/wiki/Distortion_(optics)#Software_correction). It expects 5 distortion coefficients `k1`, `k2`, `k3`, `p1`, `p2` that you can get from the camera calibration tools. The `k` coefficients are the radial components of the distortion model, while the `p` coefficients are the tangential components.
+Gazebo는 [Brown's distortion model](http://en.wikipedia.org/wiki/Distortion_(optics)#Software_correction)을 기반으로 한 카메라 시뮬레이션을 제공한다. 이것은 5개의 distortion coefficients `k1`, `k2`, `k3`, `p1`, `p2`를 나타내는데, 당신은 camera calibration tools로부터 얻을 수 있다. `k` coefficients는 radial components of the distortion model이고, `p` coefficients는  the tangential components이다.
 
 There are a few limitations with the current implementation that needs to be taken into account:
 
