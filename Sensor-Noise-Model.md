@@ -132,17 +132,18 @@ Hokuyo laser의 Reasonable한 값을 볼 수 있을 것이다.
 
 이 노이즈 모델은 [GLSL](http://www.opengl.org/documentation/glsl/) shader로 수행되고, 동작하기 위한 GPU가 필요하다.
 
-To test the camera noise model:
+Camera 노이즈 모델을 테스트 하기 위해서:
 
-1. Create a model directory:
+1. 모델 폴더를 만든다:
 
         mkdir -p ~/.gazebo/models/noisy_camera
 
-1.  Create a model config file:
+1.  모델 config file을 생성한다:
 
         gedit ~/.gazebo/models/noisy_camera/model.config
 
-1.  Paste in the following contents:
+1.  아래 내용을 복사, 붙여넣기한다:
+
 
     ````xml
     <?xml version="1.0"?>
@@ -162,15 +163,15 @@ To test the camera noise model:
     </model>
     ````
 
-1.  Create a `~/.gazebo/models/noisy_camera/model.sdf` file.
+1.  `~/.gazebo/models/noisy_camera/model.sdf` 파일을 생성한다.
 
     ~~~
     gedit ~/.gazebo/models/noisy_camera/model.sdf
     ~~~
 
-1. Paste in the following, which is a copy of the standard camera model with the addition of noise:
+1. 아래 내용을 복사, 붙여넣기한다. 이 내용은 부가적인 노이즈가 포함된 표준 camera model의 복사본이다:
 
-    ~~~
+    ````xml
     <?xml version="1.0" ?>
     <sdf version="1.6">
       <model name="camera">
@@ -211,35 +212,35 @@ To test the camera noise model:
         </link>
       </model>
     </sdf>
-    ~~~
+   ````
 
-1. Start Gazebo:
+1.  Gazebo를 실행한다:
 
         gazebo
 
-1. Insert a noisy camera: in the left pane, select the `Insert` tab, then click on `Noisy camera`.  Drop your camera somewhere in the world.
+1. noisy camera 모델을 삽입한다: 왼쪽 패널에서, `Insert` 탭을 선택하고, 이어서 `Noisy laser`를 선택한다. laser를 world 어딘가에 놓는다.
 
-1. Visualize the noisy camera: click on Window->Topic Visualization (or press Ctrl-T) to bring up the Topic Selector.
+1. noisy camera를 Visualize 한다: Topic selector를 가져오기 위해, Window->Topic Visualization (or press Ctrl-T) 클릭한다.
 
-1. Find the the topic with a name like `/gazebo/default/camera/link/camera/image` and click on it, then click `Okay`.  You'll get get a Image View window that shows you the image data.
+1. `/gazebo/default/camera/link/camera/image` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다. 당신은 Image data를 보여주는 Image View window를 얻을 수 있을 것이다.
 
     [[file:files/Noisy_camera_visualizer.png|640px]]
 
-If you look closely, you can see that the image is noisy.  To adjust the noise, simply play with the mean and standard deviation values in the `model.sdf`.  These are unitless values; the noise will be added to each color channel within the range [0.0,1.0].
+만약 당신이 가까이에서 본다면, 이미지가 noist한것을 확인할 수 있다. 노이즈를 조정하기 위해, `model.sdf` 에 있는 평균값과 표준편차값을 가지고 간단히 놀면 된다. 단위는 없다; 노이즈는 아마 [0.0,1.0]의 범위를 갖는 각 컬러 채널에 더해질 것이다.
 
-The example above has a very high `<stddev>`. Try reducing this value:
+위 예제는 매우 높은 `<stddev>`(표준편차)를 갖는다. 이 값을 내려봐라:
 
-~~~
+````xml
 <noise>
   <type>gaussian</type>
   <mean>0.0</mean>
   <stddev>0.007</stddev>
 </noise>
-~~~
+````
 
-These are reasonable values for decent digital cameras.
+좋은 디지털 카메라의 Reasonable한 값을 볼 수 있을 것이다.
 
-# IMU noise
+## IMU noise
 For IMU sensors, we model two kinds of disturbance to angular rates and linear accelerations: noise and bias.  Angular rates and linear accelerations are considered separately, leading to 4 sets of parameters for this model: rate noise, rate bias, accel noise, and accel bias.  No noise is applied to the IMU's orientation data, which is extracted as a perfect value in the world frame (this should change in the future).
 
 Noise is additive, sampled from a Gaussian distribution.  You can set the mean and the standard deviation of the Gaussian distributions (one for rates and one for accels) from which noise values will be sampled.   A noise value is sampled independently for each component (X,Y,Z) of each sample, and added to that component.
