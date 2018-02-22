@@ -50,7 +50,7 @@ Ray 노이즈 모델을 테스트 하기 위해서:
 
 1. 아래 내용을 복사, 붙여넣기한다. 이 내용은 부가적인 노이즈가 포함된 표준 Hokuyo model의 복사본이다.
 
-    ~~~
+    ''''xml
     <?xml version="1.0" ?>
     <sdf version="1.6">
       <model name="hokuyo">
@@ -96,7 +96,7 @@ Ray 노이즈 모델을 테스트 하기 위해서:
         </link>
       </model>
     </sdf>
-    ~~~
+    ''''
 
 1. Gazebo를 실행한다:
 
