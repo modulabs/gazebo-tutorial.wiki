@@ -113,4 +113,4 @@ avconv -framerate 30 -i /tmp/camera_save_tutorial/default_camera_link_my_camera\
 
 [[file:files/my_camera.gif|480px]]
 
-Download the video [here.](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/my_camera.mp4)
+비디오 다운로드 [here.](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/my_camera.mp4)
