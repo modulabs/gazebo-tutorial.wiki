@@ -6,7 +6,7 @@ Gazebo는 카메라 이미지를 디스크에 자동적으로 저장이 가능�
 이를 위해, `<save>` tag가 camera sensor에 반드시 추가되어야 한다.
 
 ## Create a world with a camera
-[this world.](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/camera_tutorial.world)를 다운로드하고 `camera_tutorial.world`로 저장한다.
+[this world](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/camera_tutorial.world)를 다운로드하고 `camera_tutorial.world`로 저장한다.
 
 ````xml
 <?xml version="1.0"?>
@@ -110,7 +110,6 @@ ffmpeg -r 30 -pattern_type glob -i '/tmp/camera_save_tutorial/default_camera_lin
 ```
 avconv -framerate 30 -i /tmp/camera_save_tutorial/default_camera_link_my_camera\(1\)-%04d.jpg -c:v libx264 my_camera.mp4
 ```
-
-[[file:files/my_camera.gif|480px]]
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/my_camera.gif)
 
 비디오 다운로드 [here.](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/my_camera.mp4)
