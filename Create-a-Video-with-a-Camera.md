@@ -110,6 +110,7 @@ ffmpeg -r 30 -pattern_type glob -i '/tmp/camera_save_tutorial/default_camera_lin
 ````
 avconv -framerate 30 -i /tmp/camera_save_tutorial/default_camera_link_my_camera\(1\)-%04d.jpg -c:v libx264 my_camera.mp4
 ````
-    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/my_camera.gif)
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/my_camera.gif)
 
 비디오 다운로드 [here.](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_save/files/my_camera.mp4)
