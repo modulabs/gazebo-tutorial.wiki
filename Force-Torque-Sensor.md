@@ -182,14 +182,14 @@ It describes the location of the sensor frame with respect to the parent joint.
 A force/torque sensor is created by adding `<sensor>` tag with the attribute `type` set to `force_torque`.
 There are two additional parameters that can be set.
 
-```
+````xml
 <sensor name="my_cool_sensor" type="force_torque">
   <force_torque>
     <frame>child</frame>
     <measure_direction>child_to_parent</measure_direction>
   </force_torque>
 </sensor>
-```
+````
 
 #### `<frame>`
 The value of this element may be one of: `child`, `parent`, or `sensor`.
