@@ -12,27 +12,25 @@ Gazebo는 [Brown's distortion model](http://en.wikipedia.org/wiki/Distortion_(op
 
 1. Gazebo 5, 6 버전에서는 오직 barrel distortion만 제공됩니다.즉, `k1`는 음의 값을 갖습니다. Pincushion 모델은 Gazebo 7.7 버전에 추가되어 있습니다.
 
-1. Distortion은 카메라 image texture(?)에 적용됩니다. 이는 생성된 이미지를 얻고, 여기에 단지 씌우는 것을 의미합니다(?). 이것은 마지막 이미지 (특히, 가장자리 부분)가 좁은 영역
-
-Distortion is applied to the camera image texture. This means taking the generated image data and just warping it. This has the caveat that the final image (especially at the corners) has a narrower field of view than a real camera lens with barrel distortion. One workaround to compensate for this effect is to increase the field of view of the camera sensor in Gazebo.
+1. Distortion은 카메라 image texture(?)에 적용됩니다. 생성된 이미지를 얻고, 여기에 단지 씌우는 것을 의미합니다(?). 이것은 마지막 이미지 (특히, 가장자리 부분)가 barrel distortion을 갖는 실제 카메라 렌즈보다 좁은 field of view 을 가질 수 있음을 경고한다. 이를 보상하는 차선책은 gazebo 안에서 the field of view of camera sensor를 증가하는 것이다.
 
 # Creating a camera with distortion
 
-To add a camera model with distortion:
+distortion을 반영한 camera 모델을 추가하기 위해:
 
-1. Create a model directory:
+1. 모델 폴더를 만든다:
 
     ~~~
     mkdir -p ~/.gazebo/models/distorted_camera
     ~~~
 
-1.  Create a model config file:
+1.  모델 config file을 생성한다:
 
     ~~~
     gedit ~/.gazebo/models/distorted_camera/model.config
     ~~~
 
-1.  Paste in the following contents:
+1.  아래 내용을 복사, 붙여넣기한다:
 
     ````xml
     <?xml version="1.0"?>
@@ -52,13 +50,13 @@ To add a camera model with distortion:
     </model>
     ````
 
-1.  Create a `~/.gazebo/models/distorted_camera/model.sdf` file.
+1. `~/.gazebo/models/distorted_camera/model.sdf` 파일을 생성한다.
 
     ~~~
     gedit ~/.gazebo/models/distorted_camera/model.sdf
     ~~~
 
-1. Paste in the following, which is a copy of the standard camera model with the addition of distortion:
+1. 아래 내용을 복사, 붙여넣기한다. 이 내용은 distortion이 부가된 표준 카메라 모델의 복사본이다:
 
     ````xml
     <?xml version="1.0" ?>
@@ -117,20 +115,20 @@ To add a camera model with distortion:
     </sdf>
     ````
 
-1. Start Gazebo:
+1. Gazebo를 실행한다:
 
         gazebo
 
-1. Insert the distorted camera model: in the left pane, select the `Insert` tab, then click on `Distorted Camera`.  Drop your camera somewhere in the world, and put a box in front of it.
+1. distorted camera 모델을 삽입한다: 왼쪽 패널에서, Insert 탭을 선택하고, 이어서 `Distorted Camera`를 선택한다. camera를 world 어딘가에 놓고, 박스를 그 앞에 위치시킨다.
 
     [[file:files/distorted_camera_inserted.png|640px]]
 
-1. See the distorted camera images: click on Window->Topic Visualization (or press Ctrl-T) to bring up the Topic Selector.
+1. distorted camera images를 본다: Topic selector를 가져오기 위해, Window->Topic Visualization (or press Ctrl-T) 클릭한다.
 
     [[file:files/distorted_camera_topic_visualizer.png|640px]]
 
-1. Find the the topic with a name like `/gazebo/default/distorted_camera/link/camera/image` and click on it, then click `Ok`.  You'll get get a Camera View window that shows you the camera image data.
+1. `/gazebo/default/distorted_camera/link/camera/image` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다. 당신은 camera image data를 보여주는 Camera View window를 얻을 수 있을 것이다.
 
     [[file:files/distorted_camera_image_visualizer.png|640px]]
 
-As you can see, the camera image is distorted, made obvious by the curve edges of the box. To adjust the distortion, simply play with the `k1`, `k2`, `k3`, `p1`, `p1` distortion coefficients in the `model.sdf`.
+당신도 알다시피, box의 가장자리가 curve한 화면을 보이기에, 카메라 이미지는 distorted하다. 노이즈를 조정하기 위해, `model.sdf` 에 있는 `k1`, `k2`, `k3`, `p1`, `p1` distortion coefficients을 가지고 간단히 놀면 된다:
