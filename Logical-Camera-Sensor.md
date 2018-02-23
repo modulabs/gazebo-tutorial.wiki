@@ -64,8 +64,8 @@ Camera의 결과값이 image인 반면에, Logical camera의 결과값은 모델
 1. **/gazebo/default/post/link/logical_camera/models** topic를 선택한다.
     * topic은 **gazebo.msgs.LogicalCameraImage** message 아래에 있다.
 1. 아래의 그림과 같은 결과를 볼 수 있을 것이다(?):
-    
-    [[file:files/tutorial_logical_camera.world.png|800px]]
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logical_camera_sensor/files/tutorial_logical_camera.world.png)
 
 
 # Data Explanation
@@ -121,7 +121,8 @@ The output of a logical camera may include a model a normal camera would not see
   it is possible some part of this extra volume intersects the frustum while none of the collision geometry does.
   This is illustrated in the following image:
 
-[[file:files/tutorial_logical_camera_aabb_false_positive.world.png|600px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/logical_camera_sensor/files/tutorial_logical_camera_aabb_false_positive.world.png)
+
 
 ## False Negatives
 The output of a logical camera may not include a model a normal camera would see if:
