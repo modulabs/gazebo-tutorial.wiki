@@ -117,7 +117,7 @@ Y방향으로 500N의 크기로 `link_1`에 [Apply a force](tutorials?tut=apply_
 
 ### At the start of the world
 
-    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_demo.png)
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_demo.png)
 
 이 world는 하나의 링크와 하나의 관절을 갖는다. 링크는 관절로부터 1.5m offser을 갖는 10kg, 구 모양이다. 관절은 링크(child)와 world(parent)로 연결되어 있고, x방향으로 회전이 가능하다. 시뮬레이션이 처음 시작할때는 링크는 관절 위에서 평형을 이루고 있다. 이때 torque는 없다. 관절에 작용하는 힘은 중력(-z 방향)으로부터 온다. 
 
@@ -128,12 +128,11 @@ forceJointZ = mass * g
 ```
 
 ### After applying a force to the link
-
-    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_toppled.png)
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_toppled.png)
 
 `link_1`에 외력을 넣어주면, 링크를 넘어지고, 관절 한계인 90도에서 멈추게 된다. 관절 한계는 링크가 ground plane 위에서 멈출 수 있도록 유지해주는 역할이다. 관절의 +Y방향은 ground plane로 들어가는 방향이다. 링크에 작용하는 중력은 x방향으로 토크를 만든다.
 
-[[file:files/force_torque_toppled_diagram.png|480px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_toppled_diagram.png)
 
 질량은 동일하고, 힘의 크기도 동일. 힘의 방향은 Y방향으로 +98N되도록 변화한다. 구는 Joint의 z방향으로 1.5m 떨어져있기에, x방향의 토크는:  
 
@@ -219,8 +218,7 @@ However, real force/torque sensors are typically rigidly mounted to another rigi
 A real sensor could not measure the force and torque exactly at the revolute joint origin.
 Modeling this way is reasonable if the real sensor is close enough to the joint that the error from the offset is negligible.
 
-[[file:files/force_torque_on_revolute.png|480px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_on_revolute.png)
 
 If this error is not negligible, the rigid body can be split into two links with a fixed joint at the location of the real sensor.
-
-[[file:files/force_torque_on_fixed.png|480px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_on_fixed.png)
