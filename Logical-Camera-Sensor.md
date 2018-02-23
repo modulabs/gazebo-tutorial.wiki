@@ -137,24 +137,22 @@ The output of a logical camera may not include a model a normal camera would see
 
 #SDFormat Parameters
 * `<update_rate>`
-  * Number of times per simulated second the sensor will generate data.
+  * 시뮬레이션 1초동안 센서가 데이터를 생성하는 숫자
 * `<topic>`
-  * The gazebo transport topic to publish to.
-    If this is not specified then the sensor will generate a topic name that includes the names of its ancestors in SDF.
+  * Gazebo가 topic을 publish에 옴기는것(?) 만약 이것이 정해지지 않는다면, 센서는 SDF파일에 있는 센서의 ancestor name을 포함한  topic 이름을 생성한다. 
 * `<pose>`
-  * If the model, link, and sensor poses are all zero, the world positive X axis will point out the center of the logical camera.
+  * 만약 모델, 링크, 센서의 pose가 모두 zero라면, world의 positive x축은 logical camera의 센터를 향할 것이다.
 * `<visualize>`
-  * If true then the camera's frustum will be visualized in the gazebo client.
+  * 만약 true라면, 카메라의 frustum(절두체?)은 gazebo client안에서 visualized될 것이다.
 * `<logical_camera>`
   * `<near>`
-      * Distance in meters from the pose of the sensor to the closest point on the near clip plane.
+      * pose of sensor로부터 clip plane 근처 가장 가까운 점까지의 거리 (unit: m).
   * `<far>`
-      * Distance in meters from the pose of the sensor to the closest point on the far clip plane.
+      * pose of sensor로부터 clip plane 근처 가장 먼 점까지의 거리 (unit: m).
   * `<horizontal_fov>`
-      * The horizontal field of view of the camera in radians.
+      *The horizontal field of view of the camera (unit: radians).
   * `<aspect_ratio>`
-      * The ratio of the width and height of the camera.
-        The aspect ratio combined with the horizontal field of view defines the vertical field of view of the camera.
+      * 카메라 너비(width)와 높이(height)의 비율. horizontal field of view와 결합된 aspect ratio는 vertical field of view of the camera로 정의된다. 
 
 # Getting Data
 There are two ways to get the data: directly from the sensor, or using gazebo transport.
