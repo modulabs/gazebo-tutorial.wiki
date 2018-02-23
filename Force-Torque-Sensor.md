@@ -7,41 +7,118 @@
 ## Part 1: See the sensor in action
 
 ### Create a world with a force/torque sensor
-[`force_torque_tutorial.world`] 이름으로
- world를 저장한다.(https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_tutorial.world).
+[`force_torque_tutorial.world`](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_tutorial.world)
+ 이름으로 world를 저장한다.
 
-<include from='/#include/' src='http://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_tutorial.world' />
+````xml
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="default">
+    <physics name="default_physics" default="0" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>50</iters>
+          <sor>1.0</sor> <!-- Important, see issue #2209 -->
+          <use_dynamic_moi_rescaling>false</use_dynamic_moi_rescaling>
+        </solver>
+      </ode>
+    </physics>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <model name="model_1">
+      <link name="link_1">
+        <pose>0 0 2.0 0 0 0</pose>
+        <inertial>
+          <inertia>
+            <ixx>0.100000</ixx>
+            <ixy>0.000000</ixy>
+            <ixz>0.000000</ixz>
+            <iyy>0.100000</iyy>
+            <iyz>0.000000</iyz>
+            <izz>0.100000</izz>
+          </inertia>
+          <mass>10.000000</mass>
+        </inertial>
+        <visual name="visual_sphere">
+          <geometry>
+            <sphere>
+              <radius>0.100000</radius>
+            </sphere>
+          </geometry>
+        </visual>
+        <visual name="visual_cylinder">
+          <pose>0 0 -0.75 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0100000</radius>
+              <length>1.5</length>
+            </cylinder>
+          </geometry>
+        </visual>
+        <collision name="collision_sphere">
+          <max_contacts>250</max_contacts>
+          <geometry>
+            <sphere>
+              <radius>0.100000</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="joint_01" type="revolute">
+        <parent>world</parent>
+        <child>link_1</child>
+        <pose>0 0 -1.5 0 0 0</pose>
+        <axis>
+          <limit>
+            <lower>-1.57079</lower>
+            <upper>1.57079</upper>
+          </limit>
+          <dynamics>
+            <damping>0.000000</damping>
+            <friction>0.000000</friction>
+          </dynamics>
+          <xyz>1.000000 0.000000 0.000000</xyz>
+        </axis>
+        <sensor name="force_torque" type="force_torque">
+          <update_rate>30</update_rate>
+        </sensor>
+      </joint>
+    </model>
+  </world>
+</sdf>
+````
 
 ### Launch the  world
-Open a terminal and run this command:
+terminal을 열고, 이 코드를 실행한다. ([--verbose](http://manpages.ubuntu.com/manpages/xenial/en/man1/gzserver.1.html))
 
 ```
 gazebo --verbose force_torque_tutorial.world
 ```
 
 ### View the output of the force/torque sensor
-In a new terminal open the topic viewer with the following command:
+새로운 terminal에서 다음과 같은 명령어와 함께 topic viewer를 연다:
 
 ```
 gz topic --view /gazebo/default/model_1/joint_01/force_torque/wrench
 ```
 
 ### Apply forces and torques in gazebo
-[Apply a force](tutorials?tut=apply_force_torque) to `link_1` of 500 N in the +Y direction.
-Observe the output in the topic viewer window.
-
+Y방향으로 500N의 크기로 `link_1`에 [Apply a force](tutorials?tut=apply_force_torque). topic viewer (`ctrl-t`)로 결과값을 보자.
 
 ## Part 2: Explanation of the above steps
 
 ### At the start of the world
 [[file:files/force_torque_demo.png|480px]]
 
-This world has one link and one joint.
-The link is a sphere with a mass of 10 kg offset 1.5 m from the joint.
-The joint connects the sphere to the world, allowing rotation on its X axis.
-At the start the sphere is balanced above the joint.
-There is no torque on the joint.
-The force on the joint comes from gravity.
+이 world는 하나의 링크와 하나의 관절을 갖는다. 링크는 관절로부터 1.5m offser을 갖는 10kg, 구 모양이다. 관절은 링크(child)와 world(parent)로 연결되어 있고, x방향으로 회전이 가능하다. 시뮬레이션이 처음 시작할때는 링크는 관절 위에서 평형을 이루고 있다. 이때 torque는 없다. 관절에 작용하는 힘은 중력(-z 방향)으로부터 온다. 
 
 ```
 forceJointZ = mass * g
@@ -52,16 +129,11 @@ forceJointZ = mass * g
 ### After applying a force to the link
 [[file:files/force_torque_toppled.png|480px]]
 
-Applying a force to `link_1` causes it to topple over and rest at a 90 degree angle, the limit of the joint.
-The limit is what keeps the sphere suspended above the ground plane.
-The joint's +Y axis points towards the ground plane.
-Gravity acting on the sphere applies a torque about the X axis.
+`link_1`에 외력을 넣어주면, 링크를 넘어지고, 관절 한계인 90도에서 멈추게 된다. 관절 한계는 링크가 ground plane 위에서 멈출 수 있도록 유지해주는 역할이다. 관절의 +Y방향은 ground plane로 들어가는 방향이다. 링크에 작용하는 중력은 x방향으로 토크를 만든다.
 
 [[file:files/force_torque_toppled_diagram.png|480px]]
 
-The mass supported by the joint remains the same, so the magnitude of the force is the same.
-The direction of the force changes to be +98 N on the Y axis.
-Because the sphere is positioned 1.5 m away on the joint's Z axis the torque about the X axis is:
+질량은 동일하고, 힘의 크기도 동일. 힘의 방향은 Y방향으로 +98N되도록 변화한다. 구는 Joint의 z방향으로 1.5m 떨어져있기에, x방향의 토크는:  
 
 ```
 torqueJoint01_x = r X R
@@ -71,7 +143,8 @@ torqueJoint01_x = r X R
                 = -147 Nm
 ```
 
-**Note: Measurements near joint limits may jump depending on physics engine parameters. See [issue #2209](https://bitbucket.org/osrf/gazebo/issues/2209)**
+**Note: 관절 limit 근처 구간의 측정값은 물리 엔진의 파라미터에 따라 튈 수 있다. [issue #2209](https://bitbucket.org/osrf/gazebo/issues/2209)를 보아라**
+
 
 # Understanding the Force/Torque Sensor
 
