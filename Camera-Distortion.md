@@ -10,9 +10,11 @@ Gazebo는 [Brown's distortion model](http://en.wikipedia.org/wiki/Distortion_(op
 
 현재 이를 수행하기 위해, 설명이 필요한 몇가지 한계점들이 있다:
 
-1. In Gazebo versions 5 and 6, only barrel distortion is supported, which typically has a negative `k1` value. Pincushion model is added in Gazebo 7.7.
+1. Gazebo 5, 6 버전에서는 오직 barrel distortion만 제공됩니다.즉, `k1`는 음의 값을 갖습니다. Pincushion 모델은 Gazebo 7.7 버전에 추가되어 있습니다.
 
-1. Distortion is applied to the camera image texture. This means taking the generated image data and just warping it. This has the caveat that the final image (especially at the corners) has a narrower field of view than a real camera lens with barrel distortion. One workaround to compensate for this effect is to increase the field of view of the camera sensor in Gazebo.
+1. Distortion은 카메라 image texture(?)에 적용됩니다. 이는 생성된 이미지를 얻고, 여기에 단지 씌우는 것을 의미합니다(?). 이것은 마지막 이미지 (특히, 가장자리 부분)가 좁은 영역
+
+Distortion is applied to the camera image texture. This means taking the generated image data and just warping it. This has the caveat that the final image (especially at the corners) has a narrower field of view than a real camera lens with barrel distortion. One workaround to compensate for this effect is to increase the field of view of the camera sensor in Gazebo.
 
 # Creating a camera with distortion
 
