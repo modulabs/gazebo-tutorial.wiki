@@ -104,16 +104,15 @@ Ray 노이즈 모델을 테스트 하기 위해서:
 
 1. noisy laser 모델을 삽입한다: 왼쪽 패널에서, `Insert` 탭을 선택하고, 이어서 `Noisy laser`를 선택한다. laser를 world 어딘가에 놓고, 박스를 그 앞에 위치시킨다. 
 
-    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensors/files/Noisy_laser_inserted.png)
-[[file:files/Noisy_laser_inserted.png|640px]]
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensor_noise/files/Noisy_laser_inserted.png)
 
 1. noisy laser를 Visualize 한다: Topic selector를 가져오기 위해, Window->Topic Visualization (or press Ctrl-T) 클릭한다.
 
-    [[file:files/Topic_visualizer.png|640px]]
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensor_noise/files/Topic_visualizer.png)
 
 1. `/gazebo/default/hokuyo/link/laser/scan` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다. 당신은 Laser data를 보여주는 Laser View window를 얻을 수 있을 것이다.
 
-    [[file:files/Noisy_laser_visualizer.png|640px]]
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensor_noise/files/Noisy_laser_visualizer.png)
 
 당신도 알다시피, Scan은 noisy하다. 노이즈를 조정하기 위해, `model.sdf` 에 있는 평균값과 표준편차값을 가지고 간단히 놀면 된다 (단위는 m):
 
@@ -225,7 +224,7 @@ Camera 노이즈 모델을 테스트 하기 위해서:
 
 1. `/gazebo/default/camera/link/camera/image` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다. 당신은 Image data를 보여주는 Image View window를 얻을 수 있을 것이다.
 
-    [[file:files/Noisy_camera_visualizer.png|640px]]
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensor_noise/files/Noisy_camera_visualizer.png)
 
 만약 당신이 가까이에서 본다면, 이미지가 noist한것을 확인할 수 있다. 노이즈를 조정하기 위해, `model.sdf` 에 있는 평균값과 표준편차값을 가지고 간단히 놀면 된다. 단위는 없다; 노이즈는 아마 [0.0,1.0]의 범위를 갖는 각 컬러 채널에 더해질 것이다.
 
