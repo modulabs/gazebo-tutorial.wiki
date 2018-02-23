@@ -104,7 +104,8 @@ Ray 노이즈 모델을 테스트 하기 위해서:
 
 1. noisy laser 모델을 삽입한다: 왼쪽 패널에서, `Insert` 탭을 선택하고, 이어서 `Noisy laser`를 선택한다. laser를 world 어딘가에 놓고, 박스를 그 앞에 위치시킨다. 
 
-    [[file:files/Noisy_laser_inserted.png|640px]]
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensors/files/Noisy_laser_inserted.png)
+[[file:files/Noisy_laser_inserted.png|640px]]
 
 1. noisy laser를 Visualize 한다: Topic selector를 가져오기 위해, Window->Topic Visualization (or press Ctrl-T) 클릭한다.
 
