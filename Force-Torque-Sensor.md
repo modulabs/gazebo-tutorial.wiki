@@ -151,32 +151,28 @@ torqueJoint01_x = r X R
 ## SDF parameters
 
 ### Generic parameters
-All sensors have a common set of parameters in the [SDF sensor schema](http://sdformat.org/spec?ver=1.6&elem=sensor).
+모든 센서는 [SDF sensor schema](http://sdformat.org/spec?ver=1.6&elem=sensor)안에서 공통된 파라미터 set을 갖는다.
 
 #### `<always_on>`
-If `true` the sensor will always measure force and torque.
-If `false` the sensor will only update if there is a subscriber connected to the sensor's topic.
-This setting is important when accessing the sensor through code.
-Calls to [`ForceTorqueSensor::Torque()`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1ForceTorqueSensor.html#a050a369346fb2d338ae956b2fc01b7a0) or [`ForceTorqueSensor::Force()`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1ForceTorqueSensor.html#ad578fc59083b6ceca7924d2335402d55) will return stale data if there are no subscribers.
-This can be detected by checking if [`IsActive()`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1ForceTorqueSensor.html#aa58bb55f74716e3435ae09ed212df26f) returns `false`.
-Code can make a sensor update with no subscribers by calling [`SetActive(true)`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1Sensor.html#a9a22d0e822e1d2bcd03c8594a0f5a40b).
+만약 `true`라면 센서는 항상 force와 torque를 측정한다. 만약 `false`라면 센서는 subscriber가 sensor's topic에 연결되어 있을때만 업데이트가 된다. 이러한 설정은 code를 통해 센서를 접근할때 매우 중요하다.  만약 subscriber가 없다면
+ [`ForceTorqueSensor::Torque()`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1ForceTorqueSensor.html#a050a369346fb2d338ae956b2fc01b7a0) or [`ForceTorqueSensor::Force()`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1ForceTorqueSensor.html#ad578fc59083b6ceca7924d2335402d55)를 부르는 것은 안정화된 데이터를 반환할 것이다. 이러한 문제는 [`IsActive()`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1ForceTorqueSensor.html#aa58bb55f74716e3435ae09ed212df26f)가 `false`를 반환하는지를 확인하는것으로 발견할 수 있다. 코드는 [`SetActive(true)`](http://osrf-distributions.s3.amazonaws.com/gazebo/api/7.1.0/classgazebo_1_1sensors_1_1Sensor.html#a9a22d0e822e1d2bcd03c8594a0f5a40b)를
+ 부름으로써, 센서가 subscriber가 없는 상황에서 업데이트 할 수 있도록 한다.
 
 #### `<update_rate>`
-This is the rate in Hz that the sensor should update itself.
-It is the number of messages that will be published by this sensor per simulated second.
+이것은 센서가 스스로 데이터를 업데이트 하는 rate (Hz)를 말한다. 이것은 simulated second 마다 센서에 의해 published되는 메세지의 수일 것이다.
 
 #### `<visualize>`
-If `true` the gazebo client will show a visualization of the force and torque at the joint.
+만약 `ture`라면, gazebo client는 관절에 작용하는 force와 torque를 visualization하는것을 보여줄 것이다.
 
 #### `<topic>`
-The force/torque sensor does not currently support this parameter.
+force/torque 센서는 현재 이 파라미터를 지원하지 핞는다.
 
 #### `<frame>`
-The force/torque sensor does not currently support this parameter.
+force/torque 센서는 현재 이 파라미터를 지원하지 핞는다.
 
 #### `<pose>`
-Floating point numbers separated by spaces with this order `x y z roll pitch yaw`.
-It describes the location of the sensor frame with respect to the parent joint.
+공간상에서 'x y z roll pitch yaw (position + orientation)'의 순서의 Floating point number 의미한다.
+이것은 parent joint로부터 센서 frame을 묘사한다.
 
 ### Force/Torque specific parameters
 A force/torque sensor is created by adding `<sensor>` tag with the attribute `type` set to `force_torque`.
