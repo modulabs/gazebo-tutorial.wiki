@@ -1,7 +1,6 @@
 # Introduction
 이번 튜토리얼은 관절(joint)에 작용하는 forcre/torque sensor의 사용법을 설명한다. 이 센서는 force, torque 읽은값을 topic으로 publish 한다.
 
-
 # Quick Start
 
 ## Part 1: See the sensor in action
@@ -128,6 +127,7 @@ forceJointZ = mass * g
 ```
 
 ### After applying a force to the link
+
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_toppled.png)
 
 `link_1`에 외력을 넣어주면, 링크를 넘어지고, 관절 한계인 90도에서 멈추게 된다. 관절 한계는 링크가 ground plane 위에서 멈출 수 있도록 유지해주는 역할이다. 관절의 +Y방향은 ground plane로 들어가는 방향이다. 링크에 작용하는 중력은 x방향으로 토크를 만든다.
@@ -145,7 +145,6 @@ torqueJoint01_x = r X R
 ```
 
 **Note: 관절 limit 근처 구간의 측정값은 물리 엔진의 파라미터에 따라 튈 수 있다. [issue #2209](https://bitbucket.org/osrf/gazebo/issues/2209)를 보아라**
-
 
 # Understanding the Force/Torque Sensor
 
@@ -221,4 +220,5 @@ Modeling this way is reasonable if the real sensor is close enough to the joint 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_on_revolute.png)
 
 If this error is not negligible, the rigid body can be split into two links with a fixed joint at the location of the real sensor.
+
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/force_torque_sensor/files/force_torque_on_fixed.png)
