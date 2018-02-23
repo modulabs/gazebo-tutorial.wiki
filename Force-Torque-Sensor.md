@@ -175,8 +175,8 @@ force/torque 센서는 현재 이 파라미터를 지원하지 핞는다.
 이것은 parent joint로부터 센서 frame을 묘사한다.
 
 ### Force/Torque specific parameters
-A force/torque sensor is created by adding `<sensor>` tag with the attribute `type` set to `force_torque`.
-There are two additional parameters that can be set.
+force/torque sensor는 `<sensor>` tag with the attribute `type` set to `force_torque`를 추가함으로써 생성할 수 있다.
+아래에는 위 방법 외 설정하는 방법이 2가지 더 제시되어있다.
 
 ````xml
 <sensor name="my_cool_sensor" type="force_torque">
