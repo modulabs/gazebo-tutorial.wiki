@@ -121,14 +121,14 @@ distortion을 반영한 camera 모델을 추가하기 위해:
 
 1. distorted camera 모델을 삽입한다: 왼쪽 패널에서, Insert 탭을 선택하고, 이어서 `Distorted Camera`를 선택한다. camera를 world 어딘가에 놓고, 박스를 그 앞에 위치시킨다.
 
-    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensor_noise/files/distorted_camera_inserted.png)
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_distortion/files/distorted_camera_inserted.png)
 
 1. distorted camera images를 본다: Topic selector를 가져오기 위해, Window->Topic Visualization (or press Ctrl-T) 클릭한다.
 
-    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensor_noise/files/distorted_camera_topic_visualizer.png)
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_distortion/files/distorted_camera_topic_visualizer.png)
 
 1. `/gazebo/default/distorted_camera/link/camera/image` 이름을 가진 topic을 찾고 이를 클릭하고, 이어서 `Okay`를 클릭한다. 당신은 camera image data를 보여주는 Camera View window를 얻을 수 있을 것이다.
 
-    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/sensor_noise/files/distorted_camera_image_visualizer.png)
+    ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/camera_distortion/files/distorted_camera_image_visualizer.png)
 
 당신도 알다시피, box의 가장자리가 curve한 화면을 보이기에, 카메라 이미지는 distorted하다. distortion을 조정하기 위해, `model.sdf` 에 있는 `k1`, `k2`, `k3`, `p1`, `p1` distortion coefficients을 가지고 간단히 놀면 된다:
