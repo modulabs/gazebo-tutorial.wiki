@@ -100,7 +100,7 @@ We'll use -s to step through a recorded file, like this:
 
     $ gz log -s -f ~/logs/double_pendulum/2016-01-25T15\:09\:49.677400/gzserver/state.log
 
-당신은 worldf르르 대표하는 전체초기  sdf를 볼수있습니다, 아래와 같이
+당신은 worldf를 대표하는 전체초기  sdf를 볼수있습니다, 아래와 같이
 You'll see the full initial SDF representation of the world, something like this:
 
 ```xml
@@ -130,10 +130,12 @@ You'll see the full initial SDF representation of the world, something like this
 </world>
 </sdf>]]></chunk>
 
---- Press space to continue, 'q' to quit ---
+--- 빠져나가기 위해서는  'q' , 계속하기 위해선 스페이스바를 누르세요
 
 ```
-As you press space, you will step through the subsequent states. You'll note that the states are more compact and only contain information about what has changed in the world. Here's an example of a state:
+당신은 스페이스를 눌렀을때, 당신은 스텝별로 볼수있고, 당신은 좀더 컴팩트하게 확인을 할수있습니다
+단지 world에서 바뀐부분에 대한 정보만을 포함합니다.
+아래는 샘플입니다.
 
 ```xml
 <chunk encoding='txt'><![CDATA[
