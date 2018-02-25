@@ -60,20 +60,23 @@ Note: 당신이 힘이나 토크를 시물레이션 멈추었을때 준다면, �
 ### Torque
  . X, Y, Z: 각 필드는 얼마나 많은 토크가 적용이 되는지 보여줍니다. 이 프레임은 링크에 고정되어 있습니다.
 
- . Mag: The total magnitude of the torque which will be applied, which is the Euclidean norm of the 3 torques above. Changing the magnitude changes the XYZ fields proportionally, maintaining the torque direction.
+ . Mag: 전체적인 토크의 등급이 적용될겁니다. xyz필드의 비율단위로 바꾸어 줄수 있습니다. 방향은 유지한채로.
+ . Clear: 누르면 xyz, magdㅣ 0가 됩니다.
 
-. Clear: Pressing this button will zero the X, Y, Z and Mag fields.
+. Apply Torque: 한 스텝에 단지 토크만을 적용할때 이것을 클릭하세요. 타임스텝은 밀리세컨드 임을 명심하세요
+  그래서 큰 각 충돌에 적용을 하기위해 큰 토크가 필요합니다.
 
-. Apply Torque: Click this to apply only torque for one time step. Keep in mind that time steps are in the order of milliseconds, so relatively large torques are needed in order to apply a significant angular impulse.
 
    Note: 토크는 항상 질량중심에 적용이 됩니다.
 
 
-### Apply All
-Force and torque are applied at the same time, i.e. apply a wrench. Hold enter or click it repeatedly to apply multiple times.
+### 공통으로 적용되는 사항
+힘과 토크는 동시에 한번반 적용이 됩니다.
+i.e는 렌치에 적용이 됩니다
+동시에 적용하기 위해 그글을 반복적으로 클릭 또는 엔터를 누르세요
 
 
 ### Rotation tool
-The arrows directions will always match the directions specified in the dialog. From the dialog, the direction can be changed by editing the numbers on the XYZ fields. From the scene, the direction can be changed by dragging the pink circles around the arrows.
-
-  Tip: The pink circles are attached to the highlighted arrow. To rotate the other arrow, first click it to attach the circles to it and then drag them normally.
+화살표 방향은 항상 다이얼로그 박스의 특정한 방향에 매치가 되어있습니다
+이 다이알로그로 부타, 방향은 xyz 바꿈으로서 변경할수 있습니다
+그 방향은 드레깅해서도 바꿀수 있습니다.
