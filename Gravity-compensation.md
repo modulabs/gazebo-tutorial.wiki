@@ -1,4 +1,6 @@
 # Prerequisites
+시뮬레이션을 돌리기 위해 추가적인 DART physics and utilities 설치가 필요하다.
+
 ```
 # Main repository
 sudo apt-add-repository ppa:dartsim
@@ -8,4 +10,16 @@ sudo apt-get install libdart6-dev
 # Optional DART utilities
 sudo apt-get install libdart6-utils-urdf-dev
 ```
+# Overview
+여기에서는 중력보상을 위해 플러그인을 사용하는지와 이를 이용해 PID join controller를 보완하는 방법에 대해 알아본다. 이상적으로 중력보상은 중력에 의한 로봇 링크의 가속을 막아준다. 여기서는 선형 액츄에이터를 이용하여 0.1kg의 질량을 가진 물체를 PID 피드백을 이용하여 제어하고 중력보상이 어떻게 제어를 향상시키는지 알아본다.
+
+# PID Control
+## P Control
+1. gazebo -u 를 통해 pause 상태로 가제보를 실행시킨 후 Mass on rails 모델을 삽입한다.
+2. 오른쪽에서 패널을 드래그 한 후 Position 탭에서 target position 0.1, proportional gain 2, 나머지 gain 을 0으로 설정한다
+3. Unpause한다.
+
+물체는 움직이긴 했지만 목표했던 위치로부터 조금 떨어져 있다. P gain을 증가시키면 목표에 가깝게 다가가지만 안정될 때 까지 진폭과 시간도 증가하게 된다.
+
+## Plotting
 
