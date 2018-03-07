@@ -40,3 +40,29 @@ D gain을 추가시킴으로써 진동을 억제할 수 있다. 미분 term은 �
 ![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/pid_control.png)
 
 # Gravity Compensation
+PID 제어기는 이제 잘 작동하지만 높은 게인에 의존하고 있다. 중력 보상은 컨트롤러의 성능저하 없이 게인을 줄이는데 도움이 될 수 있다.
+
+## Demonstration
+'mass_on_rails' 에서 중력은 제어기가 극복해야될 주된 항목이다. 만약 중력보상을 하면 PID gain을 줄일 수 있다.
+1. Gazebo 시뮬레이션을 실행시킨다. 
+~~~
+gazebo -u --verbose worlds/gravity_compensation.world
+~~~
+2. Target position 1, P, I, D gain을 각각 0.4, 0, 0,4 입력한다.
+3. Unpause 한다.
+
+중력보상을 이용해 물체가 더 낮은 게인에서 수렴하는 것을 볼 수 있다. 모델이 마찰력과 I gain 0을 가지고 있기 때문에 약간의 정상상태 오차를 가지고 있는 것을 볼 수 있다.
+![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/gravity_compensation.png)
+
+## Using the Plugin
+아래 코드에서 어떻게 `gravity_compensation.world`에서 플러그인을 부르는지 알 수 있다.
+~~~
+<include>
+  <uri>model://mass_on_rails</uri>
+  <plugin name="gravity_compensation" filename="libGravityCompensationPlugin.so">
+    <uri>model://mass_on_rails</uri>
+  </plugin>
+</include>
+~~~
+
+'<include>'는 가제보가 world에 model을 추가하도록 시킨다. URI는 어떤 모델을 추가할 것인지를 나타낸다. '<plugin>'은 중력보상 플러그인을 추가시킨다. '<plugin>'은 중력과 Joint effort를 계산하기 위해 고유의 모델 URI를 필요로 한다.
