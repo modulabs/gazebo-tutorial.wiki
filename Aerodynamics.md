@@ -107,7 +107,10 @@ types:
 * [LiftDragPlugin](http://gazebosim.org/api/code/dev/classgazebo_1_1LiftDragPlugin.html):
 이 플러그인은 양력과 항력을 만들기 위해 사용된다. 프로펠러는 각속도에 비례하여 추력을 생성한다. 조종익은 각도와 속력에 따라 다른 힘을 만들어 낸다. [LiftDragPlugin aerodynamic parameters](https://bitbucket.org/osrf/gazebo/src/70d6c88e2486367659420743b25f5592ce4569df/worlds/cessna_demo.world?at=default#cl-105)는 [jsbsim for Cessna 172P](https://github.com/tridge/jsbsim/blob/master/aircraft/c172p/c172p.xml)의 값을 근사하여 사용된다.
 
-
+새 터미널을 실행시키고 아래 명령을 입력하면 Cessna의 상태를 볼 수 있다.
+~~~
+gz topic -e /gazebo/default/cessna_c172/state
+~~~
 
 
 
