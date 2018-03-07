@@ -16,7 +16,7 @@ alpha-lift 곡선은 주로 실험을 통해 구해진다. alpha가 일정값을
 LiftDragPlugin에서는 smooth curve 대신에 stall 전과 후를 직선으로 가정한다.
 ![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/aerodynamics/files/lift_curve_simplified.png)
 여기 예제에서는 camber가 0이 아니기 때문에 alpha = 0 일 때에도 양력이 존재한다. 따라서 alpha가 0일때 양력또한 0으로 맞춰주기 위해 그래프를 오른쪽으로 이동시켜야 한다. 따라서 원래의 alpha_0를 5 degrees로 지정한다. alpha_stall 은 19.2 degrees가 된다.
-```
+```xml
       <plugin name="lifting_surface" filename="libLiftDragPlugin.so">
 
         <!-- taken from the lift curve figure -->
@@ -43,3 +43,20 @@ LiftDragPlugin에서는 smooth curve 대신에 stall 전과 후를 직선으로 
         <radial_symmetry>false</radial_symmetry>
       </plugin>
 ```
+비행체의 좌표계는 다음과 같다.
+![aaa](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/aerodynamics/files/airfoil_coordinates.png)
+
+## Input parameters
+다음 파라미터들은 LiftDragPlugin에서 사용된다.
+* link_name: Name of the link affected by the group of lift/drag properties.
+* air_density: Density of the fluid this model is suspended in.
+* area: Surface area of the link.
+* a0: The initial "alpha" or initial angle of attack. a0 is also the y-intercept of the alpha-lift coefficient curve.
+* cla: The ratio of the coefficient of lift and alpha slope before stall. Slope of the first portion of the alpha-lift coefficient curve.
+* cda: The ratio of the coefficient of drag and alpha slope before stall.
+* cp: Center of pressure. The forces due to lift and drag will be applied here.
+* forward: 3-vector representing the forward direction of motion in the link frame.
+* upward: 3-vector representing the direction of lift or drag.
+* alpha_stall: Angle of attack at stall point; the peak angle of attack.
+* cla_stall: The ratio of coefficient of lift and alpha slope after stall. Slope of the second portion of the alpha-lift coefficient curve.
+* cda_stall: The ratio of coefficient of drag and alpha slope after stall.
