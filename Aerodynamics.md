@@ -68,15 +68,49 @@ Slope of the second portion of the alpha-lift coefficient curve.
 gazebo --verbose worlds/cessna_demo.world
 ~~~
 
-[[file:files/cessna_demo.png | 600px]]
-
-This world contains a model of the Cessna C-172 with three different plugin
+![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/aerodynamics/files/cessna_demo.png)
+이 월드파일은 Cessna C-172기의 모델과 세개의 플러그인을 포함한다.
 types:
 
 * [CessnaPlugin](http://gazebosim.org/api/code/dev/classgazebo_1_1CessnaPlugin.html):
-This model plugin exposes the topic `~/cessna_c172/control` for controlling the
-thrust and control surfaces via Gazebo messages. It also publishes the state of
-the model into the topic `~/cessna_c172/state`. Please, read the documentation
-included in the header file of this plugin for a detailed explanation of its
-required and optional parameters. Here is the plugin block included in our
-`cessna_demo.world`:
+이 모델 플러그인은 추력과 조종익을 제어하기 위해 `~/cessna_c172/control` 토픽을 가제보 메시지를 통해 노출시킨다. 또한 모델의 상태를`~/cessna_c172/state`토픽을 통해 publish 한다. 플러그인에 대한 더 자세한 정보와 필요 파라미터를 알고싶으면 헤더파일을 읽으면 된다.다음은 `cessna_demo.world`에 포함된 플러그인 코드이다.
+  ~~~
+  <!-- A plugin for controlling the thrust and control surfaces -->
+  <plugin name="cessna_control" filename="libCessnaPlugin.so">
+    <propeller>cessna_c172::propeller_joint</propeller>
+    <propeller_max_rpm>2500</propeller_max_rpm>
+    <left_aileron>cessna_c172::left_aileron_joint</left_aileron>
+    <left_flap>cessna_c172::left_flap_joint</left_flap>
+    <right_aileron>cessna_c172::right_aileron_joint</right_aileron>
+    <right_flap>cessna_c172::right_flap_joint</right_flap>
+    <elevators>cessna_c172::elevators_joint</elevators>
+    <rudder>cessna_c172::rudder_joint</rudder>
+  </plugin>
+  ~~~
+
+* [CessnaGUIPlugin](http://gazebosim.org/api/code/dev/classgazebo_1_1CessnaGUIPlugin.html):
+이 GUI 플러그인은 추력의 크기와 조종익의 각도를 수정하기 위해 Cessna message를 발행한다. 다음은 컨트롤 키이다.
+~~~
+  w         Increase thrust (+10 %)
+  s         Decrease thrust (-10 %)
+  d         Increase rudder angle (+1 degree)
+  a         Decrease rudder angle (-1 degree)
+  Left-Key  Left roll (+1 degree)
+  Right-Key Right roll (+1 degree)
+  Up-Key    Pitch down (+1 degree)
+  Down-Key  Pitch up (+1 degree)
+  1         Preset for take-off
+  2         Preset for cruise
+  3         Preset for landing
+~~~
+
+* [LiftDragPlugin](http://gazebosim.org/api/code/dev/classgazebo_1_1LiftDragPlugin.html):
+이 플러그인은 양력과 항력을 만들기 위해 사용된다. 프로펠러는 각속도에 비례하여 추력을 생성한다. 조종익은 각도와 속력에 따라 다른 힘을 만들어 낸다. [LiftDragPlugin aerodynamic parameters](https://bitbucket.org/osrf/gazebo/src/70d6c88e2486367659420743b25f5592ce4569df/worlds/cessna_demo.world?at=default#cl-105)는 [jsbsim for Cessna 172P](https://github.com/tridge/jsbsim/blob/master/aircraft/c172p/c172p.xml)의 값을 근사하여 사용된다.
+
+
+
+
+
+
+
+
