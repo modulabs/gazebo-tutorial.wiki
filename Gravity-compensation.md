@@ -39,4 +39,4 @@ D gain을 추가시킴으로써 진동을 억제할 수 있다. 미분 term은 �
 1. P, I, D gain을 각각 10, 1, 2로 설정한다.
 ![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/pid_control.png)
 
-
+# Gravity Compensation
