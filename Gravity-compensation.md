@@ -65,7 +65,7 @@ gazebo -u --verbose worlds/gravity_compensation.world
 </include>
 ~~~
 
-'<include>'는 가제보가 world에 model을 추가하도록 시킨다. URI는 어떤 모델을 추가할 것인지를 나타낸다. '<plugin>'은 중력보상 플러그인을 추가시킨다. '<plugin>'은 중력과 Joint effort를 계산하기 위해 고유의 모델 URI를 필요로 한다.
+'include'는 가제보가 world에 model을 추가하도록 시킨다. URI는 어떤 모델을 추가할 것인지를 나타낸다. 'plugin'은 중력보상 플러그인을 추가시킨다. 'plugin'은 중력과 Joint effort를 계산하기 위해 고유의 모델 URI를 필요로 한다.
 
 ## Model Error
 중력보상을 실제 로봇에 적용하였을 때 모델과 실제적인 로봇의 차이에 따라 다양한 에러를 보임을 알 수 있다.플러그인과 시뮬레이션에서 다른 모델을 사용할 수 있는 것은 모델 에러의 효과를 공부하는데 유용하다. 만약 실제 질량이 모델과 다르다는것을 예상할 수 있다면 시뮬레이션에서 모델을 업데이트 시켜주면 된다.
