@@ -80,8 +80,7 @@ gazebo -u --verbose worlds/gravity_compensation.world
 
 ## Robonaut
 중력보상은 더 복잡한 예에서도 사용될 수 있다. 
-[ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/robonaut.gif)
-
+![aa](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/robonaut.gif)
 ```xml
 <?xml version="1.0"?>
 <sdf version="1.5">
