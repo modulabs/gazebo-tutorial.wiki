@@ -17,7 +17,7 @@ sudo apt-get install libdart6-utils-urdf-dev
 ## P Control
 1. gazebo -u 를 통해 pause 상태로 가제보를 실행시킨 후 Mass on rails 모델을 삽입한다.
 ![aa](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/mass_on_rails.png)
-2. 오른쪽에서 패널을 드래그 한 후 Position 탭에서 target position 0.1, proportional gain 2, 나머지 gain 을 0으로 설정한다
+2. 오른쪽에서 패널을 드래그 한 후 Position 탭에서 target position 1, proportional gain 2, 나머지 gain 을 0으로 설정한다
 ![aa](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/joint_control_gui.png)3. Unpause한다.
 
 물체는 움직이긴 했지만 목표했던 위치로부터 조금 떨어져 있다. P gain을 증가시키면 목표에 가깝게 다가가지만 안정될 때 까지 진폭과 시간도 증가하게 된다.
