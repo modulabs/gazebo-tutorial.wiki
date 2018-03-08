@@ -66,3 +66,44 @@ gazebo -u --verbose worlds/gravity_compensation.world
 ~~~
 
 '<include>'는 가제보가 world에 model을 추가하도록 시킨다. URI는 어떤 모델을 추가할 것인지를 나타낸다. '<plugin>'은 중력보상 플러그인을 추가시킨다. '<plugin>'은 중력과 Joint effort를 계산하기 위해 고유의 모델 URI를 필요로 한다.
+
+## Model Error
+중력보상을 실제 로봇에 적용하였을 때 모델과 실제적인 로봇의 차이에 따라 다양한 에러를 보임을 알 수 있다.플러그인과 시뮬레이션에서 다른 모델을 사용할 수 있는 것은 모델 에러의 효과를 공부하는데 유용하다. 만약 실제 질량이 모델과 다르다는것을 예상할 수 있다면 시뮬레이션에서 모델을 업데이트 시켜주면 된다.
+1. 모델위에서 오른쪽 마우스 버튼을 누른뒤 Edit Model을 클릭한다.
+2. 왼쪽 패널에서 Model을 선택한 뒤 mass를 더블클릭하고 0.09를 입력한다.
+3. 모델 에디터를 나오면 즉시 저장된다.
+4. 모델을 선택하고 조인트 컨트롤러에 파라미터에 들어간다.
+5. Unpause 한다.
+
+다른 질량에서 오버슈팅이 더 커짐을 알 수 있다. 만약 실제상황에서 0.01kg의 오차가 있었다면 PID 게인을 조정을 고려해야 한다.
+![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/model_error.png)
+
+## Robonaut
+중력보상은 더 복잡한 예에서도 사용될 수 있다. 
+![![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/gravity_compensation/files/robonaut.gif)
+
+```xml
+<?xml version="1.0"?>
+<sdf version="1.5">
+  <world name="default">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://r2_description</uri>
+      <name>r2_grav_comp</name>
+      <pose>0 -2 0 0 0 0</pose>
+      <plugin name="gravity_compensation" filename="libGravityCompensationPlugin.so">
+        <uri>model://r2_description</uri>
+      </plugin>
+    </include>
+    <include>
+      <uri>model://r2_description</uri>
+      <pose>2 0 0 0 0 -1.57</pose>
+    </include>
+  </world>
+</sdf>
+```
