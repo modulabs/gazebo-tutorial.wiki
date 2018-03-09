@@ -38,6 +38,4 @@ gazebo --verbose worlds/underwater.world -u
 ![ㅁㅁ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/hydrodynamics/files/submarines.png)
 world는 세가지 잠수함을 가지고 있다. 일시정지가 풀리게 되면 검은색 잠수함은 가라앉게되고 흰색 잠수함은 떠오르게 된다. 노란색 잠수함만이 제 위치를 유지한다. 이는 검은색의 밀도는 물보다 높고 흰색의 밀도는 물보다 낮기 때문이다. 노락색 잠수함은 물과 같은 밀도를 가지고 있다. 노랑색 잠수함을 선택하고 오른쪽 패널을 열고 토크를 주면 앞으로 나가는것을 알 수 있다.
 
-<iframe width="420" height="315" src="https://www.youtube.com/embed/Jmz-N7zqK8g" frameborder="0" allowfullscreen></iframe>
-
 
