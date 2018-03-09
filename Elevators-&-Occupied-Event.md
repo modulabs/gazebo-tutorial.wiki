@@ -63,7 +63,7 @@ gazebo worlds/elevator.world
 </plugin>
 ```
 
-OccupiedEvent를 _libSimEventsPlugin.so_를 예로 들어 설명한다. 이는 <region> 이나 occupied 의 <type>을 가지고 있는 <event> 에 의존한다.
+OccupiedEvent를 libSimEventsPlugin.so를 예로 들어 설명한다. 이는 <region> 이나 occupied 의 <type>을 가지고 있는 <event> 에 의존한다.
 
 다음 예에서 region은 최소점 (0,0,0)과 최대점(1,1,1)로 이루어진 공간이다. 이 공간의 이름은 region1 이다. occupied <type> 의 <event> 인 region1 event 또한 region1을 통해 명시된다. 어떤 모델이 region1에 위치하게 되면 데이터 string message 가 값 "0"을 가지고 ~/elevator로 전송된다.
 
