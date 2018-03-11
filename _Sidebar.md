@@ -40,9 +40,9 @@
   * [[Programmatic World Control]]
   * [[System Plugin]]
 * Plugins   
-  * Elevators & Occupied Event  
-  * Aerodynamics  
-  * Gravity compensation 
+  * [[Elevators & Occupied Event]]
+  * [[Aerodynamics]]
+  * [[Gravity compensation]]
 * Sensors   
   * [[Sensor Noise Model]]   
   * [[Contact Sensor]]
