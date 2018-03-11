@@ -40,7 +40,7 @@
   * [[Programmatic World Control]]
   * [[System Plugin]]
 * Plugins   
-  * [[Elevators \& Occupied Event]]
+  * [[Elevators &amp Occupied Event]]
   * [[Aerodynamics]]
   * [[Gravity compensation]]
 * Sensors   
