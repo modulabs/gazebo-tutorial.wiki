@@ -50,7 +50,10 @@
   * [[Create a Video with a Camera]]
   * [[Force/Torque Sensor]]   
   * [[Logical Camera Sensor]]      
-   
+* Connect to ROS
+* Ros Control - Advanced
+  * [[Writing a New Controller]]
+  * [[Using orocos-KDL library]]
 <!--Add Horizon Line-->
 
 *** 
