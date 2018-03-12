@@ -1,0 +1,1 @@
+로봇암 Controller를 작성하다 보면 kinematics, dynamics library가 필요한 경우가 있다.
