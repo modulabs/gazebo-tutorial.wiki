@@ -40,7 +40,7 @@
   * [[Programmatic World Control]]
   * [[System Plugin]]
 * Plugins   
-  * [[Elevators `&` Occupied Event]]
+  * [Elevators & Occupied Event](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/Elevators-&-Occupied-Event)
   * [[Aerodynamics]]
   * [[Gravity compensation]]
 * Sensors   
