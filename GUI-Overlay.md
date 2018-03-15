@@ -143,42 +143,40 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
 
 # Example 2: Display Simulation Time
 
-The source code for this example is found here.
+이 예제의 소스 코드는 여기에서 찾을 수 있습니다.
 
-    Start by creating a working directory
-
+1.작업 디렉토리 만들기
     mkdir ~/gazebo_gui_time
     cd ~/gazebo_gui_time
 
-    Download the source code for the GUI overlay plugin
+2.GUI 오버레이 플러그인의 소스 코드 다운로드
 
     wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_time/GUIExampleTimeWidget.hh
     wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_time/GUIExampleTimeWidget.cc
     wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_time/CMakeLists.txt
 
-    Take a look at the header file.
+3.헤더 파일을 살펴보십시오.
 
     gedit GUIExampleTimeWidget.hh
 
-        Just as in the first example, this plugin inherits from the GUIPlugin class, and use Qt's Q_OBJECT macro.
-
+        첫 번째 예제와 마찬가지로이 플러그인은 GUIPlugin 클래스에서 상속 받고 Qt의 Q_OBJECT 매크로를 사용합니다.
           class GAZEBO_VISIBLE GUIExampleTimeWidget : public GUIPlugin
           {
             Q_OBJECT
 
-        We use SetSimTime signal as a thread safe mechanism to update the displayed simulation time.
+       표시된 시뮬레이션 시간을 업데이트하기 위해 SetSimTime 신호를 스레드 안전 메커니즘으로 사용합니다.
 
             /// \brief A signal used to set the sim time line edit.
             /// \param[in] _string String representation of sim time.
             signals: void SetSimTime(QString _string);
 
-        An OnStats callback is used to receive information from Gazebo.
+        OnStats 콜백은 Gazebo에서 정보를 수신하는 데 사용됩니다.
 
             /// \brief Callback that received world statistics messages.
             /// \param[in] _msg World statistics message that is received.
             protected: void OnStats(ConstWorldStatisticsPtr &_msg);
 
-        We will also use Gazebo's transport mechanism to receive messages from Gazebo.
+        또한 Gazebo의 전송 메커니즘을 사용하여 Gazebo에서 메시지를 수신합니다.
 
             /// \brief Node used to establish communication with gzserver.
             private: transport::NodePtr node;
@@ -186,11 +184,11 @@ The source code for this example is found here.
             /// \brief Subscriber to world statistics messages.
             private: transport::SubscriberPtr statsSub;
 
-    Take a look at the source file.
+4.소스 파일을 살펴보십시오.
 
     gedit GUIExampleTimeWidget.cc
 
-        In the constructor, we create a QLabel to display the time, and connect it to the SetSimeTime signal.
+        생성자에서 시간을 표시하는 QLabel을 만들고이를 SetSimeTime 신호에 연결합니다.
 
           // Create a time label
           QLabel *timeLabel = new QLabel(tr("00:00:00.00"));
@@ -201,7 +199,7 @@ The source code for this example is found here.
           connect(this, SIGNAL(SetSimTime(QString)),
               timeLabel, SLOT(setText(QString)), Qt::QueuedConnection);
 
-        The constructor also connects to Gazebo's ~/world_stats topic.
+        생성자는 Gazebo의 ~ / world_stats 항목에도 연결됩니다.
 
           // Create a node for transportation
           this->node = transport::NodePtr(new transport::Node());
@@ -209,27 +207,27 @@ The source code for this example is found here.
           this->statsSub = this->node->Subscribe("~/world_stats",
               &GUIExampleTimeWidget::OnStats, this);
 
-        When a message is received, the OnStats function is called and the displayed time is updated.
+        메시지를 받으면 OnStats 함수가 호출되고 표시된 시간이 업데이트됩니다.
 
         void GUIExampleTimeWidget::OnStats(ConstWorldStatisticsPtr &_msg)
         {
           this->SetSimTime(QString::fromStdString(
                 this->FormatTime(_msg->sim_time())));
 
-    Follow the same steps as the previous tutorial to compile the plugin, tell Gazebo where to find it and load it via gui.ini or an SDF world file.
+5.이전 튜토리얼과 같은 단계에 따라 플러그인을 컴파일하고 Gazebo에 찾아서 gui.ini 또는 SDF world 파일을 통해로드하십시오.
 
-        Tip: You can add both plugins to gui.ini as follows:
+        Tip: 다음과 같이 두 플러그인을 모두 gui.ini에 추가 할 수 있습니다.
 
          gedit ~/.gazebo/gui.ini
 
-        Change the [overlay_plugins] section to be:
+        [overlay_plugins] 섹션을 다음과 같이 변경하십시오.
 
          [overlay_plugins]
          filenames=libgui_example_spawn_widget.so:libgui_example_time_widget.so
 
-        This will load both the spawn sphere plugin from the previous example and the time plugin from this example.
+        이전 예제의 spawn sphere plugin과이 예제의 time plugin을 모두로드합니다.
 
-    When Gazebo is run, a new text box to the right of the spawn button should show the simulation time.
+6.Gazebo가 실행되면 스폰 버튼 오른쪽에 새 텍스트 상자에 시뮬레이션 시간이 표시됩니다.
 
     gazebo
 
