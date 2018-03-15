@@ -1,5 +1,5 @@
 ## Introduction
-로봇암 Controller를 작성하다 보면 kinematics, dynamics library가 필요한 경우가 있다. kinematics는 링크 길이나 관절 구조에 따라서 조인트 각과 엔드이펙터 위치/자세의 관계를 나타낸 것이고, dynamics는 관성, 중력, Coriolis, 마찰력에 의해 물체가 힘을 받았을 때 어떤 동작을 할지를 푸는 것이다. kinematics는 제어기에서 주로 역기구학을 이용해서 task space에서의 명령을 joint space로 옮겨서 joint 위치 명령을 보낼 때 사용하고, dynamics는 joint에 토크 명령을 주려고 할 때 미리 필요할 것 같은 토크를 계산해서 feedforward로 보상해주거나 feedback linearization을 할 때 사용한다.
+로봇암 Controller를 작성하다 보면 kinematics, dynamics library가 필요한 경우가 있다. kinematics는 링크 길이나 관절 구조에 따라서 조인트 각과 엔드이펙터 위치/자세의 관계를 나타낸 것이고, dynamics는 관성, 중력, Coriolis, 마찰력 등의 힘과 링크 사이의 관계를 계산하는 것이다. kinematics는 제어기에서 주로 역기구학을 이용해서 task space에서의 명령을 joint space로 옮겨서 joint 위치 명령을 보낼 때 사용하고, dynamics는 joint에 토크 명령을 주려고 할 때 미리 필요할 것 같은 토크를 계산해서 feedforward로 보상해주거나 feedback linearization을 할 때 사용한다.
 
 kinematics, dynamics의 원리, 수식, 알고리즘은 로보틱스 텍스트북에 잘 나와 있어서 직접 구현할 수도 있겠지만, 여기서는 유럽 쪽에서 orocos라는 ros와 비슷한 middleware에서 지원해주는 [KDL library](http://www.orocos.org/kdl)를 사용하는 법을 알아보자. KDL library는 ros에도 포팅되어 있으며 urdf 모델을 parsing할 수 있는 kdl_parser도 있어서 kinematics, dynamics를 계산할 때 필요한 링크 길이, Inertia 정보 등을 다시 작성할 필요없이 urdf 모델에서 불러올 수 있어서 매우 편리하다.
 
