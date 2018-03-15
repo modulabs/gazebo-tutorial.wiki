@@ -9,18 +9,19 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
 소스코드는 [여기서](https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugin_spawn/) 찾을 수 있습니다.
 
 1.최신 Gazebo 버전을 설치하십시오.
-2. 설치 페이지의 지시 사항을 따르십시오.
+
+2.설치 페이지의 지시 사항을 따르십시오.
 
     mkdir ~/gazebo_gui_spawn
     cd ~/gazebo_gui_spawn
 
-   3. GUI 오버레이 플러그인의 소스 코드 다운로드 (OsX에서 wget은 curl -OL로 바꿀 수 있음)
+3. GUI 오버레이 플러그인의 소스 코드 다운로드 (OsX에서 wget은 curl -OL로 바꿀 수 있음)
 
     wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_spawn/GUIExampleSpawnWidget.hh
     wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_spawn/GUIExampleSpawnWidget.cc
     wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_spawn/CMakeLists.txt
 
-    4.헤더 파일을 살펴보십시오.
+4.헤더 파일을 살펴보십시오.
 
     gedit GUIExampleSpawnWidget.hh
 
@@ -43,38 +44,38 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
               /// \brief Publisher of factory messages.
               private: transport::PublisherPtr factoryPub;
 
-    Take a look at the source file.
+5.소스 파일을 살펴보십시오.
 
     gedit GUIExampleSpawnWidget.cc
 
-        The constructor in this file uses QT to create a button and attach it to our OnButton callback:
+        이 파일의 생성자는 QT를 사용하여 버튼을 만들고이를 OnButton 콜백에 연결합니다.:
 
           // Create a push button, and connect it to the OnButton function
           QPushButton *button = new QPushButton(tr("Spawn Sphere"));
           connect(button, SIGNAL(clicked()), this, SLOT(OnButton()));
 
-        The constructor also connects to Gazebo's transport mechanism and creates a factory publisher:
+        그 생성자는 또한 Gazebo의 전송 메커니즘에 연결하고 공장 게시자를 만듭니다:
 
           // Create a node for transportation
           this->node = transport::NodePtr(new transport::Node());
           this->node->Init();
           this->factoryPub = this->node->Advertise<msgs::Factory>("~/factory");
 
-        The OnButton callback creates a new sphere SDF string:
+        OnButton 콜백은 새로운 구형 SDF 문자열을 만듭니다.:
 
           std::ostringstream newModelStr;
           newModelStr << "<sdf version='" << SDF_VERSION << "'>"
             << msgs::ModelToSDF(model)->ToString("")
             << "</sdf>";
 
-        and sends the string to Gazebo:
+        그리고 가제보에게 문자열을 보냅니다.:
 
           msgs::Factory msg;
           msg.set_sdf(newModelStr.str());
           this->factoryPub->Publish(msg);
         }
 
-    Compile the plugin
+6.플러그인 컴파일
 
     cd ~/gazebo_gui_spawn
     mkdir build
@@ -82,18 +83,18 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
     cmake ../
     make
 
-    Now we need to make sure Gazebo can find the plugin. You can do this by appending the build directory to the GAZEBO_PLUGIN_PATH environment variable:
+7.이제 우리는 Gazebo가 플러그인을 찾을 수 있도록해야합니다. 빌드 디렉토리를 GAZEBO_PLUGIN_PATH 환경 변수에 추가하여이 작업을 수행 할 수 있습니다.
 
     cd ~/gazebo_gui_spawn/build
     export GAZEBO_PLUGIN_PATH=`pwd`:$GAZEBO_PLUGIN_PATH
 
-    Note that the command above works only for the current shell. To make sure the plugin will work when opening new terminals, install the plugin into a common search path, such as /usr/local/lib, or into one of the paths specified by the GAZEBO_PLUGIN_PATH library.
+위의 명령은 현재 쉘에서만 작동합니다. 새 터미널을 열 때 플러그인이 작동하는지 확인하려면 플러그인을 / usr / local / lib와 같은 일반적인 검색 경로 나 GAZEBO_PLUGIN_PATH 라이브러리에 지정된 경로 중 하나에 설치하십시오.
 
-    We also need to tell Gazebo that it should load the overlay plugin.
+8.또한 오버레이 플러그인을로드해야한다고 Gazebo에 알릴 필요가 있습니다.
 
-    There are two methods to accomplish this.
+이 작업을 수행하는 데는 두 가지 방법이 있습니다.
 
-        SDF world file: Modify a world SDF file to contain the GUI plugin. For example:
+        1.SDF world file : GUI 플러그인을 포함하도록 world SDF 파일을 수정하십시오. 예 :
 
         <?xml version="1.0" ?>
         <sdf version="1.5">
@@ -119,7 +120,7 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
         cd ~/gazebo_gui_spawn
         wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_spawn/spawn_widget_example.world
 
-        GUI INI file: Modify the ~/.gazebo/gui.ini file so the plugin is loaded every time Gazebo is run:
+2.GUI INI 파일 : Gazebo가 실행될 때마다 플러그인이로드되도록 ~ / .gazebo / gui.ini 파일을 수정하십시오.
 
         gedit ~/.gazebo/gui.ini
 
@@ -128,13 +129,13 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
         [overlay_plugins]
         filenames=libgui_example_spawn_widget.so
 
-    Now when Gazebo is run, a button should appear in the upper left of the render window.
+9. 이제 Gazebo를 실행하면 렌더링 윈도우의 왼쪽 상단에 버튼이 나타납니다.
 
-    If you created a custom SDF world file with with GUI plugin:
+ GUI 플러그인으로 사용자 정의 SDF 월드 파일을 생성 한 경우 :
 
     gazebo spawn_widget_example.world
 
-    or if you modified ~/.gazebo/gui.ini
+또는 ~ / .gazebo / gui.ini를 수정 한 경우
 
     gazebo
 
