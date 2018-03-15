@@ -165,6 +165,6 @@ hardware_interface가 무엇이냐에 따라서 setCommand는 다른 의미를 �
 실제 예제는 일단 time delay controller, gravity compensation controller를 작성한 [예제](https://github.com/modulabs/gdyn-arm-tutorial/tree/master/Elfin)를 참조한다.
 (추후에 1자유도 짜리 pendulum이나 rrbot으로 쉬운 예제를 작성해보려고 한다..)
 
-Reference
-[1] [Metapackages](http://wiki.ros.org/Metapackages)
-[2] [Write a new controller](https://github.com/ros-controls/ros_control/wiki/controller_interface)
+## Reference
+1. [Metapackages](http://wiki.ros.org/Metapackages)
+2. [Write a new controller](https://github.com/ros-controls/ros_control/wiki/controller_interface)
