@@ -5,41 +5,39 @@ Razer hydra 컨트롤러는 6자유도 VR 컨트롤러입니다.
 하지만 거의 사용하지 않는 오래된 컨트롤러라 다른 기기를 사용하길 추천합니다.
 
 # Razer Hydra configuration.
-Razer Hydra configuration.
-
-Open a terminal (CTRL-ALT-T), and run the following command:
+터미널 (CTRL-ALT-T)을 열고 다음 명령을 실행하십시오.
 
 echo -e "ATTRS{idProduct}==\"0300\",ATTRS{idVendor}==\"1532\",ATTR{bInterfaceNumber}==\"00\",TAG=\"hydra-tracker\"\nSUBSYSTEM==\"hidraw\",TAGS==\"hydra-tracker\", MODE=\"0666\", SYMLINK+=\"hydra\"" > 90-hydra.rules
 
-This will Create a file called 90-hydra.rules.
+그러면 90-hydra.rules라는 파일이 생성됩니다.
 
-We need to be able to access to the controller without root access.
+루트 액세스없이 컨트롤러에 액세스 할 수 있어야합니다.
 
-sudo cp 90-hydra.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules
+ sudo cp 90-hydra.rules /etc/udev/rules.d/
+ sudo udevadm control --reload-rules
 
-Gazebo compilation with Razer Hydra support.
+# Gazebo compilation with Razer Hydra support.
 
-We need to install the optional libusb dependency.
+optional libusb dependecy를 설치해야합니다.
 
-sudo apt-get install libusb-1.0-0-dev
+ sudo apt-get install libusb-1.0-0-dev
 
-Once Hydra is configured and the extra dependency satisfied, you should be able to compile Gazebo from source with Hydra support.
+Hydra가 구성되고 추가 종속성이 만족되면 Hydra 지원 소스에서 Gazebo를 컴파일 할 수 있어야합니다.
 
-Follow this instructions to compile Gazebo. During the execution of the cmake command, you should see this message confirming that the SDK is found:
+Gazebo를 컴파일하려면이 지시 사항을 따르십시오. cmake 명령을 실행하는 동안 SDK가 발견되었음을 확인하는 메시지가 표시됩니다.
 
 -- Looking for libusb-1.0 - found. Razer Hydra support enabled.
 
-Using Hydra within Gazebo.
+# Using Hydra within Gazebo.
 
-Using Hydra in Gazebo requires two steps. The first step is to load the Hydra plugin in your world file.
+가제보에서 히드라를 사용하려면 두 단계가 필요합니다. 첫 번째 단계는 월드 파일에 Hydra 플러그인을로드하는 것입니다
 
 <!-- Load the plugin for Razer Hydra -->
 <plugin name="hydra" filename="libHydraPlugin.so"></plugin>
 
-This plugin will automatically publish messages on the topic ~/hydra.
+이 플러그인은 주제에 대한 메시지를 자동으로 게시합니다. ~/hydra.
 
-The second step is to write a plugin that subscribes to the hydra topic and make something interesting. For this tutorial, we are going to move a sphere by using the right joystick of Hydra. A HydraDemoPlugin is available in Gazebo in the plugins/ directory.
+두 번째 단계는 hydra 주제를 구독하고 흥미로운 것을 만드는 플러그인을 작성하는 것입니다. 이 튜토리얼에서는 Hydra의 오른쪽 조이스틱을 사용하여 구체를 이동합니다. HydraDemoPlugin은 Gazebo의 plugins / 디렉토리에서 사용할 수 있습니다.
 
 Plugin code:
 
@@ -109,7 +107,7 @@ void HydraDemoPlugin::Update(const common::UpdateInfo & /*_info*/)
   this->hydraMsgPtr.reset();
 }
 
-Before launching Gazebo, we need to include our model plugin in a world file. Here is the complete world file of the tutorial (also available under worlds/hydra_demo.world).
+Gazebo를 시작하기 전에 모델 플러그인을 월드 파일에 포함시켜야합니다. 다음은 튜토리얼의 전체 세계 파일입니다 (world / hydra_demo.world에서도 사용 가능).
 
 <?xml version="1.0" ?>
 <sdf version="1.4">
@@ -158,6 +156,6 @@ Before launching Gazebo, we need to include our model plugin in a world file. He
 </world>
 </sdf>
 
-It is time to run Gazebo and use the Hydra's right joystick to move the sphere. Do not forget to plug your Hydra, and then:
+가제보를 실행하고 히드라의 오른쪽 조이스틱을 사용하여 구를 움직여야합니다. 히드라 플러그를 잊지 말고 다음을 수행하십시오.
 
 gazebo worlds/hydra_demo.world
