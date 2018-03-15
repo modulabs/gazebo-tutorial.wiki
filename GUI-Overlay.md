@@ -120,7 +120,7 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
         cd ~/gazebo_gui_spawn
         wget https://bitbucket.org/osrf/gazebo/raw/gazebo9/examples/plugins/gui_overlay_plugin_spawn/spawn_widget_example.world
 
-2.GUI INI 파일 : Gazebo가 실행될 때마다 플러그인이로드되도록 ~ / .gazebo / gui.ini 파일을 수정하십시오.
+        2.GUI INI 파일 : Gazebo가 실행될 때마다 플러그인이로드되도록 ~ / .gazebo / gui.ini 파일을 수정하십시오.
 
         gedit ~/.gazebo/gui.ini
 
