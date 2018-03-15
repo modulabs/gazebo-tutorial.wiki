@@ -51,8 +51,16 @@
   * [[Force/Torque Sensor]]   
   * [[Logical Camera Sensor]]  
 * User input  
-* Transport Library  
+  * [[Razer Hydra]]
+  * [[VR device]]  
+  * [[GUI Overlay]] 
+* Transport Library 
+  * [[Topics subscription]]
+  * [[Custom messages]]   
 * Rendering Library
+  * [[Visual Lightmap]] 
+  * [[Oculus Rift]] 
+  * [[Stereo Glasses]] 
 * Connect to ROS
 * Ros Control - Advanced
   * [[Writing a New Controller]]
