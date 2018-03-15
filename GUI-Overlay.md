@@ -8,8 +8,8 @@ GUI 오버레이 기능을 보여주기 위해 두 가지 예가 사용됩니다
 https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugin_spawn/
 소스코드는 [여기서](https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugin_spawn/) 찾을 수 있습니다.
 
-    1.최신 Gazebo 버전을 설치하십시오.
-    2. 설치 페이지의 지시 사항을 따르십시오.
+1.최신 Gazebo 버전을 설치하십시오.
+2. 설치 페이지의 지시 사항을 따르십시오.
 
     mkdir ~/gazebo_gui_spawn
     cd ~/gazebo_gui_spawn
