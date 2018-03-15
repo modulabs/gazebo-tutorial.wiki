@@ -141,7 +141,7 @@ https://bitbucket.org/osrf/gazebo/src/gazebo9/examples/plugins/gui_overlay_plugi
 
     Click on the button to spawn spheres.
 
-Example 2: Display Simulation Time
+# Example 2: Display Simulation Time
 
 The source code for this example is found here.
 
