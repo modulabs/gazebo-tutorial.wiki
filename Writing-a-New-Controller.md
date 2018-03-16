@@ -128,6 +128,9 @@ controller class는 namespace 안에 특정 하드웨어 인터페이스를 사�
 namespace my_controllers{
 
 class NewController1 : public controller_interface::Controller<hardware_interface::EffortJointInterface>
+{
+     ...
+
 ```
 my_controllers namespace 안에 hardware_interface로 EffortJointInterface를 사용하는 controller를 상속받아서 class를 작성하였다.
 
