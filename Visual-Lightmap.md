@@ -115,7 +115,7 @@ Insert the Lightmap Table model into the scene:
 
 # Apply Lightmap
 
-If you pay attention earlier, you will notice that we have not made use of table_lightmap.png yet. This is the lightmap to be applied. But first, we will need to tell Gazebo that dynamic lighting should not be applied to the model since we want to use lightmaps.
+이전에주의를 기울 였다면 아직 table_lightmap.png를 사용하지 않았다는 것을 알 수 있습니다. 적용 할 라이트 맵입니다. 그러나 먼저, Gazebo에게 lightmaps를 사용하기를 원하기 때문에 다이내믹 라이팅을 모델에 적용해서는 안된다고 설명해야합니다.
 
 Edit the model.sdf file:
 
