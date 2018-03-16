@@ -245,13 +245,13 @@ PROTOBUF_GENERATE_CPP(PROTO_SRCS PROTO_HDRS ${msgs})
 
 # Code Explained
 
-The necessary system headers to include
+포함 할 필수 시스템 헤더    
 
     #include <iostream>
     #include <math.h>
     #include <boost/shared_ptr.hpp>
 
-These are the necessary Gazebo headers we'll need.
+이것들은 우리가 필요로하는 필요한 가제보 (Gazebo) 헤더입니다.
 
     #include "gazebo/gazebo.hh"
     #include "gazebo/common/common.hh"
@@ -261,25 +261,25 @@ These are the necessary Gazebo headers we'll need.
     #include "gazebo/transport/transport.hh"
     #include "collision_map_request.pb.h"
 
-In order to make use of our collision_map_request message, we need to include it's generated header file.
+우리의 collision_map_request 메시지를 사용하려면 생성 된 헤더 파일을 포함시켜야합니다.
 
     #include "collision_map_request.pb.h"
 
-    These are used to write a .png file.
+ 이들은 .png 파일을 쓰는 데 사용됩니다.
 
     #include <boost/gil/gil_all.hpp>
     #include <boost/gil/extension/io/png_dynamic_io.hpp>
 
-The plugin lives in the gazebo namespace
+플러그인은 Gazebo 네임 스페이스에 있습니다.
 
     namespace gazebo
     {
 
-    This is the object that will be sent to our callback method. It's convenient to create a typedef for it.
+이것은 콜백 메소드에 전송 될 객체입니다. 이를위한 typedef를 만드는 것이 편리합니다.
 
     typedef const boost::shared_ptr<const collision_map_creator_msgs::msgs::CollisionMapRequest>             CollisionMapRequestPtr;
 
-    Creating a derived class of the Gazebo WorldPlugin. It needs to hold on to the NodePtr, PublisherPtr,         SubcriberPtr and WorldPtr, so they must be added as class variables.
+Gazebo WorldPlugin의 파생 클래스 만들기. NodePtr , PublisherPtr , SubcriberPtr 및 WorldPtr 을 유지해야하므로 클래스 변수로 추가해야합니다.
 
 class CollisionMapCreator : public WorldPlugin
 {
@@ -288,30 +288,30 @@ class CollisionMapCreator : public WorldPlugin
   transport::SubscriberPtr commandSubscriber;
   physics::WorldPtr world;
 
-The World Plugin's Load method. It sets up the node, the world, the subscriber and the publisher.
+World Plugin의 Load 메소드. 노드, 세계, 구독자 및 게시자를 설정합니다.
 
-public: void Load(physics::WorldPtr _parent, sdf::ElementPtr _sdf)
-{
-  node = transport::NodePtr(new transport::Node());
-  world = _parent;
-  // Initialize the node with the world name
-  node->Init(world->GetName());
-  std::cout << "Subscribing to: " << "~/collision_map/command" << std::endl;
+    public: void Load(physics::WorldPtr _parent, sdf::ElementPtr _sdf)
+    {
+      node = transport::NodePtr(new transport::Node());
+      world = _parent;
+      // Initialize the node with the world name
+      node->Init(world->GetName());
+      std::cout << "Subscribing to: " << "~/collision_map/command" << std::endl;
 
-The node->Subscribe is called with the topic, callback function, and a pointer to this plugin object. The node->Advertise, requires a template argument of the message type, and a parameter of the topic to advertise.
+node->Subscribe 은 주제, 콜백 함수 및이 플러그인 객체에 대한 포인터로 호출됩니다. node->Advertise , 메시지 유형의 템플리트 인수 및 광고 할 주제 매개 변수가 필요합니다.
 
         commandSubscriber = node->Subscribe("~/collision_map/command", &CollisionMapCreator::create, this);
         imagePub = node->Advertise<msgs::Image>("~/collision_map/image");
 
-This is the callback method. It contains the typedef we used earlier. The callback is passed a reference, so be sure to use the &msg.
+이것은 콜백 메소드입니다. 이전에 사용한 typedef를 포함합니다. 콜백에는 참조가 전달되므로 &msg 를 사용해야합니다.
 
-public: void create(CollisionMapRequestPtr &msg)
+    public: void create(CollisionMapRequestPtr &msg)
 
-The CollisionMapRequestPtr is a boost shared_ptr, so to get the actual fields you need to use a structure de-reference ('->') instead of the structure reference ('.') like I have below. To get the fields of an object, you need to call its get function (e.g. field())
+CollisionMapRequestPtr 은 shared_ptr을 높이기 때문에 실제 필드를 얻으려면 아래에서와 같이 구조 참조 ( '.') 대신 구조체 참조 해제 ( '->')를 사용해야합니다. 객체의 필드를 얻으려면 get 함수를 호출해야합니다 (예 : field() ).
 
         double z = msg->height();
 
-But wait you ask, why can you directly reference a subfield? That's because they aren't shared_ptrs inside, the message we were sent is.
+그러나 잠깐 물어보십시오. 왜 직접 하위 필드를 참조 할 수 있습니까? 그것은 shared_ptrs가 내부에 없기 때문에 우리가 보낸 메시지입니다.
 
         double dX_vertical = msg->upperleft().x() - msg->lowerleft().x();
         double dY_vertical = msg->upperleft().y() - msg->lowerleft().y();
@@ -319,14 +319,13 @@ But wait you ask, why can you directly reference a subfield? That's because they
         dX_vertical = msg->resolution() * dX_vertical / mag_vertical;
         dY_vertical = msg->resolution() * dY_vertical / mag_vertical;
 
-This is an example of how to call the used physics engine to do a single ray trace. This code was pulled from gazebo::physics::World::GetEntityBelowPoint(Vector3)
+이것은 사용 된 물리 엔진을 호출하여 단일 광선 추적을 수행하는 방법의 예입니다. 이 코드는 gazebo::physics::World::GetEntityBelowPoint(Vector3)
 
         gazebo::physics::PhysicsEnginePtr engine = world->GetPhysicsEngine();
         engine->InitForThread();
         gazebo::physics::RayShapePtr ray = boost::dynamic_pointer_cast<gazebo::physics::RayShape>(
               engine->CreateShape("ray", gazebo::physics::CollisionPtr()));
-
-Rasterizing over the grid to determine where there are objects and where there is not.
+객체가있는 곳과없는 곳을 결정하기 위해 격자를 래스터 화합니다.
 
         for (int i = 0; i < count_vertical; ++i)
         {
@@ -338,7 +337,7 @@ Rasterizing over the grid to determine where there are objects and where there i
 ...
         }
 
-This creates an Image msg and fills the necessary fields. Notice that the setter methods for each field is formatted like set_field(something)
+이렇게하면 이미지 메시지가 만들어지고 필요한 필드가 채워집니다. 각 필드에 대한 setter 메소드는 set_field(something) 와 같은 형식으로되어 있습니다.
 
         msgs::Image image;
         image.set_width(count_horizontal);
@@ -349,35 +348,35 @@ This creates an Image msg and fills the necessary fields. Notice that the setter
 
         imagePub->Publish(image);
 
-Register the plugin with the simulator.
+플러그인을 시뮬레이터에 등록하십시오.
 
 // Register this plugin with the simulator
 GZ_REGISTER_WORLD_PLUGIN(CollisionMapCreator)
 }
 
-Request Publisher Executable
+# Request Publisher Executable
 
-This executable lives outside of gazebo, but it shows how to pull in the required libraries from Gazebo and publish to gazebo topics with a custom built message type. There are some extra steps that must be taken that aren't explained in plugin tutorials. You can see the source code by opening the file ~/collision_map_creator_plugin/request_publisher.cc:
+이 실행 파일은 전망대 외부에서 실행되지만 Gazebo에서 필요한 라이브러리를 가져 와서 사용자 정의 빌드 된 메시지 유형으로 전망대 항목에 게시하는 방법을 보여줍니다. 플러그인 자습서에서 설명하지 않은 몇 가지 추가 단계가 필요합니다. ~/collision_map_creator_plugin/request_publisher.cc 파일을 열어 소스 코드를 볼 수 있습니다.
+     
+   #include <iostream>
+   #include <math.h>
+   #include <deque>
+   #include <sdf/sdf.hh>
 
-#include <iostream>
-#include <math.h>
-#include <deque>
-#include <sdf/sdf.hh>
+   #include "gazebo/gazebo.hh"
+   #include "gazebo/common/common.hh"
+   #include "gazebo/transport/transport.hh"
+   #include "gazebo/physics/physics.hh"
+   #include "gazebo/msgs/msgs.hh"
 
-#include "gazebo/gazebo.hh"
-#include "gazebo/common/common.hh"
-#include "gazebo/transport/transport.hh"
-#include "gazebo/physics/physics.hh"
-#include "gazebo/msgs/msgs.hh"
+   #include "collision_map_request.pb.h"
+   #include "vector2d.pb.h"
 
-#include "collision_map_request.pb.h"
-#include "vector2d.pb.h"
+   using namespace std;
 
-using namespace std;
-
-bool createVectorArray(const char * vectorString,
+   bool createVectorArray(const char * vectorString,
                        deque<gazebo::msgs::Vector2d*> corners)
-{
+   {
     deque<gazebo::msgs::Vector2d*>::iterator it;
 
     string cornersStr = vectorString;
@@ -401,10 +400,10 @@ bool createVectorArray(const char * vectorString,
         (*it)->set_y(atof(y.c_str()));
     }
     return true;
-}
+   }
 
-int main(int argc, char * argv[])
-{
+   int main(int argc, char * argv[])
+   {
     if (argc > 4)
     {
         collision_map_creator_msgs::msgs::CollisionMapRequest request;
@@ -458,9 +457,9 @@ int main(int argc, char * argv[])
         return 0;
     }
     return -1;
-}
+   }
 
-Code Explained
+# Code Explained
 
 Including necessary standard c++ headers
 
