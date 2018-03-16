@@ -24,5 +24,24 @@
 
 
 
+* _`[미해결] Elfin example error`_
 
+  * robot@robot:~/catkin_ws/src/gdyn-arm-tutorial/Elfin$ ./run.sh 
+... logging to /home/robot/.ros/log/03eda9a0-2911-11e8-9761-74e54318a23e/roslaunch-robot-2298.log
+Checking log directory for disk usage. This may take awhile.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+
+  * Traceback (most recent call last):
+  File "/opt/ros/kinetic/share/xacro/xacro.py", line 55, in <module>
+    import xacro
+  File "/opt/ros/kinetic/lib/python2.7/dist-packages/xacro/__init__.py", line 35, in <module>
+    import glob
+  File "/home/robot/anaconda3/lib/python3.6/glob.py", line 4, in <module>
+    import re
+  * __ModuleNotFoundError: No module named 're'__
+  * Invalid <param> tag: Cannot load command parameter [robot_description]: command [/opt/ros/kinetic/share/xacro/xacro.py --inorder '/home/robot/catkin_ws/src/gdyn-arm-tutorial/Elfin/elfin_description/urdf/elfin3.urdf.xacro'] returned with code [1]. 
+
+Param xml is <param command="$(find xacro)/xacro.py --inorder '$(find elfin_description)/urdf/elfin3.urdf.xacro'" name="robot_description"/>
+The traceback for the exception was written to the log file
 
