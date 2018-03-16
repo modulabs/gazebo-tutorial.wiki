@@ -76,33 +76,33 @@ Gazebo의 vector2d를 사용하므로 우리는 그것을 포함해야합니다 
 
 CMake에게 Protobuf 패키지를 포함하도록 알려줍니다.
 
-find_package(Protobuf REQUIRED)
+    find_package(Protobuf REQUIRED)
 
 이 섹션에서는 메시지가 설치된 위치를 찾습니다. 메시지 파일은 데비안 설치를 위해 /usr/include/gazebo-<YOUR_GAZEBO_VERSION>/gazebo/msgs/proto 에 저장되지만 사용자가 다른 곳에 설치했을 수도 있습니다. 이 코드는 gazebo-XX 폴더를 검색하고 이에 따라 PROTOBUF_IMPORT_DIRS 변수를 설정합니다. PROTOBUF_IMPORT_DIRS 는 추가 메시지 파일의 위치를 ​​지정합니다.
 
-set(PROTOBUF_IMPORT_DIRS)
-foreach(ITR ${GAZEBO_INCLUDE_DIRS})
-  if(ITR MATCHES ".*gazebo-[0-9.]+$")
-    set(PROTOBUF_IMPORT_DIRS "${ITR}/gazebo/msgs/proto")
-  endif()
-endforeach()
+    set(PROTOBUF_IMPORT_DIRS)
+    foreach(ITR ${GAZEBO_INCLUDE_DIRS})
+      if(ITR MATCHES ".*gazebo-[0-9.]+$")
+        set(PROTOBUF_IMPORT_DIRS "${ITR}/gazebo/msgs/proto")
+      endif()
+    endforeach()
 
 vector2d.proto 메시지, dependencies time.proto 및 header.proto 및 collision_map_request.proto 메시지와 함께 msgs 라는 목록을 작성합니다.
 
-set (msgs
-  collision_map_request.proto
-  ${PROTOBUF_IMPORT_DIRS}/vector2d.proto
-  ${PROTOBUF_IMPORT_DIRS}/header.proto
-  ${PROTOBUF_IMPORT_DIRS}/time.proto
-)
+    set (msgs
+      collision_map_request.proto
+      ${PROTOBUF_IMPORT_DIRS}/vector2d.proto
+      ${PROTOBUF_IMPORT_DIRS}/header.proto
+      ${PROTOBUF_IMPORT_DIRS}/time.proto
+    )
 메시지에 필요한 C ++ 헤더와 소스 파일을 빌드하십시오.
 
 PROTOBUF_GENERATE_CPP(PROTO_SRCS PROTO_HDRS ${msgs})
 
-Add this message library so that we can link to it from other proje이 메시지 라이브러리를 추가하여 다른 프로젝트의 링크에 연결할 수 있습니다. 라이브러리 이름은 아래의 다른 CMakeLists.txt 지정된 라이브러리 이름과 동일해야합니다.
+이 메시지 라이브러리를 추가하여 다른 프로젝트의 링크에 연결할 수 있습니다. 라이브러리 이름은 아래의 다른 CMakeLists.txt 지정된 라이브러리 이름과 동일해야합니다.
 
-add_library(collision_map_creator_msgs SHARED ${PROTO_SRCS})
-target_link_libraries(collision_map_creator_msgs ${PROTOBUF_LIBRARY})
+    add_library(collision_map_creator_msgs SHARED ${PROTO_SRCS})
+    target_link_libraries(collision_map_creator_msgs ${PROTOBUF_LIBRARY})
 
 # Collision Map Creator Plugin
 
@@ -235,51 +235,51 @@ target_link_libraries(collision_map_creator_msgs ${PROTOBUF_LIBRARY})
     {
       boost::gil::gray8_view_t view = image._view;
       boost::gil::png_write_view(msg->filename(), view);
+        }
+      }
+    };
+
+    // Register this plugin with the simulator
+    GZ_REGISTER_WORLD_PLUGIN(CollisionMapCreator)
     }
-  }
-};
 
-// Register this plugin with the simulator
-GZ_REGISTER_WORLD_PLUGIN(CollisionMapCreator)
-}
-
-Code Explained
+# Code Explained
 
 The necessary system headers to include
 
-#include <iostream>
-#include <math.h>
-#include <boost/shared_ptr.hpp>
+    #include <iostream>
+    #include <math.h>
+    #include <boost/shared_ptr.hpp>
 
 These are the necessary Gazebo headers we'll need.
 
-#include "gazebo/gazebo.hh"
-#include "gazebo/common/common.hh"
-#include "gazebo/math/Vector3.hh"
-#include "gazebo/msgs/msgs.hh"
-#include "gazebo/physics/physics.hh"
-#include "gazebo/transport/transport.hh"
-#include "collision_map_request.pb.h"
+    #include "gazebo/gazebo.hh"
+    #include "gazebo/common/common.hh"
+    #include "gazebo/math/Vector3.hh"
+    #include "gazebo/msgs/msgs.hh"
+    #include "gazebo/physics/physics.hh"
+    #include "gazebo/transport/transport.hh"
+    #include "collision_map_request.pb.h"
 
 In order to make use of our collision_map_request message, we need to include it's generated header file.
 
-#include "collision_map_request.pb.h"
+    #include "collision_map_request.pb.h"
 
-These are used to write a .png file.
+    These are used to write a .png file.
 
-#include <boost/gil/gil_all.hpp>
-#include <boost/gil/extension/io/png_dynamic_io.hpp>
+    #include <boost/gil/gil_all.hpp>
+    #include <boost/gil/extension/io/png_dynamic_io.hpp>
 
 The plugin lives in the gazebo namespace
 
-namespace gazebo
-{
+    namespace gazebo
+    {
 
-This is the object that will be sent to our callback method. It's convenient to create a typedef for it.
+    This is the object that will be sent to our callback method. It's convenient to create a typedef for it.
 
-typedef const boost::shared_ptr<const collision_map_creator_msgs::msgs::CollisionMapRequest> CollisionMapRequestPtr;
+    typedef const boost::shared_ptr<const collision_map_creator_msgs::msgs::CollisionMapRequest>             CollisionMapRequestPtr;
 
-Creating a derived class of the Gazebo WorldPlugin. It needs to hold on to the NodePtr, PublisherPtr, SubcriberPtr and WorldPtr, so they must be added as class variables.
+    Creating a derived class of the Gazebo WorldPlugin. It needs to hold on to the NodePtr, PublisherPtr,         SubcriberPtr and WorldPtr, so they must be added as class variables.
 
 class CollisionMapCreator : public WorldPlugin
 {
