@@ -94,7 +94,7 @@ public:
     }
 
     // get the joint object to use in the realtime loop
-    joint_ = hw->getHandle(my_joint);  // throws on failure
+    joint_ = hw->getHandle(my_joint);  
     return true;
   }
 
