@@ -463,30 +463,30 @@ GZ_REGISTER_WORLD_PLUGIN(CollisionMapCreator)
 
 Including necessary standard c++ headers
 
-#include <iostream>
-#include <math.h>
-#include <boost/shared_ptr.hpp>
-#include <sdf/sdf.hh>
-#include <boost/gil/gil_all.hpp>
-#include <boost/gil/extension/io/png_dynamic_io.hpp>
+   #include <iostream>
+   #include <math.h>
+   #include <boost/shared_ptr.hpp>
+   #include <sdf/sdf.hh>
+   #include <boost/gil/gil_all.hpp>
+   #include <boost/gil/extension/io/png_dynamic_io.hpp>
 
 These are the necessary gazebo headers for our executable.
 
-#include "gazebo/gazebo.hh"
-#include "gazebo/common/common.hh"
-#include "gazebo/math/Vector3.hh"
-#include "gazebo/transport/transport.hh"
-#include "gazebo/physics/physics.hh"
-#include "gazebo/msgs/msgs.hh"
-#include "collision_map_request.pb.h"
+   #include "gazebo/gazebo.hh"
+   #include "gazebo/common/common.hh"
+   #include "gazebo/math/Vector3.hh"
+   #include "gazebo/transport/transport.hh"
+   #include "gazebo/physics/physics.hh"
+   #include "gazebo/msgs/msgs.hh"
+   #include "collision_map_request.pb.h"
 
 This is the header associated with our custom message types.
 
-#include "collision_map_request.pb.h"
+   #include "collision_map_request.pb.h"
 
 This function parses a string of coordinates as defined by "(x1,y1)(x2,y2)(x3,y3)(x4,y4)" into a deque of Vector2d messages.
 
-bool createVectorArray(const char * vectorString,
+   bool createVectorArray(const char * vectorString,
                        deque<gazebo::msgs::Vector2d*> corners)
 
 Initialize the deque iterator.
@@ -508,10 +508,10 @@ For this corner Vector2d, we set the X and Y by converting the found string for 
 
 The main function, which is called when the executable is run.
 
-int main(int argc, char * argv[])
-{
-...
-}
+   int main(int argc, char * argv[])
+   {
+   ...
+   }
 
 This executable requires a number of arguments, only proceed if we at least four.
 
@@ -574,117 +574,120 @@ Before exiting, the program must call transport::fini() to tear it all down.
 
         gazebo::transport::fini();
 
-CMakeLists for Plugin and Executable
+# CMakeLists for Plugin and Executable
 
 Below you can find the CMakeLists.txt file required to compile the plugin and executable:
 
-# 2.8.8 required to use PROTOBUF_IMPORT_DIRS
-cmake_minimum_required(VERSION 2.8.8 FATAL_ERROR)
-FIND_PACKAGE( Boost 1.40 COMPONENTS system REQUIRED )
-set (CMAKE_CXX_FLAGS "-g -Wall -std=c++11")
+   # 2.8.8 required to use PROTOBUF_IMPORT_DIRS
+   cmake_minimum_required(VERSION 2.8.8 FATAL_ERROR)
+   FIND_PACKAGE( Boost 1.40 COMPONENTS system REQUIRED )
+   set (CMAKE_CXX_FLAGS "-g -Wall -std=c++11")
 
-include (FindPkgConfig)
-if (PKG_CONFIG_FOUND)
-  pkg_check_modules(GAZEBO gazebo)
-  pkg_check_modules(SDF sdformat)
-endif()
-include_directories(
-  ${GAZEBO_INCLUDE_DIRS}
-  ${SDF_INCLUDE_DIRS}
-  ${CMAKE_CURRENT_BINARY_DIR}/msgs
-  )
-link_directories(${GAZEBO_LIBRARY_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/msgs)
-add_subdirectory(msgs)
+   include (FindPkgConfig)
+   if (PKG_CONFIG_FOUND)
+     pkg_check_modules(GAZEBO gazebo)
+     pkg_check_modules(SDF sdformat)
+   endif()
+   include_directories(
+     ${GAZEBO_INCLUDE_DIRS}
+     ${SDF_INCLUDE_DIRS}
+     ${CMAKE_CURRENT_BINARY_DIR}/msgs
+     )
+   link_directories(${GAZEBO_LIBRARY_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/msgs)
+   add_subdirectory(msgs)
 
-add_executable (request_publisher request_publisher.cc)
-target_link_libraries(request_publisher collision_map_creator_msgs ${GAZEBO_LIBRARIES} ${Boost_LIBRARIES} ${SDF_LIBRARIES})
-add_dependencies(request_publisher collision_map_creator_msgs)
+   add_executable (request_publisher request_publisher.cc)
+   target_link_libraries(request_publisher collision_map_creator_msgs ${GAZEBO_LIBRARIES} ${Boost_LIBRARIES}    ${SDF_LIBRARIES})
+   add_dependencies(request_publisher collision_map_creator_msgs)
 
-add_library(collision_map_creator SHARED collision_map_creator.cc )
-target_link_libraries(collision_map_creator collision_map_creator_msgs ${Boost_LIBRARIES} ${GAZEBO_LIBRARIES} ${SDF_LIBRARIES})
-add_dependencies(collision_map_creator collision_map_creator_msgs)
+   add_library(collision_map_creator SHARED collision_map_creator.cc )
+   target_link_libraries(collision_map_creator collision_map_creator_msgs ${Boost_LIBRARIES} ${GAZEBO_LIBRARIES}    ${SDF_LIBRARIES})
+   add_dependencies(collision_map_creator collision_map_creator_msgs)
 
-Code Explained
+# Code Explained
 
-Boost is required for in our callback function in the plug-in. Not to mention, it's also used for the image writer.
+Boost는 플러그인의 콜백 함수에서 필요합니다. 이것은 이미지 작성자에게도 사용됩니다.
 
-FIND_PACKAGE( Boost 1.40 COMPONENTS system REQUIRED )
+   FIND_PACKAGE( Boost 1.40 COMPONENTS system REQUIRED )
 
-The msgs directory needs to be added to the include directories because we use them in both the executable and the plugin.
+msgs 디렉토리는 실행 파일과 플러그인 모두에서 사용하기 때문에 include 디렉토리에 추가해야합니다.
 
-include_directories(
-  ${GAZEBO_INCLUDE_DIRS}
-  ${CMAKE_CURRENT_BINARY_DIR}/msgs
-  )
+   include_directories(
+     ${GAZEBO_INCLUDE_DIRS}
+     ${CMAKE_CURRENT_BINARY_DIR}/msgs
+     )
 
-Besides the standard GAZEBO_LIBRARY_DIRS, we also need to link against the msgs directory. The add_subdirectory directive tells CMake to look in it for a CMakeLists.txt file.
+GAZEBO_LIBRARY_DIRS 표준 외에도 msgs 디렉토리에 링크해야합니다. add_subdirectory 지시어는 CMake에게 CMakeLists.txt 파일을 찾도록 지시합니다.
+   link_directories(${GAZEBO_LIBRARY_DIRS} ${SDF_LIBRARY_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/msgs)
+   add_subdirectory(msgs)
+실행 파일 request_publisher 를 makefile에 추가하십시오. collision_map_creator_msgs , GAZEBO_LIBRARIES 및 Boost_LIBRARIES 와 연결해야합니다. add_dependencies 지시어는 CMake에게 먼저 collision_map_creator_msgs 를 빌드 add_dependencies 지시한다.
 
-link_directories(${GAZEBO_LIBRARY_DIRS} ${SDF_LIBRARY_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/msgs)
-add_subdirectory(msgs)
+   add_executable (request_publisher request_publisher.cc)
+   target_link_libraries(request_publisher collision_map_creator_msgs ${GAZEBO_LIBRARIES} ${Boost_LIBRARIES}    ${SDF_LIBRARIES})
+   add_dependencies(request_publisher collision_map_creator_msgs)
 
-Add the executable request_publisher to the makefile. We must link it against the collision_map_creator_msgs, the GAZEBO_LIBRARIES and Boost_LIBRARIES. The add_dependencies directive tells CMake to build collision_map_creator_msgs first.
+이 플러그인은 우리 플러그인을 만들고, 표준 WorldPlugin CMakeLists.txt와 매우 비슷합니다. 단, collision_map_creator_msgs 와 연결하고이를 종속성으로 추가해야합니다.
+   add_library(collision_map_creator SHARED collision_map_creator.cc )
+   target_link_libraries(collision_map_creator collision_map_creator_msgs ${Boost_LIBRARIES} ${GAZEBO_LIBRARIES}    ${SDF_LIBRARIES})
+   add_dependencies(collision_map_creator collision_map_creator_msgs)
 
-add_executable (request_publisher request_publisher.cc)
-target_link_libraries(request_publisher collision_map_creator_msgs ${GAZEBO_LIBRARIES} ${Boost_LIBRARIES} ${SDF_LIBRARIES})
-add_dependencies(request_publisher collision_map_creator_msgs)
+# Build and Deploy
 
-This builds our plugin, and is very similar to your standard WorldPlugin CMakeLists.txt, except we must link it against the collision_map_creator_msgs and add that as a dependency as well.
+먼저, protobuf-compiler라는 종속 패키지를 설치해야합니다.
+   sudo apt-get install protobuf-compiler
 
-add_library(collision_map_creator SHARED collision_map_creator.cc )
-target_link_libraries(collision_map_creator collision_map_creator_msgs ${Boost_LIBRARIES} ${GAZEBO_LIBRARIES} ${SDF_LIBRARIES})
-add_dependencies(collision_map_creator collision_map_creator_msgs)
+이 프로젝트를 빌드하려면 빌드 디렉토리를 만들고 CMake를 실행 한 다음 make를 실행하십시오.
 
-Build and Deploy
-
-First, you will need to install a dependency package, protobuf-compiler.
-
-sudo apt-get install protobuf-compiler
-
-To build this project, create a build directory, run CMake and then make.
-
-cd ~/collision_map_creator_plugin
-mkdir build
-cd build
-cmake ../
-make
-
-This plugin needs to be added to the gazebo plugin path. You can either change your environment variable to refer to this build directory,
+   cd ~/collision_map_creator_plugin
+   mkdir build
+   cd build
+   cmake ../
+   make
+이 플러그인을 gazebo 플러그인 경로에 추가해야합니다. 환경 변수를 변경하여이 빌드 디렉토리를 참조하거나,
 
 export GAZEBO_PLUGIN_PATH=$GAZEBO_PLUGIN_PATH:collision_map_creator_plugin/build
 
-or you can copy the plugin to your plugin directory.
+또는 플러그인을 플러그인 디렉토리에 복사 할 수 있습니다.
 
-sudo cp libcollision_map_creator.so /usr/lib/gazebo-<YOUR-GAZEBO_VERSION>/plugins/
+   sudo cp libcollision_map_creator.so /usr/lib/gazebo-<YOUR-GAZEBO_VERSION>/plugins/
 
-Running
+# Running
 
-Assuming everything went fine, and that's probably a rough assumption (seriously this one was long), you need to run Gazebo with a custom wold file:
+모든 것이 잘되었다고 가정하면, 아마 대략 거친 가정 일 것입니다. (진지하게는 이것은 길었습니다), 사용자 정의 wold 파일로 Gazebo를 실행해야합니다.
 
-<?xml version ='1.0'?>
-<sdf version ='1.4'>
-  <world name='default'>
-    <include>
-      <uri>model://ground_plane</uri>
-    </include>
+   <?xml version ='1.0'?>
+   <sdf version ='1.4'>
+     <world name='default'>
+       <include>
+         <uri>model://ground_plane</uri>
+       </include>
 
-    <include>
-      <uri>model://sun</uri>
-    </include>
+       <include>
+            <uri>model://sun</uri>
+          </include>
 
-    <include>
-      <uri>model://willowgarage</uri>
-    </include>
+       <include>
+         <uri>model://willowgarage</uri>
+       </include>
 
-    <plugin filename="libcollision_map_creator.so" name="collision_map_creator"/>
-  </world>
-</sdf>
+       <plugin filename="libcollision_map_creator.so" name="collision_map_creator"/>
+     </world>
+   </sdf>
 
 Run Gazebo with this world:
 
-gazebo ~/collision_map_creator_plugin/map_creator.world
+   gazebo ~/collision_map_creator_plugin/map_creator.world
 
-In a separate terminal, run the executable and tell it to build a 20m x 20m map with a 1cm resolution.
 
-~/collision_map_creator_plugin/build/request_publisher "(-10,10)(10,10)(10,-10)(-10,-10)" 10 0.01 ~/map.png
 
-Your executable terminal should show it connecting to Gazebo and display the request message. You should see your gazebo terminal display some messages and run a percent complete stat until it finishes. Your map.png should look like this below.
+ ~/collision_map_creator_plugin/build/request_publisher "(-10,10)(10,10)(10,-10)(-10,-10)" 10 0.01 ~/map.png 
+
+실행 가능한 터미널이 Gazebo에 연결되어 있는지 확인하고 요청 메시지를 표시해야합니다. 전망대 터미널에 메시지가 표시되고 완료 될 때까지 퍼센트 완료 통계가 표시되어야합니다. map.png는 다음과 같이 표시되어야합니다.
+
+© 2014 오픈 소스 로봇 공학 재단
+
+Gazebo는 Apache 2.0에서 라이센스가 공개 된 오픈 소스입니다.
+Google+ YouTube YouTube 
+   ~/collision_map_creator_plugin/build/request_publisher "(-10,10)(10,10)(10,-10)(-10,-10)" 10 0.01 ~/map.png
+
+실행 가능한 터미널이 Gazebo에 연결되어 있는지 확인하고 요청 메시지를 표시해야합니다. gazebo 터미널에 메시지가 표시되고 완료 될 때까지 퍼센트 완료 통계가 표시되어야합니다.
