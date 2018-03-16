@@ -79,4 +79,5 @@ Gazebo를 시작하기 전에 Oculus 헤드셋에서 렌더링 할 새 창을 �
 3.가제보가 실행되면 Window-> Oculus Rift를 클릭하면 Oculus 헤드셋에서 세계를 볼 수 있습니다. 
 
 Gazebo를 시작할 때 기본적으로 Oculus 창을 활성화 할 수도 있습니다. gui.ini 파일을 수정하고 gui.ini autolaunch=1 설정하십시오. 이제 전망대를 시작하고 Oculus Rift는 개입없이 작동해야합니다. 
-    gazebo worlds/camera.world
+    
+     gazebo worlds/camera.world
