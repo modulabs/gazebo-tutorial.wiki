@@ -460,8 +460,7 @@ GZ_REGISTER_WORLD_PLUGIN(CollisionMapCreator)
    }
 
 # Code Explained
-
-Including necessary standard c++ headers
+필요한 표준 c ++ 헤더 포함
 
    #include <iostream>
    #include <math.h>
@@ -469,9 +468,7 @@ Including necessary standard c++ headers
    #include <sdf/sdf.hh>
    #include <boost/gil/gil_all.hpp>
    #include <boost/gil/extension/io/png_dynamic_io.hpp>
-
-These are the necessary gazebo headers for our executable.
-
+이것들은 우리 실행 파일에 필요한 전망대 헤더입니다.
    #include "gazebo/gazebo.hh"
    #include "gazebo/common/common.hh"
    #include "gazebo/math/Vector3.hh"
@@ -479,18 +476,16 @@ These are the necessary gazebo headers for our executable.
    #include "gazebo/physics/physics.hh"
    #include "gazebo/msgs/msgs.hh"
    #include "collision_map_request.pb.h"
-
-This is the header associated with our custom message types.
-
+ 이것은 사용자 정의 메시지 유형과 연관된 헤더입니다.
    #include "collision_map_request.pb.h"
 
-This function parses a string of coordinates as defined by "(x1,y1)(x2,y2)(x3,y3)(x4,y4)" into a deque of Vector2d messages.
+이 함수는 "(x1, y1) (x2, y2) (x3, y3) (x4, y4)"에 의해 정의 된 좌표 문자열을 Vector2d 메시지의 양키로 파싱합니다.
+
+
 
    bool createVectorArray(const char * vectorString,
                        deque<gazebo::msgs::Vector2d*> corners)
-
-Initialize the deque iterator.
-
+deque 반복자를 초기화합니다.
     deque<gazebo::msgs::Vector2d*>::iterator it;
 
 Iterate through the corners deque
@@ -500,9 +495,7 @@ Iterate through the corners deque
     {
 ...
     }
-
-For this corner Vector2d, we set the X and Y by converting the found string for each x and y into a float.
-
+ 코너 인 Vector2d에 대해 우리는 x와 y에 대해 발견 된 문자열을 float로 변환하여 X와 Y를 설정합니다
         (*it)->set_x(atof(x.c_str()));
         (*it)->set_y(atof(y.c_str()));
 
@@ -512,71 +505,57 @@ The main function, which is called when the executable is run.
    {
    ...
    }
-
-This executable requires a number of arguments, only proceed if we at least four.
-
+이 실행 파일에는 여러 가지 인수가 필요하며 적어도 4 개 이상인 경우에만 진행하십시오.
     if (argc > 4)
     {
 ...
     }
-
-Create a CollisionMapRequest message. We need to fill this message before sending it. Also, we initialize a deque of Vector2d messages, so we can pass them to the createVectorArray function.
-
+CollisionMapRequest 메시지를 생성합니다. 이 메시지를 보내기 전에 작성해야합니다. 또한 Vector2d 메시지의 deque를 초기화하여 createVectorArray 함수에 전달할 수 있습니다.
         collision_map_creator_msgs::msgs::CollisionMapRequest request;
         deque<gazebo::msgs::Vector2d*> corners;
-
-If a message field is simple, (double, int32, string) it can be set directly by its associated set_field() method. If the field is a message type itself, it must be accessed through its mutable_field() method. Because the Vector2d is itself a separate message, we must first get the pointer from the mutable function call, like we have here.
+메시지 필드가 단순한 경우 (double, int32, string) 연관된 set_field() 메소드로 직접 설정할 수 있습니다. 필드가 메시지 유형 자체 인 경우, 해당 mutable_field() 메소드를 통해 액세스해야합니다. Vector2d는 그 자체로 별도의 메시지이기 때문에 우리가 여기에있는 것처럼 가변 함수 호출로부터 먼저 포인터를 가져와야합니다.
 
         corners.push_back(request.mutable_upperleft());
         corners.push_back(request.mutable_upperright());
         corners.push_back(request.mutable_lowerright());
         corners.push_back(request.mutable_lowerleft());
 
-Pass the deque of Vector2d pointers and the first argv string to the createVectorArray. If it fails, then the input was probably formatted incorrectly. Exit the program in this case.
-
+Vector2d 포인터의 deque와 첫 번째 argv 문자열을 createVectorArray 합니다. 실패 할 경우 입력 형식이 잘못 지정된 것 같습니다. 이 경우 프로그램을 종료하십시오.
         if (!createVectorArray(argv[1],corners))
         {
             return -1;
         }
-
-For the simple fields, we can set their values directly by calling their set_field methods.
+간단한 필드의 경우 set_field 메소드를 호출하여 값을 직접 설정할 수 있습니다.
 
         request.set_height(atof(argv[2]));
         request.set_resolution(atof(argv[3]));
         request.set_filename(argv[4]);
-
-For our optional threshold field, we set that if it was specified in the command arguments.
-
+선택적 임계 값 필드의 경우 명령 인수에 지정된 경우이를 설정합니다.
         if (argc == 6)
         {
             request.set_threshold(atoi(argv[6]));
         }
 
-This is a super important part of the main method. This initializes the gazebo transport system. For plugins, Gazebo already takes care of this, but for our own executable we have to do it ourself. Also notice we're not using the gazebo namespace so we must be explicit.
+이것은 주요 방법의 매우 중요한 부분입니다. 이것은 gazebo 전송 시스템을 초기화합니다. 플러그인을 위해, Gazebo는 이미 이것을 처리하지만, 우리 자신의 실행 파일을 위해 우리는 스스로 해결해야합니다. 또한 우리가 정자 여야 네임 스페이스를 사용하지 않기 때문에 명시해야합니다.
 
         gazebo::transport::init();
         gazebo::transport::run();
         gazebo::transport::NodePtr node(new gazebo::transport::Node());
         node->Init("default");
-
-This initializes the Request Publisher on the topic ~/collision_map/command.
+~/collision_map/command 항목에서 요청 게시자를 초기화합니다.
 
         gazebo::transport::PublisherPtr imagePub =
                 node->Advertise<collision_map_creator_msgs::msgs::CollisionMapRequest>(
                                                             "~/collision_map/command");
-
-To publish our message, we must first wait for the publisher to be connected to the master. Then we can directly publish our message.
+메시지를 게시하려면 먼저 게시자가 마스터에 연결될 때까지 기다려야합니다. 그런 다음 우리는 직접 메시지를 게시 할 수 있습니다.
 
         imagePub->WaitForConnection();
         imagePub->Publish(request);
-
-Before exiting, the program must call transport::fini() to tear it all down.
-
+종료하기 전에, 프로그램은 transport::fini() 를 호출하여 모든 것을 떼어 내야한다.
         gazebo::transport::fini();
 
 # CMakeLists for Plugin and Executable
-
-Below you can find the CMakeLists.txt file required to compile the plugin and executable:
+아래에서 플러그인과 실행 파일을 컴파일하는 데 필요한 CMakeLists.txt 파일을 찾을 수 있습니다.
 
    # 2.8.8 required to use PROTOBUF_IMPORT_DIRS
    cmake_minimum_required(VERSION 2.8.8 FATAL_ERROR)
