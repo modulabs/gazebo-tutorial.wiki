@@ -1,20 +1,20 @@
-# Status of HTC Vive + Gazebo:
+# VR device
 
-Work is underway to get the HTC Vive working with Gazebo 7 under ROS kinetic and Ubuntu 16.04 LTS on a VR-capable system. This is currently a side project for the AS4SR lab, though.
+HTC Vive가 Gazebo 7에서 ROS kinetic 및 Ubuntu 16.04 LTS로 VR 지원 시스템에서 작동하도록 작업이 진행 중입니다. 
 
-It looks like there are a couple possible paths forward. Currently the two most-promising are:
+현재 가장 쓸만한 방법 두 가지는 다음과 같습니다.
 
-    Just trying to set up Gazebo to stream visuals from a stereo camera feed to an application made from Doc-ok's Vrui for the HTC Vive (since that's been tested-working under Ubuntu 16.04 with the new hardware stack enabled (4.10 kernels beyond 16.04's 4.4 kernels) via sudo apt-get install --install-recommends linux-generic-hwe-16.04 xserver-xorg-hwe-16.04 and with an AMD card of the newest AMDGPU-PRO drivers (though install the vulcan SDK first! (old link)) -- ***NOT*** fglrx!).
-        Vrui links: main blog with explanation and Vrui main site (with generic/non-Vive-specific download and quick-install pages)
-        reddit thread with help on the libraries: link (though pay attention specifically to this part on down to the solution, which involves modding the libraries+paths referenced in the RunViveTracker.sh file)
-        Note that you do need to install SteamVR (and Steam) under Linux also, since Vrui depends on their half-working VR for Linux support. This is discussed (and done) as part of the Vrui installation instructions (see above).
-    Actually editing the current Gazebo plugin to connect to the HTC Vive instead of the Oculus Rift DK1/DK2
-        This would still involve looking at the Vrui toolkit to get the headset parameters to figure out the windowing, and potentially also involve using parts of Vrui to connect to the Lighthouse sensors to get the relative position and orientation of the headset to update the stereo camera position and orientation in the Gazebo sim; it may be less work though, and could potentially update far more quickly/efficiently than the 'first path forward' given above. It could potentially take more work, though, since the code will have to be far more closely integrated with Gazebo via the modified plugin.
+    스테레오 카메라 피드 에서 HTC Vive 용 Doc-ok의 Vrui 로 만든 응용 프로그램으로 비주얼을 스트리밍하기 위해 Gazebo를 설정하려고합니다. (테스트 된 이후로 새로운 하드웨어 스택이 활성화 된 우분투 16.04에서 작동합니다 (16.04를 초과하는 4.10 커널 4.4 커널) sudo apt-get install --install-recommends linux-generic-hwe-16.04 xserver-xorg-hwe-16.04 통해 sudo apt-get install --install-recommends linux-generic-hwe-16.04 xserver-xorg-hwe-16.04 와 최신 AMDGPU-PRO 드라이버의 AMD 카드를 권장합니다. 링크 )) - *** 아닙니다 *** fglrx !).
+        Vrui 링크 : 설명이있는 기본 블로그 및 Vrui 메인 사이트 (일반 / 비 Vive 전용 다운로드 및 빠른 설치 페이지 포함)
+        라이브러리에 도움이되는 스레드를 reddit하십시오 : 링크 ( RunViveTracker.sh 파일에서 참조 된 라이브러리 + 경로를 수정하는 것과 관련된 이 부분에 특히주의하십시오)
+        Vrui는 Linux 지원을위한 반 작업 VR에 의존하기 때문에 SteamVR (및 Steam)도 Linux에 설치해야합니다. 이것은 Vrui 설치 지침 (위 참조)의 일부로 논의되고 완료됩니다. 
+    실제로 현재 Gazebo 플러그인을 편집하여 Oculus Rift DK1 / DK2 대신 HTC Vive에 연결합니다.
+        이것은 Vrui 툴킷을보고 헤드셋 매개 변수를 가져 와서 윈도우 잉을 파악하고 Vrui의 일부를 사용하여 등대 센서에 연결하여 헤드셋의 상대 위치와 방향을 얻어 스테레오 카메라 위치를 업데이트하는 작업이 포함됩니다 그리고 전망대 시뮬레이션의 방향. 그것은 덜 효과적 일 수 있으며 잠재적으로 위에 주어진 '첫 번째 경로 전달'보다 훨씬 빠르고 효율적으로 업데이트 할 수 있습니다. 그러나 코드가 수정 된 플러그인을 통해 Gazebo와 훨씬 더 긴밀하게 통합되어야하기 때문에 잠재적으로 더 많은 작업이 필요할 수 있습니다. 
 
-Note that we are currently ***NOT*** attempting to get the Oculus Rift CV1 working with Gazebo. This is because Oculus has (1) closed out their Linux SDK libraries before supporting the CV1, and (2) the CV1 has much better hardware.
+우리는 현재 Gazebo와 함께 작동하는 Oculus Rift CV1을 얻으려고 시도하지 않았습니다. 이것은 Oculus가 (1) CV1을 지원하기 전에 자신의 Linux SDK 라이브러리를 닫고, (2) CV1이 훨씬 더 우수한 하드웨어를 가지고 있기 때문입니다.
 
-    (2) may be counterintuitive, but the difficulty presented is this: the CV1 has two separate hardware displays internal to the headset, one for each eye. This requires compiling programs specifically for the CV1 for things to display properly.
-        Oculus used to have dual-monitor support for the DK1 and DK2 headsets, because those headsets have a single display; thus, they could be easily treated as a second monitor screen by a video card / computer system when plugged in via an HDMI port.
-        Oculus discontinued "dual-monitor" support for the CV1 headset for this reason -- it's not one display that can be "extended" easily -- it's actually two displays, and trying to treat two displays like one display is a horrible kludge.
-            In other words, Oculus would rather "force" developers to create VR programs that work properly, so that the update framerates and display resolutions are kept up to snuff / won't make people sick.
-    ...and yes, this is why it's likely easier to get the HTC Vive working with Gazebo's Oculus plugin than Oculus' own CV1 -- the Vive has a single hardware display like the DK1 and DK2
+    (2)는 반 직관적 일 수 있지만 표시되는 어려움은 다음과 같습니다. CV1은 헤드셋 내부에 두 개의 개별 하드웨어 디스플레이 (각 눈마다 하나씩)가 있습니다. CV1 용 프로그램을 올바르게 컴파일해야만 상황이 제대로 표시됩니다.
+        Oculus는 DK1 및 DK2 헤드셋에 대한 이중 모니터 지원을 사용했는데, 그 헤드셋에는 단일 디스플레이가 있기 때문입니다. 따라서 HDMI 포트를 통해 꽂으면 비디오 카드 / 컴퓨터 시스템에 의해 두 번째 모니터 화면으로 쉽게 처리 될 수 있습니다.
+        Oculus는 이러한 이유로 CV1 헤드셋에 대한 "듀얼 모니터"지원을 중단했습니다. 쉽게 확장 할 수있는 하나의 디스플레이가 아니며, 실제로는 두 개의 디스플레이이고 하나의 디스플레이처럼 두 개의 디스플레이를 처리하려고 시도하는 것은 끔찍한 일입니다.
+            바꾸어 말하면, Oculus는 개발자가 제대로 작동하는 VR 프로그램을 만들도록 개발자를 강요하므로 프레임 속도를 변경하고 해상도를 표시하여 사람들을 아프게하지는 않습니다. 
+    ... 그렇습니다. 이것이 Oculus의 CV1보다 Gazebo의 Oculus 플러그인에서 HTC Vive를 사용하는 것이 더 쉬운 이유입니다. Vive는 DK1 및 DK2와 같은 단일 하드웨어 디스플레이를 가지고 있습니다 
