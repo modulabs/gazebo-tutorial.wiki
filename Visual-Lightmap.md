@@ -142,7 +142,7 @@ Then tell the material script to blend the lightmap with the existing texture.
 
 Add a texture_unit that uses the table_lightmap.png texture
 
-material Table/Marble_Lightmap
+    material Table/Marble_Lightmap
     {
       technique
       {
