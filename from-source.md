@@ -148,9 +148,3 @@ indigo에는 있고 kinetic에는 없다?
  roslaunch drcsim_gazebo atlas.launch
 ```
 
-
---------------------------------------------------------------
-
-# KINETIC DRCSIM PACKAGE
-  
-https://github.com/Hurisa/drcsim
