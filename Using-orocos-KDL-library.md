@@ -8,7 +8,13 @@ kinematics, dynamics의 원리, 수식, 알고리즘은 로보틱스 텍스트�
 ## 중력 보상 제어기
 중력 보상 제어기란 중력에 의해서 각 관절이 받는 힘을 계산해서 이 힘을 보상해주고 피드백 제어기를 적용하는 방법이다. 로봇암은 자세에 따라서 각 관절이 중력을 견뎌야 하는 토크가 달라지게 마련이고 모터 입장에서는 가만히 있으려고 해도 어떨 때는 1만큼의 힘이 필요한데, 어떨 대는 또 2만큼의 힘이 필요하게 되는 것이기 때문에 꽤 큰 외란이 된다. 이것을 피드백으로만 잡으려고 하면 오차가 이미 생겨야 복원하려는 힘이 생기므로 반응이 늦어지고 오차만으로 제어를 해야하기 때문에 게인이 커지게 된다. 따라서 중력에 의한 힘을 미리 계산해서 이를 보상해주고 그 나머지를 피드백 제어기가 담당하게 해서 부담을 줄여주는 것이다.
 
-(식은 markdown에 수식 넣는 방법을 아직 몰라서 추후에 추가 ^^;)
+식으로 표현해보자. 로봇암의 동역학 식은 가속도에 의한 관성질량 term, Coriolis term, 중력 term 의 합이 Joint에 가하는 torque와 일치한다.
+
+ <a href="https://www.codecogs.com/eqnedit.php?latex=M(q)\ddot{q}&space;&plus;&space;C(q,\dot{q})\dot{q}&space;&plus;&space;G(q)&space;=&space;\tau" target="_blank"><img src="https://latex.codecogs.com/gif.latex?M(q)\ddot{q}&space;&plus;&space;C(q,\dot{q})\dot{q}&space;&plus;&space;G(q)&space;=&space;\tau" title="M(q)\ddot{q} + C(q,\dot{q})\dot{q} + G(q) = \tau" /></a>
+
+이 때, 제어 입력인 Joint torque에 중력과 피드백 제어 입력을 주면 중력 term은 상쇄되고 나머지만 외란으로 작용하고, 이것을 피드백 제어기가 잡아주는 것이다.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\tau&space;=&space;G(q)&space;&plus;&space;K_p&space;(q_d&space;-&space;q)&space;&plus;&space;K_d&space;(\dot{q}_{d}&space;-&space;\dot{q})&space;&plus;&space;Ki&space;\int{q_d&space;-&space;q}&space;dt" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\tau&space;=&space;G(q)&space;&plus;&space;K_p&space;(q_d&space;-&space;q)&space;&plus;&space;K_d&space;(\dot{q}_{d}&space;-&space;\dot{q})&space;&plus;&space;Ki&space;\int{q_d&space;-&space;q}&space;dt" title="\tau = G(q) + K_p (q_d - q) + K_d (\dot{q}_{d} - \dot{q}) + Ki \int{q_d - q} dt" /></a>
 
 ## KDL
 kdl을 ros로 포팅해주는 package는 [kdl_parser](http://wiki.ros.org/kdl_parser)이다. 현재 lunar까지 지원되는 것 같고, 테스트는 kinetic으로 해 보았다. kdl은 링크, 조인트 구조를 chain이라는 개념으로 받아들이는데 전체 로봇 urdf 모델 중에서 내가 제어할 때 필요한 segment만을 chain으로 입력받아서 그 chain의 root부터 tip까지 kinematics와 dynamics를 계산해준다. kdl은 vector, homogeneous transform 등 로보틱스 계산에 필요한 math 도 지원해주고, joint를 다룰 때 유용한 class 들도 제공해준다. 하지만, 문서가 좀 빈약해서 [doxygen page](https://people.mech.kuleuven.be/~orocos/pub/documentation/kdl/v0.2.x/api/html/index.html)를 참조하는 것이 좋다.
