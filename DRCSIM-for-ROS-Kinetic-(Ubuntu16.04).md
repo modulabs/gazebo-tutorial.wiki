@@ -1,4 +1,4 @@
-## Ubuntu and ROS Kinetic
+## Ubuntu and ROS Kinetic (미완성 / 몇개의 디버깅 필요)
 
 
 #### Here we'll explain how to build drcsim from source. You will need a working installation of gazebo, explained in the previous section.
