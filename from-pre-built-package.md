@@ -1,5 +1,5 @@
 
-### KINETIC DRCSIM PACKAGE
+### KINETIC DRCSIM PACKAGE [미완성]
   
 
 https://github.com/Hurisa/drcsim
