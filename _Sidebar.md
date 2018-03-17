@@ -66,7 +66,8 @@
   * [[Writing a New Controller]]
   * [[Using orocos-KDL library]]
 * DRCSIM for ROS Kinetic (Ubuntu16.04)
-  * [[DRCSIM for ROS Kinetic (Ubuntu16.04)]]
+  * [[from preBuilt package]]
+  * [[from source]]
  
 <!--Add Horizon Line-->
 
