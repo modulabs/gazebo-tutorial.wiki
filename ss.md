@@ -1,1 +1,0 @@
- hg clone https://bitbucket.org/osrf/sandia-hand
