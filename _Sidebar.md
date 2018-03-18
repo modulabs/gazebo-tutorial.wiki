@@ -79,9 +79,7 @@
   * [[Changing Viscous Damping Coefficients Over ROS Service]]
   * [[Running BDI controller demo]]
   * [[Using the RobotiQ 3 Finger Adaptive Robot Gripper]]
-  * [[1]]
-  * [[1]]
-
+  * [[BDI Atlas Robot Interface 3.0.0 Stand In Example]]
 
 <!--Add Horizon Line-->
 
