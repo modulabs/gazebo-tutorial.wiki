@@ -75,7 +75,7 @@
   * [[Atlas control over ROS with python]]
   * [[Modify environment]]
   * [[Atlas switching control modes]]
-  * [[1]]
+  * [[Atlas Controller Synchronization over ROS Topics]]
   * [[1]]
   * [[1]]
   * [[1]]
