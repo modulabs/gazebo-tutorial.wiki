@@ -70,6 +70,11 @@
   * [[from source]]
 * DRCSIM
   * [[DRC vehicle tele-operation]]
+  * [[DRC vehicle tele operation with Atlas]]
+  * [[DRC vehicle tele-operation]]
+  * [[DRC vehicle tele-operation]]
+  * [[DRC vehicle tele-operation]]
+  * [[DRC vehicle tele-operation]]
  
 
  
