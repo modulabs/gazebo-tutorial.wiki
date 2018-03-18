@@ -53,4 +53,3 @@ rostopic pub --once /drc_vehicle_xp900/hand_brake/cmd std_msgs/Float64 '{ data :
 The vehicle_xp900 will start driving in circles. Send the following command to turn the engine off:
 ```
 rostopic pub --once /drc_vehicle_xp900/key/cmd std_msgs/Int8 '{ data : 0 }'
-'''
