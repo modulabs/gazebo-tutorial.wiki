@@ -77,7 +77,7 @@
   * [[Atlas switching control modes]]
   * [[Atlas Controller Synchronization over ROS Topics]]
   * [[Changing Viscous Damping Coefficients Over ROS Service]]
-  * [[1]]
+  * [[Running BDI controller demo]]
   * [[1]]
   * [[1]]
   * [[1]]
