@@ -71,7 +71,7 @@
 * DRCSIM
   * [[DRC vehicle tele-operation]]
   * [[DRC vehicle tele operation with Atlas]]
-  * [[DRC vehicle tele-operation]]
+  * [[Sending joint commands with ROS]]
   * [[DRC vehicle tele-operation]]
   * [[DRC vehicle tele-operation]]
   * [[DRC vehicle tele-operation]]
