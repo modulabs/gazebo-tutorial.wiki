@@ -69,8 +69,7 @@
   * [[from preBuilt package]]
   * [[from source]]
 * DRCSIM
-  * [[1]]
-  * [[2]]
+  *[[2]](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/DRC-vehicle-tele-operation)
   * [[3]]
 
  
