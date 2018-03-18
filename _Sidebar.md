@@ -76,7 +76,7 @@
   * [[Modify environment]]
   * [[Atlas switching control modes]]
   * [[Atlas Controller Synchronization over ROS Topics]]
-  * [[1]]
+  * [[Changing Viscous Damping Coefficients Over ROS Service]]
   * [[1]]
   * [[1]]
   * [[1]]
