@@ -73,7 +73,7 @@
   * [[DRC vehicle tele operation with Atlas]]
   * [[Sending joint commands with ROS]]
   * [[Atlas control over ROS with python]]
-  * [[1]]
+  * [[Modify environment]]
   * [[1]]
   * [[1]]
   * [[1]]
