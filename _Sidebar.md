@@ -72,10 +72,15 @@
   * [[DRC vehicle tele-operation]]
   * [[DRC vehicle tele operation with Atlas]]
   * [[Sending joint commands with ROS]]
-  * [[DRC vehicle tele-operation]]
-  * [[DRC vehicle tele-operation]]
-  * [[DRC vehicle tele-operation]]
- 
+  * [[Atlas control over ROS with python]]
+  * [[1]]
+  * [[1]]
+  * [[1]]
+  * [[1]]
+  * [[1]]
+  * [[1]]
+  * [[1]]
+  * [[1]]
 
  
 <!--Add Horizon Line-->
