@@ -78,7 +78,7 @@
   * [[Atlas Controller Synchronization over ROS Topics]]
   * [[Changing Viscous Damping Coefficients Over ROS Service]]
   * [[Running BDI controller demo]]
-  * [[1]]
+  * [[Using the RobotiQ 3 Finger Adaptive Robot Gripper]]
   * [[1]]
   * [[1]]
 
