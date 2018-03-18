@@ -89,9 +89,9 @@
 
 * Control Theory 
   * [[MANIPULATOR]]
-  * [[MOBILE_ROBOT]]
+  * [[SLAM (MobileRobot)]]
   * [[A.I.]]
-  * [[UNTITLED]]
+  * [[COMPUTER_VISION]]
  
 <!--Add Horizon Line-->
 
