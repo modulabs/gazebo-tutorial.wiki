@@ -74,7 +74,7 @@
   * [[Sending joint commands with ROS]]
   * [[Atlas control over ROS with python]]
   * [[Modify environment]]
-  * [[1]]
+  * [[Atlas switching control modes]]
   * [[1]]
   * [[1]]
   * [[1]]
