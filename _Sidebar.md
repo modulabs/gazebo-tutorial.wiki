@@ -69,7 +69,9 @@
   * [[from preBuilt package]]
   * [[from source]]
 * DRCSIM
-  * [[2]]
+  * [DRC vehicle tele-operation](DRC vehicle tele-operation)
+
+[[2]]
   * [[3]]
 
  
