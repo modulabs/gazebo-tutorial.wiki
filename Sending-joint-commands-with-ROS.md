@@ -4,9 +4,10 @@ In this tutorial, we'll send target joint positions to a robot in simulation thr
 The DRCSim User Guide provides specifications of basic controller API over ROS topics.
 
 In particular, we will make use of two ROS topics in this tutorial:
-
+```
 /atlas/joint_states published by the robot, and
 /atlas/joint_commands subscribed by the robot plugin.
+```
 # Setup
 We assume that you've already done the installation step.
 
