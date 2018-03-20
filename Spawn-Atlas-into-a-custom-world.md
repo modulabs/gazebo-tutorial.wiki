@@ -67,19 +67,16 @@ gazebo
 
 이제 툴바에서의 아이콘들을 활용하여 간단한 형태의 모델들을 추가 해보아라. 박스와 구 실린더를 추가 할 수 있다.
 
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_create_atlas_world/files/shapes_toolbar.png)
 
-[[file:files/shapes_toolbar.png|320px]]
+"Insert Models" tab에 있는 환경들 또한 추가 할 수 있다.
 
-You can even add pre-existing models to the environment using the "Insert Models" tab:
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_create_atlas_world/files/insert_models.png)
 
-[[file:files/insert_models.png|180px]]
-
-When you're done, save the world by clicking "File" then "Save World As". You can also use the keyboard shortcut, CTRL-SHIFT-S. Call it `myworld.world` and save it to `~/ros/world_create_tutorial/worlds`. When you are finished, exit Gazebo.
+위의 작업을 끝내고 world를 저장하기 위해서 "File"에 "Save World As"를 클릭하여라. 혹은 단축키 CTRL-SHIFT-S를 누르면 된다. 이후 `~/catkin_ws/src/world_create_tutorial/worlds'에 'myworld.world'의 이름으로 저장하고 Gazebo를 빠져 나오면 된다.
 
 ## Add Atlas to the .world
-Now, open the new `.world` in your favorite text editor.
-
-Copy/paste the following block into the file. Make sure the block is a direct child of the `<world></world>` element.
+이제 'myworld.world'를 열고 다음의 내용을 파일에 삽입하고 저장하여라. 이때 `<world></world>` tag 내부에 삽입 하여야 한다.
 
 ~~~language-xml
 <plugin filename="libVRCPlugin.so" name="vrc_plugin">
@@ -102,16 +99,12 @@ Copy/paste the following block into the file. Make sure the block is a direct ch
 </plugin>
 ~~~
 
-This plugin element spawns Atlas using the VRCPlugin, which also manages the robot's standing controllers, the control interface to the robot, etc.
+이 plugin 요소는 Atlas 로봇을 불러온다. VRCPlugin은 로봇의 자세 컨트롤러, 컨트롤러 인터페이스를 관리한다.
 
-When you are finished, launch Atlas in the new world:
+다음을 통해 자기가 만든 새로운 세계에 Atlas 로봇을 불러오게 된다.
 
 ~~~
 roslaunch world_create_tutorial atlas.launch
 ~~~
 
-You should see Atlas spawned next to the objects you placed in the previous step:
-
-[[file:files/atlas_spawned.png|480px]]
-
-From here, you're ready to modify the robot's environment any way you like.  Have a look at [SDF documentation](http://gazebosim.org/sdf) and edit `~/ros/world_modification_tutorial/worlds/atlas.world` however you like.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_create_atlas_world/files/atlas_spawned.png)
