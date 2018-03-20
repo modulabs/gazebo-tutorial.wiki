@@ -95,8 +95,8 @@ ROS Indigo에서 drcsim을 어떻게 빌드하는지 설명합니다.
          gedit ~/.bashrc
 
          # bashrc 파일을 열어 아래의 환경 변수를 등록 하고 저장합니다.
-         source ~/catkin_ws/src/install/setup.bash
-         source ~/catkin_ws/src/install/share/drcsim/setup.sh
+         source ~/catkin_ws/install/setup.bash
+         source ~/catkin_ws/install/share/drcsim/setup.sh
 
          # 제대로 설치되어 있는지 실행해서 확인 합니다.
          roslaunch drcsim_gazebo atlas.launch
