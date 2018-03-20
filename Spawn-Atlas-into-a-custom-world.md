@@ -101,7 +101,7 @@ gazebo
 
 이 plugin 요소는 Atlas 로봇을 불러온다. VRCPlugin은 로봇의 자세 컨트롤러, 컨트롤러 인터페이스를 관리한다.
 
-다음을 통해 자기가 만든 새로운 세계에 Atlas 로봇을 불러오게 된다.
+다음을 통해 자기가 만든 새로운 world에 Atlas 로봇을 불러오게 된다.
 
 ~~~
 roslaunch world_create_tutorial atlas.launch
