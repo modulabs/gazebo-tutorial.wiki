@@ -1,10 +1,8 @@
 # Overview
 
-DRCSim v2.4 introduces an example interface to the Atlas Sim Interface and BDI Controller. It consists of an Actionlib server and a keyboard_teleop python ROS node. This tutorial explains how to use the teleop.
+이번장에서는 teleop 사용하는 법에 대해 설명한다.
 
 ## Setup
-
-Launch the simulator (be sure to first `source /usr/share/drcsim/setup.sh` as usual):
 
 ~~~
 VRC_CHEATS_ENABLED=1 roslaunch drcsim_gazebo atlas_sandia_hands.launch
@@ -18,7 +16,7 @@ Launch keyboard teleop
 roslaunch drcsim_gazebo keyboard_teleop.launch
 ~~~
 
-You will see a screen like below:
+아래와 같은 화면을 볼 수 있다.
 
 ~~~
 Keyboard Teleop for AtlasSimInterface 1.1.0
@@ -56,25 +54,25 @@ Q: Quit
 
 ### Initializing/Resetting the robot
 
-Press `R` to move the robot to a BDI-controlled standing position.  You should do this once at startup, before issuing other commands.  You can do it again at any time (e.g., after the robot has fallen over).
+'R'을 누르면 로봇이 BDI-control에 의해 서있는 자세로 움직인다. 다른 명령어를 보내기 전에 일단 처음에 이것을 한번 수행 하여야 한다. 언제든지 이것을 다시 수행 할 수 있다.(e.g., 로봇이 넘어진 이후라도)
 
 ### Movements
 
-Press `i` to move forward, `,` to move backward. `j` sidesteps laterally to the left, and `l` sidesteps to the right.
+`i`를 누르면 앞으로, `,`는 뒤로 움직인다. `j`는 왼쪽 옆으로 `l`은 오른쪽 옆으로 움직인다.
 
-Pressing `O`, or `U` walks the atlas in a circle around a point to the left or right by 2 meters.
+한 포인트에서 2미터 반경으로 `O`를 누르면 왼쪽으로 `U`누르면 오른쪽으로 돈다.
 
-Pressing `M` and `>` turns the robot around on a point
+`M`, `>`를 누르면 한 포인트 주변을 로봇이 돈다.
 
-This is an image of Atlas walking in a 2 meter circle.
+이것은 Atlas가 2m 원을 도는 그림이다.
 
-You can also use the stepping primitives for testing the Atlas static locomotion (press keys `I`, `<`, `J`, and `L` for stepping the robot forward, backwards, to the left and to right respectively.
+Atlas의 정적 보행도 테스트 가능하다.( `I`, `<`, `J`, `L` 각 각을 누르면 로봇은 앞, 뒤, 왼쪽, 오른쪽으로 움직인다.)
 
-[[file:files/Atlas_keyboard_teleop.png|800px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_keyboard_teleop/files/Atlas_keyboard_teleop.png)
 
 ### Changing parameters
 
-You can change a number of parameters to experiment with the walking controller. Press `E` on the main screen to enter the parameter adjustment screen. It should look like this:
+보행 컨트롤러로 실험과 관련해서 파라미터의 숫자 또한 바꿀 수 있다. `E`키를 누르면 파라미터 조정 할 수 있는 화면이 나오며 아래와 같다.
 
 ~~~
 0 : Walk Sequence Length  5
@@ -90,20 +88,22 @@ X : Exit
 Enter number of param you want to change:
 ~~~
 
-Enter a number of the param you to change, in this case we can increase the forward stride length by pressing `1` and `Enter`. It brings up the following:
+변화 시키고자 하는 파라미터의 번호를 기입하고 `Enter`를 누른다. 앞쪽으로 보행 폭의 길이를 변화시키고자 한다면 `1`을 누르고 `Enter`누른다. 다음과 같은 화면이 뜬다.
 
 ~~~
 New value for Forward Stride Length [min: 0, max: 1, type: float]?
 ~~~
 
-Type in 0.3 and press enter to increase the stride length. Then type x and press `Enter` to exit the screen.
+0.3을 기입하고 엔터키를 눌러 보행 폭의 길이를 증가 시킨다. 그리고 나서 x를 기입하고 `Enter`를 눌러 화면에서 벗어난다.
 
-Press `i` and the robot will walk forward a total of 1.5 meters.
+`i`를 누르면 로봇이 1.5미터 앞으로 걸을 것이다.
 
-It is recommended to keep the forward stride length below 0.4 meters, and the lateral stride length below 0.5 meters. The stride duration should be kept between 0.75 and 0.55, but it may depend on the chosen step width.
+앞으로 보행 폭은 0.4미터 이하를 유지하기를 추천한다. 그리고 측면 움직임은 0.5미터 이하를 추천한다. 걸음 주기는 0.75와 0.55 사이를 유지해야 한다. 이것은 보행 폭의 선택에 의존 된다.
 
 ## Exiting
-Press `Q` to exit `keyboard_teleop.py`, then Ctrl-C to kill `roslaunch`.
+
+`Q` 를 눌러 `keyboard_teleop.py`노드를 종료 시키고 Ctrl-C를 통해 `roslaunch`를 죽인다.
 
 ## Known Issues
- * Rotating in place with an Atlas model with hands is not very stable, use rotate around a point instead and plan your trajectories carefully. [Ticket](https://bitbucket.org/osrf/drcsim/issue/205/atlas-falls-while-rotating-in-place-using)
+
+ * 손을 가진 Atlas 모델이 제자리에서 회전하는 것은 불안정하다. 대신에 한 포인트 주변을 회전하는 것을 사용하고 조심스럽게 trajectory 계획을 하여라. [Ticket](https://bitbucket.org/osrf/drcsim/issue/205/atlas-falls-while-rotating-in-place-using)
