@@ -67,4 +67,4 @@ rostopic pub --once /drc_vehicle_xp900/gas_pedal/cmd std_msgs/Float64 '{ data : 
 이제 자동차는 승객시트안의 아틀라스와 드라이빙 해야합니다.
 rviz 를 이용한 지침서를 묘사합니다. 당신은 rviz를 이용할수 있습니다.
 
-# Atlas robot's foot를 이용하세요, 가스 패달을 이용하기위해
+Atlas robot's foot를 이용하세요, 가스 패달을 이용하기위해
