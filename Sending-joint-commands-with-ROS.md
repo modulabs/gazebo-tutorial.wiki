@@ -1,17 +1,18 @@
-# Overview
-In this tutorial, we'll send target joint positions to a robot in simulation through the use of a simple joint position command ROS topic publisher.
+# 개요
 
-The DRCSim User Guide provides specifications of basic controller API over ROS topics.
-
-In particular, we will make use of two ROS topics in this tutorial:
+target joint positions을 로봇에게 보냅니다.
+이 DRCSim User Guide 가이드는 기본 콘트롤러 api를 제공합니다.
+이 지침서안의 2개의 ros 토픽을 사용할겁니다.
 ```
 /atlas/joint_states published by the robot, and
 /atlas/joint_commands subscribed by the robot plugin.
 ```
 # Setup
-We assume that you've already done the installation step.
+시물레시션 환경을 설치하세요, 이미 되어있으면 재설치 필요없름.
+단신이 그렇게 하지않으면, 환경 셋업화일의 소스를 이용합니다.
+터미널 창을 2개 사용합니다.
 
-If you haven't done so, make sure to source the environment setup.sh files with every new terminal you open:
+
 ```
 source /usr/share/drcsim/setup.sh
 ```
