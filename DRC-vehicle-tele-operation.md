@@ -1,5 +1,8 @@
-# Overview
-This tutorial will demonstrate how to control the the DRC Vehicle using ROS topics provided by the VRC Plugin. Note that this tutorial demonstrates a development aid provided for testing and will not be available during the competition. In the course of this tutorial, we're going to drive the DRC Vehicle using direct commands to the steering wheel, hand brake, gas pedal, and brake pedal, which can be used to test vehicle navigation without using Atlas.
+# 개요
+본 지침서는 DRC Vehicle을 VRC Plugin에서 제공받은 ROS topics을 이용해서 어떻게 제어를 하는지 보여줍니다.
+이 지침서는 테스트를 위한 보조개발툴로서 보여줍니다, 경쟁하는동안에 사용될수 없습니다.
+이 지침서의 코스안에서, 우리는 DRC Vehicle을 운전할것입니다. 조향장치,핸드브레이크, 가스패달,블레이크 패달의 명령어를 이용합니다.
+이러한 명령들은 Atlas없이 vehicle navigation을 테스트 할때도 사용할수 있습니다.
 
 # Install DRC Simulator
 Click to see the instructions for installing the DRC simulator and associated utilities. This tutorial requires drcsim-3.1 or later.
