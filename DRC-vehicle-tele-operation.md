@@ -4,16 +4,24 @@
 이 지침서의 코스안에서, 우리는 DRC Vehicle을 운전할것입니다. 조향장치,핸드브레이크, 가스패달,블레이크 패달의 명령어를 이용합니다.
 이러한 명령들은 Atlas없이 vehicle navigation을 테스트 할때도 사용할수 있습니다.
 
-# Install DRC Simulator
-Click to see the instructions for installing the DRC simulator and associated utilities. This tutorial requires drcsim-3.1 or later.
+# 설치 DRC Simulator
+
+DRC simulator를 설치하고, 그와 관련된 툴을 설치하기 위해서 본 과정을 보세요
+이 지침서는 drcsim-3.1이상을 요구합니다.
 
 # Launch the DRC Simulator
-Launch the simulator using the atlas_drc_vehicle_fire_hose.launch and with the development aid enabled:
+atlas_drc_vehicle_fire_hose.launch를 상요하여 시물레이터를 런칭하고, 보조개발툴을 이용할수 있습니다.
+
 ```
 VRC_CHEATS_ENABLED=1 roslaunch drcsim_gazebo atlas_drc_vehicle_fire_hose.launch
 ```
-# Read the DRC Vehicle interface states
-The VRC plugin exposes ROS topics for the DRC Vehicle interface elements. In addition to the steering wheel, hand brake, and pedals, the DRC Vehicle also has a key switch and a 3-way direction switch (Forward / Neutral / Reverse). The current state of each interface element can be read on the following ROS topics, which broadcast at 1 Hz:
+# DRC Vehicle interface states 를 읽으세요
+
+VRC plugin는 DRC Vehicle interface요소를 위한 ROS topics을 보여줍니다.
+게다가 the steering wheel, hand brake, and pedals, the DRC Vehicle에 스위치 키를 갖고있습니다.
+그리고 세방향의 방향 스위치는 (전진/중립/후진)입니다.
+현재의 각 인터페이스 요소의 현재상태는 ROS topic 상에서 읽혀질수 있습니다, 1hz 로 중개합니다.
+
 ```
     /drc_vehicle_xp900/brake_pedal/state
     /drc_vehicle_xp900/direction/state
@@ -22,37 +30,49 @@ The VRC plugin exposes ROS topics for the DRC Vehicle interface elements. In add
     /drc_vehicle_xp900/hand_wheel/state
     /drc_vehicle_xp900/key/state
 ```
-These topics can be viewed from the command line using, for example:
+이 토픽은 명령라인으로 부터 보여질수 있습니다. 예를들어
 
 ```
 rostopic echo /drc_vehicle_xp900/brake_pedal/state
 ```
-The brake_pedal, gas_pedal, and hand_brake topics send a Float64 value scaled from 0 (disengaged) to 1 (fully engaged). The DRC Vehicle defaults to the pedals disengaged and the hand brake engaged. The hand_wheel topic reports the steering wheel angle in radians. Note that the steering wheel has a range of more than [-7 rad, 7 rad].
+이 brake_pedal, gas_pedal, and hand_brake topics 은 Float64 값을 0(비활서화)~1(활성화)사이의 숫자를 보낸다
+DRC Vehicle defaults는 비활성와 모드입니다.
+hand_wheel topic은 조향휠의 각도를 레포팅 해 줍니다. 라디안 값으로.
+조향휠은 -7라디안에서 7라디안보다 더 큰 범위를 갖는다는것을 알아두십시오.
 
-The direction state and key state topics send an Int8 value. The direction state reports "1" for Forward, "0" for Neutral, and "-1" for Reverse. The key state reports "1" for On, "0" for Off, and "-1" for an error caused by turning the key to On when the direction switch is not in Neutral. Putting the direction switch back to neutral will restore the key state to "1". The key switch defaults to "On" and the direction to "Forward", but this may not be the case in future versions of the software or in the competition.
+방향및 키상태 토픽은 Int8 value를 보냅니다.
+방향상태는 앞으로는 "1" , 중립은 "0" , 후진은 "-1" 값을 레포팅합니다.
 
-# Control the DRC Vehicle with open-loop commands
-The DRC Vehicle model currently does not have visual elements attached to the wheels. To see the steering, make the DRC Vehicle model transparent with collisions showing. This can be done for every model by selecting menu options View->Transparent and View->Collisions, or for the DRC Vehicle specifically by right-clicking on the vehicle in the rendering window and selecting the same options.
+방향스위치가 중립에 있지않을때, 키를 돌리는것에 의해 야기된 에러를 위해 키 상태 1은 "On", 0은 off 라고 리포팅을 해줍니다.
+방향스위를 중립으로 놓는것은 키 상태를 1로 저장할것입니다.
+키 스위치의 초기치는 on , 전방향 입니다.
+그러나 이것은 미래의 소프트웨어 또는 경쟁의 미래버전에 대한 예가 아닙니다.
 
-With these rendering options set, start by sending a command to turn the steering wheel to the left:
+
+# DRC Vehicle를 open-loop commands 로 제어합니다.
+
+The DRC Vehicle model은 현재 비주얼 요소를 갖고있지 않습니다.
+조향을 보기위해서 DRC Vehicle model transparent를 만드세요
+이것은 모든 모델을 위해 되어질수 있습니다.View->Transparent and View->Collisions,메뉴옵션을 선택하는것으로 모든 모델에 적용되어질수 있습니다.
 
 ```
 rostopic pub --once /drc_vehicle_xp900/hand_wheel/cmd std_msgs/Float64 '{ data : 3.14 }'
 ```
-Look at the front wheels to see a change.
+앞바퀴이 변화를 보세요
 
-Turn back to the right:
+오른방향 조향(앞바퀴)
 ```
 rostopic pub --once /drc_vehicle_xp900/hand_wheel/cmd std_msgs/Float64 '{ data : -3.14 }'
 ```
-Press the gas pedal:
+gas pedal 누르기:
 ```
 rostopic pub --once /drc_vehicle_xp900/gas_pedal/cmd std_msgs/Float64 '{ data : 1 }'
 ```
-but the vehicle_xp900's not moving! The hand brake is engaged by default. Let's disengage it:
+그러나 the vehicle_xp900's은 움직이지 않습니다. 이 핸드브레이크는 디폴트가 활성화 상태입니다.
+
 ```
 rostopic pub --once /drc_vehicle_xp900/hand_brake/cmd std_msgs/Float64 '{ data : 0 }'
 ```
-The vehicle_xp900 will start driving in circles. Send the following command to turn the engine off:
+The vehicle_xp900은 원으로 드라이빙을 시작합니다. 엔진 오프하는 명령어를 보내세요
 ```
 rostopic pub --once /drc_vehicle_xp900/key/cmd std_msgs/Int8 '{ data : 0 }'
