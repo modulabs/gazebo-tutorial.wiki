@@ -8,8 +8,6 @@
 
 ROS visualization tool이 없다면 다음 명령어를 통해 설치해라.
 
-~~~
-
   For ROS Indigo:
 
 ~~~
@@ -56,36 +54,36 @@ rosrun rviz rviz
 
 ### Visualizing Sensor Information
 
-'Add'를 클릭하고 스크롤을 내려 'rviz > RobotModel'을 선택후 'OK'를 클릭하면 아래와 같은 그림처럼 된다.
-Now we will add sensors to visualize. Click 'Add' to add a new item and add 'rviz > Camera'. Under the Camera item in the displays window, click the empty space to the right of 'Image Topic' and an empty field should appear. Select or type `/multisense_sl/camera/left/image_raw`. You should now see the camera video feed in a small frame. Note that rviz displays an overlay of the robot model on the camera image, which may cause circles to appear in the camera images. The overlays can be turned off by setting the Camera > Overlay Alpha to 1.0. Note: The camera images may appear grey as there is nothing in front of Atlas so try dropping a box in front of the robot to see it in the camera feed.
+키'Add'를 클릭하여 새 항목을 추가하고 'rviz > Camera'를 추가한다. 디스플레이 창의 Camera 항목에서 빈 공간을 클릭하면 빈 필드가 나타납니다. `/multisense_sl/camera/left/image_raw`를 선택하거나 기입 합니다. 이제 작은 프레임 안에 카메라 비디오 피드가 나타납니다. rviz는 카메라 이미지에 로봇 모델의 중첩을 표시합니다. 이것은 카메라 이미지에 원을 나타내게 합니다. 중첩들은 Camera > Overlay Alpha를 1.0으로 셋팅 하므로써 끌 수 있습니다. Atlas 로봇 앞에 아무것도 없으면 회색으로 카메라 이미지가 나타 날 수 있습니다. 그래서 카메라 피드에서 보일 수 있도록 로봇 앞에 박스를 놓으면 됩니다.
 
-  **For drcsim >= 4.1.0**: If you are using atlas versions >= v3 (e.g. atlas\_v3.launch), the camera topic namespace has changed from `/multisense_sl/` to `/multisense/`.
+  **For drcsim >= 4.1.0**: atlas versions >= v3 (e.g. atlas\_v3.launch)을 사용하면, the camera topic namespace는`/multisense_sl/` 에서 `/multisense/`로 바뀌어야 됩니다.
 
-[[file:files/Rviz_atlas_with_camera_2.7.png|640px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_visualization/files/Rviz_atlas_with_camera_2.7.png)
 
-Now add a LaserScan using a similar method as the camera, and change the 'Topic' to `/multisense_sl/laser/scan`. Again, to see the laser scan visualization in rviz, drop a box in front of the robot to see red points rendered over the box as it falls.
+이제 카메라와 유사한 방식으로 레이저 스캔을 추가 하겠습니다. 'Topic'을 `/multisense_sl/laser/scan`로 바꿉니다. 다시 rviz에서 레이저 스캔의 시각화를 보기 위해서 로봇 앞에 박스를 떨어뜨리세요. 박스가 떨어질 때 박스 위로 빨간 색 포인트들이 보일 것입니다.
 
-  **For drcsim >= 4.1.0**: If you are using atlas versions >= v3 (e.g. atlas\_v3.launch), the laser topic has changed from `/multisense_sl/laser/scan` to `/multisense/lidar_scan`.
+  **For drcsim >= 4.1.0**: atlas versions >= v3 (e.g. atlas\_v3.launch)을 사용하면, laser topic을 `/multisense_sl/laser/scan` 에서 `/multisense/lidar_scan`로 바꾸어야 됩니다.
 
-Poke around in rviz and add different sensors or robot information. TF visualizes the joint transformations, Map visualizes a 2D collision map, PointCloud(2) visualizes depth information from sensors like a Microsoft Kinect.
+TF는 조인트 변환을 시각화 하고, Map은 2D collision map을 시각화 하고, PointCloud(2)는 Microsoft Kinect와 같은 센서의 깊이 정보를 시각화 합니다.
 
-**Bonus: actuate the laser.**  The laser on the robot's head is mounted on a spindle that rotates.  To start it rotating:
+**Bonus: actuate the laser.**  로봇 머리에 있는 레이저가 회전할 수 있도록 장착 되어 있다.
+  아래의 명령어로 회전 시킬 수 있다.:
 
 ~~~
 rostopic pub /multisense_sl/set_spindle_speed std_msgs/Float64 '{ data: 6.0 } '
 ~~~
 
-The data value is a desired angular velocity, in radians per second.  You should see the laser scan in rviz rotating around.  To build a poor-man's 3-D model of the environment, click in the "Decay Time" field of the "LaserScan" display and increase the time to something non-zero (it's a value in seconds).  You should see scans accumulate in rviz.
+데이터 값은 지령 각속도 값이며 단위는 초당 라디안이다. rviz에에서 주변을 회전하는 레이저 값을 볼 수 있다. 환경의 poor-man의 3D 모델을 빌드하기 위해 "LaserScan" display의 "Decay Time" field를 클릭하여서 0이 아닌 값으로 시간을 증가 시켜라 시간의 단위는 초이다. rviz에서 레이저 스캔들이 누적되는 것을 볼 수 있다.
 
-[[file:files/Rviz_accumulated_scans_2.7.png|640px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_visualization/files/Rviz_accumulated_scans_2.7.png)
 
 ### Saving the rviz Configuration
 
-To save the configuration as the default, click "File > Save Config". The next time you run rviz, it will load this configuration.
+현재 설정을 초기 값으로 저장하기 위해서는 "File > Save Config"을 클릭하여라. 다음번에 rviz를 실행시키면 이 설정이 로드 될 것이다.
 
-You can save and load non default configurations by using "File > Save Config as ... " and "File > Open Config" respectively.
+"File > Save Config as ... ", "File > Open Config"을 이용하여 초기 설정 값이 아니어도 저장하거나 로드 할 수 있다. 
 
-You can also run rviz with a different configuration by specifying it at the command line. '''Note:''' Insert the path to the file.
+다음과 같이 명령어를 사용하여 다른 설정으로 rviz를 실행하는 것 또한 가능하다.
 
 ~~~
 rosrun rviz rviz -d /your/config/file.vcg
@@ -93,34 +91,31 @@ rosrun rviz rviz -d /your/config/file.vcg
 
 ## Logging Sensor Data with rosbag
 
-[rosbag](http://www.ros.org/wiki/rosbag) provides an easy tool for the efficient storage of topic streams during robot operation.
+[rosbag](http://www.ros.org/wiki/rosbag) 로봇이 동작 중에 토픽을 효율적으로 저장 할 수 있는 툴이다.
 
-You can see a list of ROS topics by running
+다음 명령어를 통해 현재 실행 중인 토픽의 리스트를 확인 할 수 있다.
 
 ~~~
 rostopic list
 ~~~
 
-We will record the joint states, cameras, laser and [tf](http://www.ros.org/wiki/tf) (transform data) from a robot into a file called ROS.bag
+우리는 로봇으로 부터 조인트 상태, 카메라, 레이저, [tf](http://www.ros.org/wiki/tf) (transform data)를 기록 할 것 이다. 이는 ROS.bag 파일로 기록된다.
 
 ~~~
 rosbag record -O /tmp/ROS.bag /tf /atlas/joint_states /multisense_sl/camera/left/image_raw /multisense_sl/camera/left/camera_info /multisense_sl/laser/scan
 ~~~
 
-  **For drcsim >= 4.1.0**: If you are using atlas versions >= v3 (e.g. atlas\_v3.launch), use the following rosbag command instead:
+  **For drcsim >= 4.1.0**: atlas versions >= v3 (e.g. atlas\_v3.launch)은 다음의 rosbag 명령어를 사용한다.
 
 ~~~
 rosbag record -O /tmp/ROS.bag /tf /atlas/joint_states /multisense/camera/left/image_raw /multisense/camera/left/camera_info /multisense/lidar_scan
 ~~~
 
-
-After a while, stop the rosbag recording by pressing Control + C in its terminal.
+실행 중에 터미널 창에서 Control + C를 누름으로써 rosbag 기록을 멈출 수 있다.
 
 ## Playing and Visualizing rosbags
 
-Bring down rviz and your simulation of the Atlas robot. We'll now create a launch file to play the rosbag file.
-
-To play the bag file create a launch file called "playback.launch" with the following content:
+rosbag 파일을 실행하기 위해 다음 내용의 "playback.launch"라는 이름의 launch 파일을 생성할 것이다.
 
 ~~~
 <launch>
@@ -132,13 +127,13 @@ To play the bag file create a launch file called "playback.launch" with the foll
 </launch>
 ~~~
 
-You can launch the file with the following command, providing the full absolute path to your `ROS.bag` file.
+다음의 명령어를 통해 파일을 launch 시킬 수 있고 `ROS.bag` file의 절대 경로가 필요하다.
 
 ~~~
 roslaunch playback.launch file:=/tmp/ROS.bag
 ~~~
 
-In a separate terminal run rviz and get the list of topics played by the rosbag
+다른 터미널 창에서 rviz를 실행하고 rosbag에 의해 실행되는 토픽의 리스트를 얻을 수 있다.
 
 ~~~
 rosrun rviz rviz &
@@ -147,11 +142,3 @@ rosrun rviz rviz &
 ~~~
 rostopic list
 ~~~
-
-In rviz, add the robot model, cameras, laser scan and the tf if they weren't saved in your configuration. These streams should now be visualized in rviz as if the robot were running. You should see the robot model itself move to the positions you commanded during the rosbag recording (specifically, the laser should rotate).
-
-Note: The playback will loop, but rviz needs to be told that time was reset at the end of each loop.  If you see the data stop displaying in rviz, click the "Reset" button in the "Time" bar (by default, it's in the lower right corner).  Data display should start up again.
-
-## Wrap up
-
-You should now be familiar with how to visualize ROS topics in rviz as well as how to log them to a rosbag. You should also now be familiar with how to replay rosbag files and visualize them in rviz.
