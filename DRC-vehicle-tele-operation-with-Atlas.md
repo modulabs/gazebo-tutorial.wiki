@@ -45,24 +45,26 @@ rostopic pub --once /drc_world/robot_enter_car geometry_msgs/Pose '{}'
 ```
 rostopic pub --once /drc_world/robot_enter_car geometry_msgs/Pose '{position: {y: -0.6, z: 0.01}}'
 ```
-Please note that the VRC plugin uses a fixed joint to place Atlas in the car. If you Reset Model Poses or use the Move or Translate tools on either model, while the joint is in place, the joint constraint will be violated and cause strange things to happen. You will likely have to restart the simulation.
 
-# Test perception with Atlas in the vehicle
-With Atlas placed in the vehicle, you can use the methods described in another tutorial to drive the vehicle using open-loop commands. This will allow testing of Atlas's perception systems while driving in the vehicle.
+VRC plugin은 자동차안의 아틀라스 시키기 위해 고정된 조인트를 이용합니다.
 
-Disengage the hand brake:
+# 자동차 안의 아틀라스로 perception을 테스트
+아틀라스를 자동차에 태우고, 당신은 다른 지침서에 있는 방법을 이용할수있습니다.
+자동차가 이동중에 perception systems 을 테스트 할수있습니다.
+
+브레이크를 푸세요
 ```
 rostopic pub --once /drc_vehicle_xp900/hand_brake/cmd std_msgs/Float64 '{ data : 0 }'
 ```
-Turn the steering wheel:
+조향휠 돌리기
 ```
 rostopic pub --once /drc_vehicle_xp900/hand_wheel/cmd std_msgs/Float64 '{ data : 3.14 }'
 ```
-Press the gas pedal:
+gas pedal 누르기
 ```
 rostopic pub --once /drc_vehicle_xp900/gas_pedal/cmd std_msgs/Float64 '{ data : 1 }'
 ```
-Now the DRC Vehicle should be driving with Atlas in the passenger's seat. As described a tutorial on using rviz and a tutorial on the MultiSense head, you can use rviz to view the camera or laser scan data while driving.
+이제 자동차는 승객시트안의 아틀라스와 드라이빙 해야합니다.
+rviz 를 이용한 지침서를 묘사합니다. 당신은 rviz를 이용할수 있습니다.
 
-# Use Atlas robot's foot to press gas pedal
-This section is under construction.
+# Atlas robot's foot를 이용하세요, 가스 패달을 이용하기위해
