@@ -51,7 +51,7 @@ roslaunch drcsim_gazebo qual_task_2.launch
    
     이 드라이버는 mixer로 부터 이벤트를 받는다. 그리고 ROS [sensor_msgs/Joy](http://ros.org/doc/api/sensor_msgs/html/msg/Joy.html) 메시지를 퍼블리시 한다. 이것은 mixer가 많은 축과 버튼들을 가지고 있는 큰 조이스틱 처럼 보이게 만든다.
 
-1. `atlas_teleop` 패키지에 Atlas teleop controller `atlas_teleop.py`](https://bitbucket.org/osrf/drcsim/raw/default/drcsim_tutorials/atlas_teleop/atlas_teleop.py)를 다운로드 하고 그것이 실행 될 수 있도록 파일 권한을 조정한다.
+1. `atlas_teleop` 패키지에 Atlas teleop controller [`atlas_teleop.py`](https://bitbucket.org/osrf/drcsim/raw/default/drcsim_tutorials/atlas_teleop/atlas_teleop.py)를 다운로드 하고 그것이 실행 될 수 있도록 파일 권한을 조정한다.
 
     ~~~
     wget https://bitbucket.org/osrf/drcsim/raw/default/drcsim_tutorials/atlas_teleop/atlas_teleop.py
