@@ -1,50 +1,38 @@
 # Overview
 
-This tutorial will explain how to drive simulated Atlas around as if it were a wheeled robot (i.e., without walking or balancing).
-
-## Setup
-
-We assume that you've already done the [installation step](http://gazebosim.org/tutorials/?tut=drcsim_install).
-
-If you haven't done so, add the environment setup.sh files to your .bashrc.
-
-~~~
-echo 'source /usr/share/drcsim/setup.sh' >> ~/.bashrc
-source ~/.bashrc
-~~~
+이번 장에서는 Atlas가 마치 바퀴 달린 로봇 처럼 움직이는 방법에 대해서 설명 한다.(걷거나 균형잡는 것 없이)
 
 ## Background
 
-Note that this tutorial does not use the [walking controller](http://gazebosim.org/tutorials/?tut=drcsim_walking&cat=drcsim). It simply spawns Atlas with position controllers enabled that keep it standing upright, as shown in the following image:
+이번 장에서는 [walking controller](http://gazebosim.org/tutorials/?tut=drcsim_walking&cat=drcsim)를 사용하지 않는다. 단순히 Atlas는 다음 그림 처럼 위치 제어로 서있게 유지한다.
 
-[[file:files/Gazebo_with_drc_robot.png|640px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_fakewalking/files/Gazebo_with_drc_robot.png)
 
-Note that in drcsim 4.x.x, the robot starts with a standing pose:
+drcsim 4.x.x에서 로봇은 서있는 자세로 시작한다.
 
-[[file:files/Gazebo_with_drc_robot_drcsim4.png|640px]]
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/drcsim_fakewalking/files/Gazebo_with_drc_robot_drcsim4.png)
 
-Note that all of the robot's joints, including the legs, are physically simulated and actively controlled.
+다리를 포함한 로봇의 모든 조인트 물리적으로 시뮬레이션 되고 컨트롤 된다.
 
-So the simulated robot in this tutorial can't walk, but we still want to move it around in the world.  Fortunately, the simulated robot accepts velocity commands via ROS to translate and rotate in the plane, as if it were a wheeled robot.
+이번 튜토리얼에서 시뮬레이션 되는 로봇은 걸을 수 없지만 여전히 world내에서 움직 이기를 원한다. 시뮬레이션 되는 로봇은 지면에서 이동 및 회전 할 수 있도록 ROS를 통해서 속도 지령을 받는다. 마치 바퀴 달린 로봇 처럼 움직인다.
 
 ## Moving Atlas
 
-1. Start the simulator:
+1. 시뮬레이션 시작하기
 
     ~~~
     VRC_CHEATS_ENABLED=1 roslaunch drcsim_gazebo atlas.launch
     ~~~
 
-    Note: Setting the variable `VRC_CHEATS_ENABLED=1` exposes several development aid topics including `/atlas/cmd_vel`, which are by default disabled for the VRC competition.
+    Note: 변수 `VRC_CHEATS_ENABLED=1`를 셋팅 하는 것은 `/atlas/cmd_vel`을 포함해서 몇 가지 개발 목적의 토픽을 나타낸다. 이것은 VRC 대회에서 초기값으로 사용되지 않는다.
 
-
-    The simulated robot is awaiting [ROS Twist](http://ros.org/doc/api/geometry_msgs/html/msg/Twist.html) messages, which specify 6-D velocities, on the `atlas/cmd_vel` topic.  Check that with [rostopic](http://ros.org/wiki/rostopic):
+    시뮬레이션 되는 로봇은 [ROS Twist](http://ros.org/doc/api/geometry_msgs/html/msg/Twist.html)을 기다린다. `atlas/cmd_vel` 토픽은 6자유도의 속도이다. [rostopic](http://ros.org/wiki/rostopic)을 체크 해보아라.
 
     ~~~
     rostopic info atlas/cmd_vel
     ~~~
 
-    You should see something like:
+   다음과 같은 토픽을 확인 할 수 있다.
 
     %%%
     Type: geometry_msgs/Twist
@@ -53,13 +41,13 @@ So the simulated robot in this tutorial can't walk, but we still want to move it
      * /gazebo (http://osrf-Latitude-E6420:35339/)
     %%%
 
-    You can publish ROS Twist messages from anywhere, including from the command line, using rostopic.  First, let's see what's in a Twist message, using [rosmsg](http://ros.org/wiki/rosmsg):
+    어디에서든 ROS Twist 메세지를 퍼플리시 할 수 있다. 우선 [rosmsg](http://ros.org/wiki/rosmsg)를 사용하여 Twist 메세지 에서 무엇이 있는지 확인 하자. 
 
     ~~~
     rosmsg show Twist
     ~~~
 
-    You should see:
+    다음을 확인 할 수 있다.
 
     %%%
     [geometry_msgs/Twist]:
@@ -72,51 +60,47 @@ So the simulated robot in this tutorial can't walk, but we still want to move it
       float64 y
       float64 z
     %%%
-
-    It's a 6-D velocity: 3 linear velocities (X, Y, and Z) and 3 angular velocities (rotations about X, Y, Z, also called roll, pitch, and yaw). Our robot is constrained to move in the plane, so we only care about X, Y, and yaw (rotation about Z).
-
-1. Place the robot in a *stand* position:
+   
+    이것은 6자유도 속도이다. 3개의 속도(X,Y,Z)와 3개의 각속도(Rx,Ry,Rz)이다. 로봇은 평면에서 움직임이 구속되고 오직 X,Y,Rz로만 움직인다.
+    
+1. 서있는 자세로 로봇을 위치시킨다.
 
     ~~~
     rostopic pub --once /atlas/mode std_msgs/String "pid_stand"
     ~~~
 
-1. *Pin* the robot for keeping its feet off the ground:
+2. 발이 땅에 닿지 않게 하기 위해 로봇을 고정한다.
 
     ~~~
     rostopic pub --once /atlas/mode std_msgs/String "pinned"
     ~~~
 
-1. Make the robot drive counter-clockwise in a circle:
+3. 로봇을 원에서 시계반대 방향으로 움직이게 만든다.
 
     ~~~
     rostopic pub -r 10 atlas/cmd_vel geometry_msgs/Twist '{ linear: { x: 0.5, y: 0.0, z: 0.0 }, angular: { x: 0.0, y: 0.0, z: 0.5 } }'
     ~~~
 
-<iframe src="//player.vimeo.com/video/110497452" width="500" height="370" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe> <p><a href="http://vimeo.com/110497452">Gazebo with drc robot drcsim4</a> from <a href="http://vimeo.com/osrfoundation">OSRF</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
+보내지는 매 `cmd_vel`은 연관된 수명이 있다. 속도 지령은 0.1초 동안 Atlas에 적용된다. 그 이후 로봇은 멈출 것이다. 만약 당신이 보낸 이전 'rostopic' 명령어를 보면 `-r 10` 옵션 변수가 포함되어 있다. 이것은 같은 메세지를 10hz로 퍼블리시 하게 한다. 이는 로봇이 멈추지 않도록 한다.
 
-Every `cmd_vel` sent has a lifetime associated. By default, the velocity command is applied to Atlas for 0.1 seconds. After that, the robot will stop. If you look at the previous `rostopic` command that you typed, we included a `-r 10` option argument to publish the same message at 10 Hz., to guarantee that the robot does not stop.
+속도 명령의 시간 초과 값을 설정 가능하다.
 
-It's also possible to modify the value of the velocity command timeout:
-
-1. By adding a new ROS parameter in the [`atlas.launch`](https://bitbucket.org/osrf/drcsim/raw/default/drcsim_gazebo/launch/atlas.launch) file:
+1. [`atlas.launch`](https://bitbucket.org/osrf/drcsim/raw/default/drcsim_gazebo/launch/atlas.launch) 파일에 새로운 ROS 파라미터를 추가 해라.
 
     ~~~
     <param name="/atlas/cmd_vel_timeout" type="double" value="0.2"/>
     ~~~
 
-1. By executing [`rosparam`](http://wiki.ros.org/rosparam) before launching drcsim:
+1. drcsim을 런치 하기 전에 [`rosparam`](http://wiki.ros.org/rosparam)을 실행 하여라.
 
     ~~~
     rosparam set /atlas/cmd_vel_timeout 0.2
     ~~~
 
-You can verify the commands being sent with the command:
+다음 명령어를 사용하여 전송된 명령어를 확인 할 수 있다.
 
 ~~~
 rostopic echo atlas/cmd_vel
 ~~~
 
-To stop the robot, press CTRL-C to cancel the previous command.
-
-From here, you're ready to write code that moves the robot around the world.
+로봇을 멈추게 하기 위해서 CTRL-C를 누르면 된다.
