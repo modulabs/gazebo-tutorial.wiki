@@ -41,9 +41,12 @@ roscreate-pkg drcsim_joint_commands_tutorial roscpp trajectory_msgs osrf_msgs
 ```
 # ROS Node 생성하기
 
-Note: Atlas versions 4 and 5 require different joint names. See Atlas v4 and v5 instructions
+아틀라스 4,5버전은 다른 조인트 네임을 필요로 합니다.
+아틀라스 4,5 지침서를 보세요
 
-Copy and paste the following code as file ~/ros/drcsim_joint_commands_tutorial/src/publish_joint_commands.cpp with any text editor (e.g. gedit, vi, emacs) or download it here:
+아래 코드를 ~/ros/drcsim_joint_commands_tutorial/src/publish_joint_commands.cpp 에 텍스트 툴로 복사해서 추가하세요
+아니면  여기에 다운로드해도 됩니다.
+
 ```
 /*
  * Copyright 2012 Open Source Robotics Foundation
@@ -198,8 +201,10 @@ int main(int argc, char** argv)
   return 0;
 }
 ```
-# Compiling the ROS Node
-Edit ~/ros/drcsim_joint_commands_tutorial/CMakeLists.txt so that it looks like below (or download it here):
+# the ROS Node 컴파일링하기
+
+ ~/ros/drcsim_joint_commands_tutorial/CMakeLists.txt  화일을 편집하세요. 아래와 같이.
+또는 여기에 다운로드해도 됩니다.
 ```
 cmake_minimum_required(VERSION 2.4.6)
 include($ENV{ROS_ROOT}/core/rosbuild/rosbuild.cmake)
@@ -237,19 +242,24 @@ link_directories(
 
 rosbuild_add_executable(publish_joint_commands src/publish_joint_commands.cpp)
 ```
-To compile, type below in a terminal:
+아래 터리널 밑에 타이핑해서 컴파일 하기위해서 아래 명령어 실행하세요
 ```
 roscd drcsim_joint_commands_tutorial
 make
 ```
-If you have gazebo installed in a non-standard location (such as a local install), you must set the PKG_CONFIG_PATH appropriately. For example, use the following if you have installed into ~/local:
+만일 당신이 가제보를 다른 비표준위치에 서리를 했다면, 당신은 PKG_CONFIG_PATH를 사용해야 합니다.
+예를 들면 , 당신이 ~/local에 설치를 했다면 아래 명령어를 실행하세요
 ```
 roscd drcsim_joint_commands_tutorial
 PKG_CONFIG_PATH=~/local/lib/pkgconfig make
 ```
-# The code explained
-Headers and Global Variable Declarations
-Below contains file license, various system and library dependency includes and a couple of global variables.
+
+# 코드설명입니다.
+
+헤더와 글로벌 변수 선언
+아래는 화일의 라이선스,다양한 시스템,라이브러리,글로벌 변수를 포함하고 있습니다.
+
+
 ```
 /*
  * Copyright 2012 Open Source Robotics Foundation
@@ -278,8 +288,9 @@ Below contains file license, various system and library dependency includes and 
 ros::Publisher pub_joint_commands_;
 osrf_msgs::JointCommands jointcommands;
 ```
-# ROS Topic Callback Function
-SetJointStates is a callback function for ROS topic /atlas/joint_states. When a JointState message is received, following code section copies the header time stamp from the JointState message into JointCommands message for the purpose of measuring the age of the JointCommands message. This callback then populates target joint positions with some arbitrarily chosen values for purpose of demo, and publishes them over ROS topic /atlas/joint_commands.
+# ROS Topic Callback 함수
+-------------------------
+SetJointStates는 is a callback function for ROS topic /atlas/joint_states. When a JointState message is received, following code section copies the header time stamp from the JointState message into JointCommands message for the purpose of measuring the age of the JointCommands message. This callback then populates target joint positions with some arbitrarily chosen values for purpose of demo, and publishes them over ROS topic /atlas/joint_commands.
 ```
 void SetJointStates(const sensor_msgs::JointState::ConstPtr &_js)
 {
