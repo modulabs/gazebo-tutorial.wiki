@@ -8,7 +8,7 @@ target joint positions을 로봇에게 보냅니다.
 /atlas/joint_commands subscribed by the robot plugin.
 ```
 # Setup
-시물레시션 환경을 설치하세요, 이미 되어있으면 재설치 필요없름.
+시물레시션 환경을 설치하세요, 이미 되어있으면 재설치 필요없음.
 단신이 그렇게 하지않으면, 환경 셋업화일의 소스를 이용합니다.
 터미널 창을 2개 사용합니다.
 
@@ -16,25 +16,31 @@ target joint positions을 로봇에게 보냅니다.
 ```
 source /usr/share/drcsim/setup.sh
 ```
-To save on typing, you can add this script to your .bashrc files, so it's automatically sourced every time you start a new terminal.
+
+타이핑을 저장하기 위해, 당신은 이 스크립트를 당신의 .bashrc files에 추가할수 있습니다, 그래서 그것이 자동으로 매번 당신이 터미널을 실행할때마다 적용되게 할수있습니다.
+
 ```
 echo 'source /usr/share/drcsim/setup.sh' >> ~/.bashrc
 source ~/.bashrc
 ```
-But remember to remove them from your .bashrc file when they are not needed any more.
+그러나 당신은 추가한 내용을 지우기 위해서 기억해야 합니다. 당신이 더이상 필요치 않을때를 위해서.
 
-# Create a ROS Package Workspace
-If you haven't already, create a ros directory in your home directory and add it to your $ROSPACKAGEPATH. From the command line
+# ROS Package Workspace 생성하기
+
+만일 당신이 이미 ros directory를 당신의 홈 directory에 저장하고 있다면, 당신은 이것을 당신의 ROSPACKAGEPATH에 추가를 하세요
+아래 명령으로 하면 됩니다.
+
 ```
 mkdir ~/ros
 export ROS_PACKAGE_PATH=${HOME}/ros:${ROS_PACKAGE_PATH}
 ```
-Use roscreate-pkg to create a ROS package for this tutorial, depending on roscpp, sensor_msgs and osrf_msgs:
+당신은 roscreate-pkg을 당신의 패키지를 만들기 위해 사용하시면 됩니다.
 ```
 cd ~/ros
 roscreate-pkg drcsim_joint_commands_tutorial roscpp trajectory_msgs osrf_msgs
 ```
-# Create a ROS Node
+# ROS Node 생성하기
+
 Note: Atlas versions 4 and 5 require different joint names. See Atlas v4 and v5 instructions
 
 Copy and paste the following code as file ~/ros/drcsim_joint_commands_tutorial/src/publish_joint_commands.cpp with any text editor (e.g. gedit, vi, emacs) or download it here:
