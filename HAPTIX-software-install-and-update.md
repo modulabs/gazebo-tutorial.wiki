@@ -124,10 +124,10 @@ From 0.8.0 version on, the version number in the menu located at the right top c
 In this case, the simulator version is 0.8.1
 Client SDK version
 
-###Windows
+### Windows
 윈도우에서 클라이언트 SDK 버전은 `.zip` 파일의 이름과 다운로드 한 디렉토리(그리고 `.zip` 파일이 추출 할 결과 디렉토리)의 이름이다. 예를들어 `hx_gz_sdk-0.6.0-Release-win64.zip`을 다운로드 한 경우, 클라이언트 SDK의 버전은 0.6.0 이다.
 
-###Linux
+### Linux
 리눅스에서 클라이언트 SDK 버전은 `libhaptix-comm-dev` package의 버전이다. 터미널에서 다음 명령어를 실행하면 확인할 수 있다:
 ````
 dpkg -l libhaptix-comm-dev
