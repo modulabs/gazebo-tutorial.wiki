@@ -1,6 +1,7 @@
 # Overview
 
 The HAPTIX project simulates advanced robotic prosthetic limbs to allow researchers and developers to test their control software before running on the real hardware. The HAPTIX setup is composed of a Gazebo simulator, a client library and a client controller. The Gazebo simulator runs on a Linux machine, whereas the HAPTIX client library and the client controller can run on Linux and Windows hosts. This tutorial will guide your through the installation of Gazebo and the HAPTIX client library. Check out the rest of the HAPTIX tutorials for instructions on how to create your own hand controller.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/haptix_overview.png)
 
 # Gazebo installation
 
@@ -43,6 +44,7 @@ Click on the Start button and type cmd in the Search box. Once you are in the te
 ipconfig
 
 Look for the IPv4 Address inside the Ethernet adapter Local Area Connection section.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/ipconfig.png)
 
 Click on the Start button and search for environment variables. Click on Edit the system environment variables, and then, click on the button Environment variables. Click on the New button from the User variables section to create a new environment variable with name IGN_IP. Enter the IPv4 Address mentioned above.
 
@@ -78,6 +80,7 @@ Open a terminal and run the following command:
 ifconfig
 
 Look for inet addr in the eth0 section.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/ifconfig.png)
 
 Run the following command in the terminal, replacing the IGN_IP value with the inet_addr mentioned above:
 
