@@ -113,7 +113,7 @@ HAPTIX software와 관련된 두 개의 버전 번호가 있다. 하나는 시�
 ````
 gazebo worlds/arat.world
 ````
-시뮬레이터 버전(구체적으로 말하면, handsim package 버전은) GUI 화면 좌측 하단에 위치하고 있.
+시뮬레이터 버전(구체적으로 말하면, handsim package 버전은) GUI 화면 좌측 하단에 위치하고 있다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/haptix_version.png)
 
 이 경우, 시뮬레이션 버전은 0.5.1 이다.
