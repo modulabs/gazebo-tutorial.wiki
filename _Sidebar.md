@@ -91,6 +91,19 @@
   * [[Running BDI controller demo]]
   * [[Using the RobotiQ 3 Finger Adaptive Robot Gripper]]
   * [[BDI Atlas Robot Interface 3.0.0 Stand In Example]]
+* HAPTIX
+  * [[HAPTIX software install and update]]
+  * [[HAPTIX C API]]
+  * [[HAPTIX Matlab and Octave API]]
+  * [[HAPTIX Simulation World API]]
+  * [[HAPTIX Teleoperation]]
+  * [[HAPTIX environment setup]]
+  * [[HAPTIX Optitrack Control]]
+  * [[HAPTIX Tactor Glove]]
+  * [[HAPTIX Simulation World API with Custom World Example]]
+  * [[HAPTIX logging]]
+  * [[HAPTIX DEKA Luke hand installation]]
+  * [[HAPTIX Simulation Scoring Plugin Example]]
 
 <!--Add Horizon Line-->
 
