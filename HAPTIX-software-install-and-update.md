@@ -20,7 +20,7 @@ gazebo worlds/arat_left.world
 
 Once you are done testing, please close Gazebo.
 
-* HAPTIX Client library SDK
+# HAPTIX Client library SDK
 
 The HAPTIX client library SDK is a stack of libraries that enables communication between your control software and the simulated hand in Gazebo. The main library is called haptix-comm. haptix-comm exposes the API that will allow your software to request information about the hand (number of joints, motors, number of sensors, etc.), as well as send new joint commands and receive the hand state.
 Installing on Windows
@@ -86,44 +86,44 @@ echo "export IGN_IP=172.23.2.37" >> ~/.bashrc
 Now, we want to add our Linux machines (Gazebo/Octave) to the partition created in the previous section (in this example we called it gazebo1).
 
 Run the following command in the terminal:
-
+```
 echo "export IGN_PARTITION=gazebo1" >> ~/.bashrc
-
+````
 Repeat this process on any Linux machine that you plan to use with this Gazebo instance.
-Software Update
 
-There are two ways the HAPTIX software may be updated:
+## Software Update
+HAPTIX software 업데이트 방법은 두 가지가 있다:
 
-    Command-line
-        Open a terminal
+* terminal 명령을 사용
+  1. Open a terminal
+  2. Run the following commands
+````
+sudo apt-get update
+sudo apt-get upgrade
+````
+* 데스크탑 아이콘을 사용.
+  1. **Note**: This requires the `haptixUpdate` desktop icon. For more information, see [here]().
+  2. Double click the `haptixUpate` icon on the desktop.
 
-        Run the following commands
+## Version numbers
+HAPTIX software와 관련된 두 개의 버전 번호가 있다. 하나는 시뮬레이션 버전이고, 다른 하나는 클라이언트 SDK 버전이다.
 
-         sudo apt-get update
-         sudo apt-get upgrade
-
-    Using the desktop icon.
-        Note: This requires the haptixUpdate desktop icon. For more information, see here.
-        Double click the haptixUpate icon on the desktop.
-
-Version numbers
-
-There are two version numbers relevant to the HAPTIX software. One is the version of the simulator; the other is the version of the client SDK.
-Simulator version
-
-To check the simulator version: Run Gazebo by either double-clicking the haptixStart desktop icon, or running the following command in a terminal.
-
+### Simulator version
+시뮬레이션 버전을 확인하기 위하여: `haptixStart` 데스크탑 아이콘을 더블클릭하여 가제보를 실행시키고 터미널창에 아래와 같이 명령어를 입력하여 실행한다.
+````
 gazebo worlds/arat.world
+````
+시뮬레이터 버전(구체적으로 말하면, handsim package 버전은) GUI 화면 좌측 하단에 위치하고 있.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/haptix_version.png)
 
-The simulator version (more specifically, the version of the handsim package) is located at the bottom left of the on-screen GUI.
+이 경우, 시뮬레이션 버전은 0.5.1 이다.
 
-In this case, the simulator version is 0.5.1.
+0.8.0 버전부터 버전 번호는 톱니 바퀴 아이콘을 누른 후 핸드 GUI의 오른쪽 상단 모서리에 있는 메뉴에 위치하고 있다:
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/haptix_version2.png)
 
-From 0.8.0 version on, the version number in the menu located at the right top corner of the hand GUI, after pressed the gear icon:
+이 경우, 시뮬레이션 버전은 0.8.1 이다.
 
-In this case, the simulator version is 0.8.1
-Client SDK version
-
+## Client SDK version
 ### Windows
 윈도우에서 클라이언트 SDK 버전은 `.zip` 파일의 이름과 다운로드 한 디렉토리(그리고 `.zip` 파일이 추출 할 결과 디렉토리)의 이름이다. 예를들어 `hx_gz_sdk-0.6.0-Release-win64.zip`을 다운로드 한 경우, 클라이언트 SDK의 버전은 0.6.0 이다.
 
