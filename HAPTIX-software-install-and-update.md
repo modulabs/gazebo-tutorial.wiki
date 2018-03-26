@@ -133,46 +133,45 @@ On Linux, the client SDK version is the version of the libhaptix-comm-dev packag
 dpkg -l libhaptix-comm-dev
 
 You should see output similar to:
-
+````
 Desired=Unknown/Install/Remove/Purge/Hold
 | Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
 |/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
 ||/ Name                    Version          Architecture     Description
 +++-=======================-================-================-====================================================
 ii  libhaptix-comm-dev:amd6 0.6.0-1~trusty   amd64            Haptix project communication library - Development f
+````
+이 경우, 클라이언트 SDK 버전은 0.6.0 이다.
 
-In this case, the client SDK version is 0.6.0.
-Version compatiblity
-
-To ensure correct behavior between the Gazebo simulator and the client library SDK, you should check that you are using compatible versions of the two packages. The following table summarizes compatible combinations:
-
+## **Version compatiblity**
+가제보 시뮬레이터와 클라이언트 라이브러리 SDK 간에 올바른 동작을 보장하려면 두 패키지의 호환버전을 사용하는지 확인해야한다. 다음 표는 호환되는 조합을 요약한 것이다:
 Simulator Version : Client SDK Version
+* 0.11.x : 0.8.y
+* 0.10.x : 0.8.y
+* 0.9.x : 0.8.y
+* 0.8.x : 0.7.y
+* 0.7.x : 0.6.y
+* 0.6.x : 0.5.y
 
-    0.11.x : 0.8.y
-    0.10.x : 0.8.y
-    0.9.x : 0.8.y
-    0.8.x : 0.7.y
-    0.7.x : 0.6.y
-    0.6.x : 0.5.y
+# HAPTIX CANbus driver
+HAPTIX CANbus driver는 HAPTIX client library SDK를 사용하여 실제로 DEKA Luke hand를 조정하기 위해 필요하다. 설치 과정에서 DEKA webtransfer system에 접근이 필요하며, 접근권한이 없다면 'haptix@osrfoundation.org'에 도움을 요청해라.
 
-HAPTIX CANbus driver
+또한 CANbus adapter가 필요하다. 여기에서는 PEAK-System Technik 사에서 만든 [PCAN-USB Adapter](http://www.phytools.com/PCAN_USB_Adapter_p/ipeh-002021.htm)을 추천한다.
 
-The HAPTIX CANbus driver is needed to control the real DEKA Luke hand using the HAPTIX client library SDK. The installation process requires access to the DEKA webtransfer system. If you believe you should have received access but do not, please contact haptix@osrfoundation.org for help.
+**Installing on Windows**
+1. DEKA webtransfer system에서 압축파일 `haptix-canbus-osrf.zip`을 다운로드 한다. 
+2. 원하는 디렉토리에서 압축을 풀고 실행파일 `haptix.exe`을 실행하면 HAPTIX protocol을 통해 통신할 수 있다.
 
-A CANbus adapter is also required. We recommend the PCAN-USB Adapter made by PEAK-System Technik.
-Installing on Windows
-
-    Download the zipped file haptix-canbus-osrf.zip from the DEKA webtransfer system.
-
-    Unzip it in your preferred directory and you will find the haptix.exe file which will enable the communication with the hand via the HAPTIX protocol when executed.
-
-Installing on Linux
-
-1. Install the CANbus dependencies.
-````sudo apt-get update````
-````sudo apt-get install libpcan-dev libpcanbasic-dev````
-2. Download the package haptix-luke-proprietary_0.0.1-1~trusty_amd64.deb from the DEKA webtransfer system.
-3. Install the HAPTIX CANbus driver.
-````sudo dpkg -i ~/Downloads/haptix-luke-proprietary_0.0.1-1~trusty_amd64.deb````
+**Installing on Linux**
+1. CANbus dependencies 설치
+````
+sudo apt-get update
+sudo apt-get install libpcan-dev libpcanbasic-dev
+````
+2. DEKA webtransfer system에서 패키지 `haptix-luke-proprietary_0.0.1-1~trusty_amd64.deb`를 다운로드 한다. 
+3. HAPTIX CANbus driver 설치
+````
+sudo dpkg -i ~/Downloads/haptix-luke-proprietary_0.0.1-1~trusty_amd64.deb
+````
     
 
