@@ -1,8 +1,8 @@
-* Overview
+# Overview
 
 The HAPTIX project simulates advanced robotic prosthetic limbs to allow researchers and developers to test their control software before running on the real hardware. The HAPTIX setup is composed of a Gazebo simulator, a client library and a client controller. The Gazebo simulator runs on a Linux machine, whereas the HAPTIX client library and the client controller can run on Linux and Windows hosts. This tutorial will guide your through the installation of Gazebo and the HAPTIX client library. Check out the rest of the HAPTIX tutorials for instructions on how to create your own hand controller.
 
-* Gazebo installation
+# Gazebo installation
 
 Note: This section is only required if you do not yet have a Linux server running Gazebo with the HAPTIX packages.
 
@@ -123,16 +123,16 @@ From 0.8.0 version on, the version number in the menu located at the right top c
 
 In this case, the simulator version is 0.8.1
 Client SDK version
-Windows
 
-On Windows, the client SDK version is in the name of the .zip file and the directory that you downloaded (and the resulting directory that the .zip file extracts to). E.g., if you downloaded hx_gz_sdk-0.6.0-Release-win64.zip, then you have version 0.6.0 of the client SDK.
-Linux
+###Windows
+윈도우에서 클라이언트 SDK 버전은 `.zip` 파일의 이름과 다운로드 한 디렉토리(그리고 `.zip` 파일이 추출 할 결과 디렉토리)의 이름이다. 예를들어 `hx_gz_sdk-0.6.0-Release-win64.zip`을 다운로드 한 경우, 클라이언트 SDK의 버전은 0.6.0 이다.
 
-On Linux, the client SDK version is the version of the libhaptix-comm-dev package that is installed. You can check it by running the following command in a terminal:
-
+###Linux
+리눅스에서 클라이언트 SDK 버전은 `libhaptix-comm-dev` package의 버전이다. 터미널에서 다음 명령어를 실행하면 확인할 수 있다:
+````
 dpkg -l libhaptix-comm-dev
-
-You should see output similar to:
+````
+아래와 같은 결과를 볼 수 있다:
 ````
 Desired=Unknown/Install/Remove/Purge/Hold
 | Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
