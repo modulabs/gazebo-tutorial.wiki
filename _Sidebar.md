@@ -105,6 +105,14 @@
   * [[HAPTIX DEKA Luke hand installation]]
   * [[HAPTIX Simulation Scoring Plugin Example]]
 
+* MoveIt!
+  * [[MoveIt! installations]]
+  * [[MoveIt! examples]]
+
+* Rviz & ROSBAG
+  * [[Rviz]]
+  * [[ROSBAG]]
+
 <!--Add Horizon Line-->
 
 *** 
