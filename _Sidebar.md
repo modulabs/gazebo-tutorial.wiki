@@ -109,8 +109,9 @@
   * [[MoveIt! installations]]
   * [[MoveIt! examples]]
 
-* Rviz & ROSBAG
+* Rviz & rqt & ROSBAG
   * [[Rviz]]
+  * [[rqt]]
   * [[ROSBAG]]
 
 <!--Add Horizon Line-->
