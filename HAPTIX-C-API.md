@@ -187,11 +187,35 @@ int main(int argc, char **argv)
 }
 ```
 HAPTIX C API는 5 개의 C 함수 호출로 구성된다: `hx_connect()`, `hx_robot_info()`, `hx_update()`, `hx_read_sensors()`  `hx_close()`. `hx_connect()`와 `hx_close()`는 Gazebo 시뮬레이터에서는 선택 사항이지만 MuJoCo와의 호환성을 위해 포함 있습니다.
+
 `hx_robot_info()`는 주어진 장치(Gazebo에서 시뮬레이션 된 손)로부터 정보를 요청한다. 이 호출은 응답이 수신 될 때까지 차단(block)된다.
+
 `hx_robot_info()`에 대한 매개 변수는 요청 된 장치에 대한 모터, 조인트, 접촉 센서, IMU 및 조인트 제한 수를 포함하는 `hxRobotInfo` 구조체이다. 또한 장치 업데이트 주기인 업데이트 속도도 포함됩니다. 응답이 유효한다면 반환 값은 `hxOK`이다.
+
 이 예제에는 디버깅 목적으로 수신 된 모든 필드를 인쇄하는 도움 함수 `printRobotInfo()`가 포함되어 있습니다.
-일단 로봇 정보를 확인하면 손을 제어하기위한 명령을 보낼 수 있다. hx_update()` 함수는 새로운 명령을 보내고 현재 손의 상태를 받는 역할이다.
+
+일단 로봇 정보를 확인하면 손을 제어하기위한 명령을 보낼 수 있다. `hx_update()` 함수는 새로운 명령을 보내고 현재 손의 상태를 받는 역할을 한다.
+
 먼저, 각 관절의 위치, 속도 및 이득을 포함하는 `hxCommand` 구조체를 채울 필요가 있다. `hxCommand` 구조체에 대한 자세한 내용은 [haptix-comm API](https://s3.amazonaws.com/osrf-distributions/haptix/api/0.2.2/haptix_8h.html)에서 확인할 수 있다. 이 예제의 경우, sin 함수에 따라 모든 관절의 위치를 바꾸고 있다.
+
 `hx_update()`의 첫 번째 매개 변수인 `cmd`는 이미 입력되어있는 장치로 보내려는 명령이다. 두 번째 출력 명령 `sensor`는 함수에 전달된다; 이것은 명령이 적용된 후 손의 상태를 포함하고 있다.
+
 디버깅 목적으로 모든 상태 정보를 보여주는 도움 함수 `printState()`가 있다. `hx_robot_info()`와 마찬가지로, `hx_update()` 함수는 명령이 성공적으로 보내지고 상태가 수신되면 `hxOK`를 반환한다.
 
+## Troubleshooting
+### 윈도우 클라이언트에서 리눅스 가제보 서버로 연결할 수 없을때 
+일반적으로 Visual Studio에서 시작한 명령 줄에서 오류 메시지 `hx_robot_info() Service call timed out`가 출력된다. 이것은 Gazebo Linux 서버와의 통신이 실패했음을 의미한다.
+
+*첫 번째 확인사항:** 두 시스템이 동일한 네트워크에 있고 서로 도달 할 수 있는가? 단순히 양쪽(windows command과 Linux shell)에서 ping 명령을 사용하면, 연결을 확인할 수 있다. 작동하지 않는 경우 네트워크 구성에 문제가 있는 것이다. 둘 다 동일한 네트워크에 연결되어 있는지 확인하여라.
+
+**두 번째 확인:** 통신 레이어가 올바른 네트워크 인터페이스를 사용하고 있는가? Gazebo Linux 서버와 Windows에서 `IGN_IP`를 올바르게 설정했는지 다시 확인하여라. windows command에서 `echo % IGN_IP %`에서 확인할 수 있습니다. 완전히 확실하게 하려면, 사용자 세션에서 로그 아웃 한 다음 다시 로그인하고 Visual Studio를 연다.
+
+**세 번째 확인사항:** Windows 방화벽이 통신에 영향을 주는가? Windows 제어판에서이 기능을 비활성화 할 수 있다 (Windows 방화벽에 다른 프로필이 있음을 기억하고, 모두 비활성화해야 함). Visual Studio를 다시 시작한다.
+
+**네 번째 확인:** 라우터가 통신을 끊고 있는가? 몇 가지 해결책: 라우터에 로그인하고 모든 종류의 방화벽을 비활성화한다. 그렇게 할 수 없다면 이더넷 케이블을 사용하여 두 시스템을 직접 연결하십시오. 동일한 서브넷(192.168.X.Y/255.255.255.0 및 192.168.X.Y+1/255.255.255.0)을 수동으로 셋팅해야 한다.
+
+### 'Error setting socket option'
+아마도 `IGN_IP` 변수에서 IP 주소를 잘못 입력했을 것이다. 
+
+### The handsim simulator displays: 'NodeShared: no route to host'
+이 에러는 리눅스 시뮬레이터에서 윈도우 시스템으로 다시 연결되지 않는다는 것을 의미한다. 윈도우 방화벽 때문일 수 있다.
