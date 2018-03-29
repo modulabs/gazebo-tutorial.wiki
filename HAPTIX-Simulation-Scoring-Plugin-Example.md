@@ -1,5 +1,5 @@
 # Overview
-이 튜토리얼은 Valero-Cuevas 등이 2003년 작성한 ["The strength-dexterity test as a measure of dynamic pinch performance"]("The strength-dexterity test as a measure of dynamic pinch performance")라는 제목의 논문에서 영감을 얻은 시뮬레이션 기반 손재주 테스트를 위해 만들어진 새로운 사용자 handsim world를 실습한다. 
+이 튜토리얼은 Valero-Cuevas 등이 2003년 작성한 ["The strength-dexterity test as a measure of dynamic pinch performance"](http://www.asbweb.org/conferences/2001/pdf/012.pdf)라는 제목의 논문에서 영감을 얻은 시뮬레이션 기반 손재주 테스트를 위해 만들어진 새로운 사용자 handsim world를 실습한다. 
 
 이 튜토리얼에서는 [HAPTIX handsim 설치 단계](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-software-install-and-update)를 이미 완료했다고 가정하며, [시뮬레이션 world API 튜토리얼](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-Simulation-World-API)을 완료하는 것이 좋다.
 
