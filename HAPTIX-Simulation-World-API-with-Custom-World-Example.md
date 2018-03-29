@@ -629,5 +629,4 @@ path('[replace with path to your custom_world.m]', path)
 [Haptix C API 튜토리얼에서 시뮬레이션 섹션](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-C-API)에 나와있는 Haptix C API 코드처럼 `custom_world.c`로부터 컴파일된 바이너리를 실행한다.
 
 ## Example Video
-https://youtu.be/bWaWNZu-0n4
-[![IMAGE ALT TEXT HERE](https://youtu.be/bWaWNZu-0n4)](https://youtu.be/bWaWNZu-0n4)
+[![IMAGE ALT TEXT HERE](https://youtu.be/bWaWNZu-0n4/0.jpg)](https://youtu.be/bWaWNZu-0n4)
