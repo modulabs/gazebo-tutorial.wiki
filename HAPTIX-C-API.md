@@ -66,4 +66,4 @@ cd ~/haptix_controller/build
 # Controller visualization
 컨트롤러가 실행되는 동안 가제보에서 손이 부드러운 경로(smooth trajectory)를 따라가는 것을 볼 수 있다.
 
-[![IMAGE ALT TEXT HERE](https://i.vimeocdn.com/video/492804229.jpg?mw=500&mh=313)](https://player.vimeo.com/video/108959804)
+[![IMAGE ALT TEXT HERE](https://i.vimeocdn.com/video/492804229.jpg?mw=500&mh=313)](https://13-lvl3-pdl.vimeocdn.com/01/1791/4/108959804/297348411.mp4?expires=1522295482&token=04559f940fa8d118a4242)
