@@ -42,19 +42,59 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 
 ## The code explained
 ### `hxs_sim_info`
+현재 카메라 변형과 시뮬레이션에서 모든 모델 목록을 포함하는 시뮬레이션 정보를 검색한다. 이 API 호출은 시뮬레이션의 모든 모델을 반복접하기에 좋은 시작점이다.
+```
+info = hxs_sim_info();
+```
+이 예제에서는 결과 정보 구조체를 사용하여 world의 모든 모델을 반복접근하여 모든 모델, 링크 및 조인트의 이름을 표시한다. 이 루프에서는 위치, 속도 및 내/외부 힘/ 토크와 같은 현재 동적 상태에 대한 링크와 접합을 요청 할 수도 있다.
 
 ### `hxs_camera_transform` and `hxs_set_camera_transform`
+시뮬레이션 카메라 각도의 위치와 방향을 설정한다.
+```matlab
+% Get the user camera pose
+tx = hxs_camera_transform();
+% Move and rotate the user camera pose
+new_tx = tx;
+new_tx.pos(3) = new_tx.pos(3) + 1;
+% assign equvalent of Euler angles rpy(0, 0, M_PI)
+new_tx.orient = [0 1 0 0]';
+hxs_set_camera_transform(new_tx);
+```
+여기에서는 현재 카매라의 이동과 회전에 대한  변환식을 구조체 `tx`에 저장하고, 카메라가 이동하는 것을 볼 수 있다.
 
 ### `hxs_model_color` and `hxs_set_model_color`
+오브젝트의 색상을 4-tuple (빨강, 녹색, 파랑, 알파)로 가져오고 설정한. 여기서 알파는 오브젝트의 투명도를 나타낸다.알파 값이 0 인 객체는 완전히 투명(보이지 않음)인 반면, 알파 값이 1이면 객체가 완전히 불투명(솔리드)을 의미한다.
+```matlab
+% Change the table color.
+hxs_set_model_color('table', [1;0;0;1])
+pause(1);
+% Row vectors work, too
+hxs_set_model_color('table', [0,1,0,1])
+pause(1);
+hxs_set_model_color('table', [0;0;1;1])
+% Get the color
+color = hxs_model_color('table');
+```
+여기에서는 테이블의 색을 빨간색에서 초록색으로, 그리고 파란색으로 설정하였다.
+
 
 ### `hxs_contacts`
+한 모델이 다른 모델과 접촉하는 지점을 가져온다.
+```matlab
+% Get contact information for the cube after it collides with the table
+% Applying a force here induces a collision
+hxs_apply_force('wood_cube_5cm', 'link', [0, 0, -1], 0.1);
+pause(0.05);
+contacts = hxs_contacts('wood_cube_5cm');
+```
+이 예제에서는 접촉 구조체를 검색하고 그것을 가로지르는 나무 큐브에 대한 각 접점을 출력한다. 큐브의 "뚜껑"링크와 접촉하는 입방체의 각 모서리에 하나씩, 4의 접점을 볼 수 있다.
 
 ### `hxs_linear_velocity` and `hxs_set_linear_velocity`
 모델의 선속도를 가져오고 설정한다. 선속도는 초당 미터 단위로 모델 속도의 (x,y,z)성분을 나타내는 3-vector 이다.
 ```matlab
 vel = hxs_linear_velocity('wood_cube_5cm');
 ```
-이런 방식으로 획득한 속도는 모델의 canonical link의 속도로 표현된다. 나무 큐브와 같은 단일 링크 개체의 경우 전체 모델의 속도이다. 그러나 로봇 팔의 경우에는 팔뚝 링크(forearm link)의 속도이며 SDF의 표준 링크로 설정된다.
+이런 방식으로 검색한 속도는 모델의 canonical link의 속도로 표현된다. 나무 큐브와 같은 단일 링크 개체의 경우 전체 모델의 속도이다. 그러나 로봇 팔의 경우에는 팔뚝 링크(forearm link)의 속도이며 SDF의 표준 링크로 설정된다.
 ```matlab
 % Move by setting linear velocity
 hxs_set_linear_velocity('wood_cube_5cm', [-0.5; 0; 0]);
