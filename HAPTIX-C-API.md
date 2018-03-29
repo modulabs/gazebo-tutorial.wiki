@@ -46,3 +46,21 @@ cd build
 cmake ..
 make
 ```
+# Running the simulation with your controller
+리눅스 컴퓨터에서는 `haptixStart` 데스크탑 아이콘을 더블클릭하여 시뮬레이션을 시작한다.
+
+## Windows
+Visual Studio를 사용하여 소스코드를 실행할 준비가 되었다면 `DEBUG`-> `Start Without Debugging...` 클릭한다. (또는 Ctrl+F5를 누른다)
+**Note:** 만약에 윈도우 방화벽이 활성화되어 있으면 최근에 컴파일 된 응용 프로그램을 실행할 수 있는 권한을 묻는 "Windows 보안 경고, Windows 방화벽에서이 프로그램의 일부 기능을 차단했습니다."라는 창이 뜰것이다. 이때 기본 옵션("집 또는 직장 네트워크와 같은 사설망")을 그대로 두고 "액세스 허용"을 클릭 한다. 
+
+## Linux
+1. 컨트롤러 코드를 실행할 리눅스 컴퓨터에서 터미널창을 열고 실행할 컨느롤러의 위치에 있는 `/build`디렉토리로 이동한다.
+```
+cd ~/haptix_controller/build
+```
+2. 컨트롤러를 실행한다.
+```
+./hx_controller
+```
+
+# Controller visualization
