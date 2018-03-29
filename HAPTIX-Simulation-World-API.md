@@ -64,6 +64,26 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 ### `hxs_add_model` and `hxs_remove_model`
 
 ### `hxs_set_model_joint_state`
+```matlab
+% Set the state of a wrist joint.  Note that, because there's a controller
+% acting on the wrist, this change will only be transient; the controller will
+% restore the wrist back to the current target position.
+hxs_set_model_joint_state(hand, hand_joint, 0.5, 0.0);
+pause(1);
+
+% Set the position of the arm. Note that if the motion tracking device is
+% active and unpaused, this change will be transient.
+arm_tx = struct('pos', [1.0, 0, 1.5], 'orient', [1, 0, 0, 0]);
+hxs_set_model_transform(hand, arm_tx)
+
+% Move the camera
+hxs_set_camera_transform(new_tx);
+pause(1);
+% Reset the world, which will move the camera back
+hxs_reset(1);
+pause(1);
+```
+이 예제에서는 로봇 팔의 손목 관절 상태를 설정한다. 팔의 모터가 관절을 actively controlling하기 때문에 관절은 원래 위치로 되돌아간다. 손목 관절을 바르게 설정하려면, `hx_update`를 사용한다 (다른 [튜토리얼](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-Matlab-and-Octave-API)에서 설명함).
 
 ### `hxs_reset`
 world를 다시 설정한다. 인수를 "0"으로 설정하여 재설정하면 로봇 팔과 viewpoint는 재설정되지 않는다. reset에 0이 아닌 인수가 전달되면 전 세계의 모든 항목이 원래 위치로 재설정된다.
