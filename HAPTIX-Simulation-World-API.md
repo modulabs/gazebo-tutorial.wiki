@@ -54,9 +54,26 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 ### `hxs_angular_velocity` and `hxs_set_angular_velocity`
 
 ### `hxs_apply_force`, `hxs_apply_torque`, and `hxs_apply_wrench`
+`hxs_apply_X` 함수는 모델, 링크, 벡터 또는 적용되는 힘, 토크, 렌치 등을 나타내는 구조체, 그리고 힘이 적용되는 지속 시간을 사용합니다.
+지속 시간이 "0"이면 힘, 토크 또는 렌치의 지속 시간이 길어진다.
+```matlab
+hxs_apply_force('wood_cube_5cm', 'link', [-1.0; 0; 0], 0.2);
+```
+이 함수는 목재 큐브 모델에서 X의 음의 방향으로 1 Newton의 힘을 0.2 초 동안 적용하는 것이다.
+```matlab
+hxs_apply_torque('wood_cube_5cm', 'link', [0; 0; 0.1], 0.1)
+
+```
+이 함수는 목재 큐브 모델에서 0.1 초 동안 Z 축에 대해 0.1 Newton-meter의 토크를 적용하는 것이다.
+```matlab
+% Apply force and torque at the same time.
+wrench = struct('force', [0; 0; 1], 'torque', [0; 0; 0.1]);
+hxs_apply_wrench('wood_cube_5cm', 'link', wrench, 0.1);
+```
+이 함수는 힘과 토크가 동시에 있는 렌치를 적용하는 것이다. 렌치는 Z 축 방향으로 1 Newton의 힘 성분과 Z 축에 대해 0.1 Newton-meter의 토크 성분을 가진다.
 
 ### `hxs_model_gravity_mode` and `hxs_set_model_gravity_mode`
-모델의 중력 모드를 가져오고 설정한다. 중력 모드가 1이면 모델에 중력이 발생한다(기본적으로, 음의 Z 방향에서 9.81 meters/second^2). 만약 중력 모드가 0이면 모델에 중력이 발생하지 않으며, 외력에 의해 방해받지 않는 한 공기중에 떠있게된다.
+모델의 중력 모드를 가져오고 설정한다. 중력 모드가 1이면 모델에 중력이 발생한다(기본적으로, Z의 음의 방향에서 9.81 meters/second^2). 만약 중력 모드가 0이면 모델에 중력이 발생하지 않으며, 외력에 의해 방해받지 않는 한 공기중에 떠있게된다.
 ```matlab
 % Check gravity mode on wooden cube
 gravity_mode = hxs_model_gravity_mode('wood_cube_5cm');
