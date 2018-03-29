@@ -62,8 +62,41 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 ### `hxs_model_collide_mode` and `hxs_set_model_collide_mode`
 
 ### `hxs_add_model` and `hxs_remove_model`
+`hxs_add_model`은 완전한 SDF 설명을 기반으로 scene에 새 모델을 추가한다. 모델의 새 이름과 초기 위치 및 방향을 지정할 수도 있다.
+
+SDF에서 모델을 작성하는 방법을 알아 보려면 [Gazebo 모델 작성 자습서](http://gazebosim.org/tutorials?cat=build_robot)를 참조하거나 [모델 편집기](http://gazebosim.org/tutorials?cat=model_editor_top) 사용 방법을 참고하라.
+
+`hxs_remove_model`은 world에서 일치하는 이름을 가진 모델을 제거한다. hxs_remove_model`은 존재하지 않는 모델을 제거하려고 시도하면 오류를 반환한다.
+
+```matlab
+% Define a new model.  Here, we're taking the cricket_ball model from:
+%  https://bitbucket.org/osrf/gazebo_models/src/default/cricket_ball/model.sdf
+% and tweaking it slightly (just changing the color from Red to Green).
+sdf = '<sdf version="1.5"> <model name="cricket_ball"> <link name="link"> <pose>0 0 0.0375 0 0 0</pose> <inertial> <mass>0.1467</mass> <inertia> <ixx>8.251875e-05</ixx> <ixy>0</ixy> <ixz>0</ixz> <iyy>8.251875e-05</iyy> <iyz>0</iyz> <izz>8.251875e-05</izz> </inertia> </inertial> <collision name="collision"> <geometry> <sphere> <radius>0.0375</radius> </sphere> </geometry> </collision> <visual name="visual"> <geometry> <sphere> <radius>0.0375</radius> </sphere> </geometry> <material> <script> <uri>file://media/materials/scripts/gazebo.material</uri> <name>Gazebo/Green</name> </script> </material> </visual> </link> </model> </sdf>';
+% Add the new model to the world, at the world origin, 5m off the ground, with
+% gravity enabled.  Then it will drop onto the table.
+hxs_add_model(sdf, 'green_cricket_ball', [0; 0; 5], [0; 0; 0], 1);
+pause(2);
+% Define and add a constraint
+constraint_sdf = '<sdf version="1.5"><joint name="test_constraint" type="revolute"><parent>table::link</parent><child>wood_cube_5cm::link</child><axis><xyz>0 1 0</xyz></axis></joint></sdf>';
+% Enable when there's an implementation of hxs_add_constraint in Gazebo.
+hxs_add_constraint(constraint_sdf, 'wood_cube_5cm');
+pause(2);
+% Roll the ball to the right
+hxs_apply_torque('green_cricket_ball', 'link', [0; 0.05; 0], 0.1)
+pause(2);
+% Remove constraint
+% Enable when there's an implementation of hxs_remove_constraint in Gazebo.
+hxs_remove_constraint('test_constraint', 'wood_cube_5cm'); 
+pause(2);
+% Remove the model
+hxs_remove_model('green_cricket_ball');
+```
+이 예제에서는 하드 코드 된 SDF 문자열을 사용하고 새로운 `green_cricket_ball` 모델을 만든다. 모델은 위치 (0, 0, 5)에 있는 전역 좌표계 프레임에 나타나며, 이는 나무 케이스 위로 떨어지는 것을 의미한다. 우리는 모델이 외부 교란에 반응한다는 것을 보여주기 위해 토크를 적용한 다음 이를 world에서 제거한다.
 
 ### `hxs_set_model_joint_state`
+하나 이상의 관절이있는 모델의 경우, 이 함수는 모델, 관절 중 하나의 이름, 두 개의 스칼라 값을 사용한다. 그런 다음 스칼라 입력을 기반으로 모델에서 지정된 조인트의 위치와 속도를 설정한다.
+
 ```matlab
 % Set the state of a wrist joint.  Note that, because there's a controller
 % acting on the wrist, this change will only be transient; the controller will
