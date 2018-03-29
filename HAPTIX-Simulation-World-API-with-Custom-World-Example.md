@@ -602,7 +602,7 @@ int main(int argc, char **argv)
 
   return 0;
 }
-``
+```
 [Haptix C API 튜토리얼](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-C-API)의 컴파일 섹션에 나온 Haptix C API 코드와 마찬가지로 `custom_world.c`를 작성한다.
 
 ## Get the code:
