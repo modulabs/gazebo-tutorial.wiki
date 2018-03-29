@@ -41,3 +41,36 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 각 예제 API 호출을 통해 스크립트가 실행될 때 Gazebo 창을 보아라.
 
 ## The code explained
+### `hxs_sim_info`
+
+### `hxs_camera_transform` and `hxs_set_camera_transform`
+
+### `hxs_model_color` and `hxs_set_model_color`
+
+### `hxs_contacts`
+
+### `hxs_linear_velocity` and `hxs_set_linear_velocity`
+
+### `hxs_angular_velocity` and `hxs_set_angular_velocity`
+
+### `hxs_apply_force`, `hxs_apply_torque`, and `hxs_apply_wrench`
+
+### `hxs_model_gravity_mode` and `hxs_set_model_gravity_mode`
+
+### `hxs_model_transform` and `hxs_set_model_transform`
+
+### `hxs_model_collide_mode` and `hxs_set_model_collide_mode`
+
+### `hxs_add_model` and `hxs_remove_model`
+
+### `hxs_set_model_joint_state`
+
+### `hxs_reset`
+world를 다시 설정한다. 인수를 "0"으로 설정하여 재설정하면 로봇 팔과 viewpoint는 재설정되지 않는다. reset에 0이 아닌 인수가 전달되면 전 세계의 모든 항목이 원래 위치로 재설정된다.
+```matlab
+% Move the camera
+hxs_set_camera_transform(new_tx);
+pause(1);
+% Reset the world, which will move the camera back
+hxs_reset(1);
+```
