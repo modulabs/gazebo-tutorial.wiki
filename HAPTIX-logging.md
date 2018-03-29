@@ -1,6 +1,6 @@
 # Overview
 이 튜토리얼은 시뮬레이션 을 저장하고 추후 가공할 수 있도록 가제보 로깅 방법에 대하여 설명한다. 
-[설치 과정](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-software-install-and-update)과 HAPTIX API 이미 완료하였다고 가정한다. 
+[설치 과정](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-software-install-and-update)과 HAPTIX API를 이미 완료하였다고 가정한다. 
 
 # A Gazebo log file
 가제보 로그 파일은 상태 로그의 집합체이다. 상태 로그는 가제보로부터 world 상태 정보를 기록한다. 상태는 위치, 속도, 가속도, 그리고 모든 모델의 모든 링크에 적용되는 힘이다. 가제보는 단지 시간 변화에 따른 모델의 상태를 기록한다. 로그파일은 도입부(header)와 최초의 world 설명, 그리고 시간에 따른 상태 정보로 이루어져 있다.
