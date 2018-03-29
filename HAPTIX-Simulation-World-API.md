@@ -50,8 +50,29 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 ### `hxs_contacts`
 
 ### `hxs_linear_velocity` and `hxs_set_linear_velocity`
+모델의 선속도를 가져오고 설정한다. 선속도는 초당 미터 단위로 모델 속도의 (x,y,z)성분을 나타내는 3-vector 이다.
+```matlab
+vel = hxs_linear_velocity('wood_cube_5cm');
+```
+이런 방식으로 획득한 속도는 모델의 canonical link의 속도로 표현된다. 나무 큐브와 같은 단일 링크 개체의 경우 전체 모델의 속도이다. 그러나 로봇 팔의 경우에는 팔뚝 링크(forearm link)의 속도이며 SDF의 표준 링크로 설정된다.
+```matlab
+% Move by setting linear velocity
+hxs_set_linear_velocity('wood_cube_5cm', [-0.5; 0; 0]);
+```
+이 방법으로 모델의 속도를 설정하면 API가 모델의 각 링크 속도를 설정한다.
+
 
 ### `hxs_angular_velocity` and `hxs_set_angular_velocity`
+모델의 각속도를 가져오고 설정한다. 각속도는 (x,y,z)축에 대한 초당 라디안 단위로 나타내는 3-vector이다.
+```matlab
+vel = hxs_angular_velocity('wood_cube_5cm');
+```
+이 함수는 모델의 canonical link의 각속도를 반환한다.
+```matlab
+% Move by setting angular velocity
+hxs_set_angular_velocity('wood_cube_5cm', [0; 0; 100]);
+```
+단일 링크 모델의 경우, `hxs_set_angular_velocity`는 링크의 질량 중심을 기준으로 모델의 각속도를 설정한다.
 
 ### `hxs_apply_force`, `hxs_apply_torque`, and `hxs_apply_wrench`
 `hxs_apply_X` 함수는 모델, 링크, 벡터 또는 적용되는 힘, 토크, 렌치 등을 나타내는 구조체, 그리고 힘이 적용되는 지속 시간을 사용합니다.
