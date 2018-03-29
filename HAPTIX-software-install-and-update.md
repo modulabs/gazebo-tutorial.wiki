@@ -28,7 +28,7 @@ HAPTIX client library SDK는 제어소프트웨어와 가제보 내 시뮬레이
 
 다음으로 가서 SDK를 다운로드한다:
  *[Windows Client SDK Download](gazebosim.org/distributions/haptix)
-그리고 버전을 선택한다. 최신버전을 사용하고 싶겠지만 이 문서 하단의 사용 가능 버전()을 확인해라.
+그리고 버전을 선택한다. 최신버전을 사용하고 싶겠지만 이 문서 하단의 [Version compatiblity](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-software-install-and-update#Version%20compatiblity)을 확인해라.
 
 원하는 HAPTIX 폴더에 zip 파일의 압축을 푼다. 예를들면: `C:\Users\osrf\Desktop\haptix-ws`.
 
