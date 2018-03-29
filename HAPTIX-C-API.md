@@ -67,3 +67,131 @@ cd ~/haptix_controller/build
 컨트롤러가 실행되는 동안 가제보에서 손이 부드러운 경로(smooth trajectory)를 따라가는 것을 볼 수 있다.
 
 [![IMAGE ALT TEXT HERE](https://i.vimeocdn.com/video/492804229.jpg?mw=500&mh=313)](https://13-lvl3-pdl.vimeocdn.com/01/1791/4/108959804/297348411.mp4?expires=1522295482&token=04559f940fa8d118a4242)
+
+# The code explained
+```c
+int main(int argc, char **argv)
+{
+  int i;
+  int counter = 0;
+  hxRobotInfo robotInfo;
+  hxCommand cmd;
+  hxSensor sensor;
+
+  // Capture SIGINT signal.
+  if (signal(SIGINT, sigHandler) == SIG_ERR)
+    printf("Error catching SIGINT\n");
+
+  // Capture SIGTERM signal.
+  if (signal(SIGTERM, sigHandler) == SIG_ERR)
+    printf("Error catching SIGTERM\n");
+
+  // Connect to the simulator / hardware
+  if (hx_connect(NULL, 0) != hxOK)
+  {
+    printf("hx_connect(): Request error.\n");
+    return -1;
+  }
+
+  // Requesting robot information.
+  if (hx_robot_info(&robotInfo) != hxOK)
+  {
+    printf("hx_getrobotinfo(): Request error.\n");
+    return -1;
+  }
+
+  // Print the robot information.
+  printRobotInfo(&robotInfo);
+
+  // Uncomment this block to start logging.
+  // if (hxs_start_logging("/tmp/log/") != hxOK)
+  //   printf("hxs_start_logging(): error.\n");
+
+  int steps = 0;
+
+  // Send commands at ~100Hz.
+  while (steps < 3000)
+  {
+    // Create a new command based on a sinusoidal wave.
+    for (i = 0; i < robotInfo.motor_count; ++i)
+    {
+      // Set the desired position of this motor
+      cmd.ref_pos[i] = (float)(350 * 0.5 *
+        sin(0.05 * 2.0 * M_PI * counter * 0.01));
+      // We could set a desired maximum velocity
+      // cmd.ref_vel[i] = 1.0;
+      // cmd.ref_vel_max[i] = 1.0;
+      // We could set a desired controller position gain
+      // cmd.gain_pos[i] = 1.0;
+      // We could set a desired controller velocity gain
+      // cmd.gain_vel[i] = 1.0;
+    }
+    // Indicate that the positions we set should be used.
+    cmd.ref_pos_enabled = 1;
+    // We're not setting it, so indicate that ref_vel should be ignored.
+    cmd.ref_vel_enabled = 0;
+    // We're not setting it, so indicate that ref_vel_max should be ignored.
+    cmd.ref_vel_max_enabled = 0;
+    // We're not setting it, so indicate that gain_pos should be ignored.
+    cmd.gain_pos_enabled = 0;
+    // We're not setting it, so indicate that gain_vel should be ignored.
+    cmd.gain_vel_enabled = 0;
+
+    // Send the new joint command and receive the state update.
+    if (hx_update(&cmd, &sensor) != hxOK)
+    {
+      printf("hx_update(): Request error.\n");
+      continue;
+    }
+
+    // Debug output: Print the state.
+    if (!(counter % 100))
+      printState(&robotInfo, &sensor);
+
+    if (++counter == 10000)
+      counter = 0;
+
+    ++steps;
+
+    // Here is where you would do your other work, such as reading from EMG
+    // sensors, decoding that data, computing your next control command,
+    // etc.  In this example, we're just sleeping for 10ms.
+    //
+    // You might also want to sleep in your code, because there's a maximum
+    // rate at which the limb can process new commands and produce new
+    // sensor readings.  Depending on how long your computation takes, you
+    // might want to wait here until it's time to send a new command.  Or
+    // you might want to run as fast as possible, computing and sending new
+    // commands constantly (but knowing that not all of them will be
+    // executed by the limb).
+    unsigned int sleeptime_us = 10000;
+#ifdef _WIN32
+    Sleep((DWORD)(sleeptime_us / 1e3));
+#else
+    usleep(sleeptime_us);
+#endif
+  }
+
+  // Uncomment this block to stop logging.
+  // if (hxs_stop_logging() != hxOK)
+  //   printf("hxs_stop_logging(): error.\n");
+
+  // Disconnect from the simulator / hardware
+  if (hx_close() != hxOK)
+  {
+    printf("hx_close(): Request error.\n");
+    return -1;
+  }
+
+  return 0;
+}
+```
+HAPTIX C API는 5 개의 C 함수 호출로 구성된다: `hx_connect()`, `hx_robot_info()`, `hx_update()`, `hx_read_sensors()`  `hx_close()`. `hx_connect()`와 `hx_close()`는 Gazebo 시뮬레이터에서는 선택 사항이지만 MuJoCo와의 호환성을 위해 포함 있습니다.
+`hx_robot_info()`는 주어진 장치(Gazebo에서 시뮬레이션 된 손)로부터 정보를 요청한다. 이 호출은 응답이 수신 될 때까지 차단(block)된다.
+`hx_robot_info()`에 대한 매개 변수는 요청 된 장치에 대한 모터, 조인트, 접촉 센서, IMU 및 조인트 제한 수를 포함하는 `hxRobotInfo` 구조체이다. 또한 장치 업데이트 주기인 업데이트 속도도 포함됩니다. 응답이 유효한다면 반환 값은 `hxOK`이다.
+이 예제에는 디버깅 목적으로 수신 된 모든 필드를 인쇄하는 도움 함수 `printRobotInfo()`가 포함되어 있습니다.
+일단 로봇 정보를 확인하면 손을 제어하기위한 명령을 보낼 수 있다. hx_update()` 함수는 새로운 명령을 보내고 현재 손의 상태를 받는 역할이다.
+먼저, 각 관절의 위치, 속도 및 이득을 포함하는 `hxCommand` 구조체를 채울 필요가 있다. `hxCommand` 구조체에 대한 자세한 내용은 [haptix-comm API](https://s3.amazonaws.com/osrf-distributions/haptix/api/0.2.2/haptix_8h.html)에서 확인할 수 있다. 이 예제의 경우, sin 함수에 따라 모든 관절의 위치를 바꾸고 있다.
+`hx_update()`의 첫 번째 매개 변수인 `cmd`는 이미 입력되어있는 장치로 보내려는 명령이다. 두 번째 출력 명령 `sensor`는 함수에 전달된다; 이것은 명령이 적용된 후 손의 상태를 포함하고 있다.
+디버깅 목적으로 모든 상태 정보를 보여주는 도움 함수 `printState()`가 있다. `hx_robot_info()`와 마찬가지로, `hx_update()` 함수는 명령이 성공적으로 보내지고 상태가 수신되면 `hxOK`를 반환한다.
+
