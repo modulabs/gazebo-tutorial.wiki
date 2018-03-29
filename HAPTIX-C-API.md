@@ -18,5 +18,31 @@ Visual Studio 2013을 열고 핸드 컨트롤러를 위한 새로운 프로젝�
 ** Note: 32-bit SDK를 사용한다면 이번 장은 생략한다 **
 툴바에 있는 `Win32`라고 되어있는 드롭다운 메뉴에서(dropdown menu) Configuration Manager를 선택한다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_comm/files/visual-studio.png)
-그리고 `
-<iframe src="https://player.vimeo.com/video/108959804" width="640" height="400" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+그리고 `Active solution platform` 드롭다운 메뉴에서 `<New...>`를 선택한다. `Type or select the new platform`을 누르고 `ARM`을 `x64`로 변경하고 `Close`를 누른다.
+
+### Compile your code
+`View`->`Other Windows`->`Property Manager`를 눌러 Property Manager를 연다. 그러면 HAPTIX 라이브러리 SDK에서 제공하는 속성 시트를 사용할 수 있다. `Property Manager`탬으로 이동하여 프로젝트에서 우클릭을 한다. 그리고 `Add Existing Property Sheet...`를 선택한다. 새로운 팝업 창이 나타나면 HAPTIX 클라이언트 라이브러리 SDK를 다운로드 한 폴더로 이동하여 `haptix-comm`이라는 등록 정보 시트를 선택한다. 이 작업은 프로젝트의 모든 dependencies을 처리해준다.
+상단의 툴바에서 target build를 `Debug`를 `Release`로 바꾸고 `BUILD`->`Build Solution`을 눌러 컨트롤러를 빌드한다. 
+
+## Linux
+1. 다운로드와 예제 컴파일을 위하여 아래 패키지를 설치한다. 
+```
+sudo apt-get install wget cmake build-essential
+```
+2. 실습을 위하여 `haptix_controller`라는 이름의 새로운 디렉토리를 생성하고 그 디렉토리로 이동한다.
+```
+mkdir ~/haptix_controller
+cd ~/haptix_controller
+```
+3. 컨트롤러 [소스파일](https://bitbucket.org/osrf/haptix-comm/raw/default/example/hx_controller.c)과 [cmake](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_comm/files/CMakeLists.txt) 파일을 다운로드 한다.
+```
+wget http://bitbucket.org/osrf/haptix-comm/raw/default/example/hx_controller.c
+wget http://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_comm/files/CMakeLists.txt
+```
+4. 빌드 디렉토리를 생성하고 소스파일을 컴파일한다.
+```
+mkdir build
+cd build
+cmake ..
+make
+```
