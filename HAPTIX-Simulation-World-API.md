@@ -60,6 +60,25 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 ### `hxs_model_transform` and `hxs_set_model_transform`
 
 ### `hxs_model_collide_mode` and `hxs_set_model_collide_mode`
+모델의 충돌 모드를 가져오고 설정한다. 세 가지 가능한 충돌 모드가 있습니다. 
+* `hxsCOLLIDE`: 기본 충돌 모드. 모델이 충돌 모드로 설정된 다른 모델과 충돌한다. 
+* `hxsNOCOLLIDE`: 모델이 아무 것도 충돌하지 않는다. 다른 모델이 `hxsCOLLIDE`로 설정되어 있어도 다른 모델을 통과합니다. 이 모델이 다른 모델을 통과 할 때 `hxs_contacts`는 접촉를 탐지하지 않는다. 
+* `hxsDETECTIONONLY`: `hxsNOCOLLIDE`와 같이 모델이 다른 모델을 통과하고 접촉력이 무시된다. 그러나 충돌은 여전히 `hxs_contacts`에 의해 감지된다. 즉, `hxsDETECTIONONLY` 모델이 다른 모델을 통과하면 `hxs_contacts`는 해당 타임 스텝의 모델에 대한 접촉 정보를 갖는다 (모델에 `hxsNOCOLLID`E가 설정된 경우 제외).
+
+대부분의 응용 프로그램에서는 `hxsCOLLIDE` 또는 `hxsDETECTIONONL`Y를 권장한다.
+```matlab
+% Check collide mode on the cube
+collide_mode = hxs_model_collide_mode('wood_cube_5cm');
+disp(collide_mode);
+% Let it drop through the table
+hxs_set_model_collide_mode('wood_cube_5cm', 0);
+% Hack: apply a small force to disturb the cube to make it actually fall.
+hxs_apply_force('wood_cube_5cm', 'link', [0; 0; 0.1], 0.1);
+pause(1);
+% Turn collisions back on (won't bring the cube back, of course)
+hxs_set_model_collide_mode('wood_cube_5cm', collide_mode);
+```
+이 예제에서는 큐브의 충돌 모드를 확인한다. 충돌 모드는 기본 `hxsCOLLIDE`로 설정된다. 그런 다음 테이블을 통과할 수 있게 hxsNOCOLLIDE`에 해당하는 항목을 0으로 설정한다. 그런 다음 원래 충돌 모드로 다시 설정한다.
 
 ### `hxs_add_model` and `hxs_remove_model`
 `hxs_add_model`은 완전한 SDF 설명을 기반으로 scene에 새 모델을 추가한다. 모델의 새 이름과 초기 위치 및 방향을 지정할 수도 있다.
