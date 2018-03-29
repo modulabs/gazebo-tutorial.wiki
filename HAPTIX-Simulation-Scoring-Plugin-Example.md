@@ -14,6 +14,7 @@ gazebo --verbose worlds/luke_hand.world
 
 ## Example Video
 아래는 키보드와 spacenav options를 사용하여 원격 조종되는 사용자 world의 예이다:
+
 [![IMAGE ALT TEXT HERE](https://youtu.be/pj6mMQOjTPM/0.jpg)](https://youtu.be/pj6mMQOjTPM)
 
 이 비디오에는, 손 시각화 GUI의 오른쪽 하단에 3개의 작업 완료 표시 점이 있다. 왼쪽 가장 원형의 점은 구부러짐 없는 정확한 압축을 나타내며, 녹색은 구부러짐 없는 압축하면 녹색을 나타내며, 압축되지 않았거나 구부러지면 빨간색을 나타낸다. 중간에 원형 점은 압축 유지 시간을 나타내며, 스프링이 올바르게 압축되어 3초 동안 유지되면 흰색에서 녹색으로 희미해진다. 오른쪽 가장 원형인 점은 작업 성공을 나타내며 흰색에서 녹색으로 바뀐다.
