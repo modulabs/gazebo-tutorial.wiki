@@ -129,7 +129,7 @@ gazebo --verbose worlds/luke_hand.world
       </event>
     </plugin>
 ```
-(참고를 위해 [SDF 형식에 대한 설명서](http://www.sdformat.org/)가 있으며 여기에는 [SDF를 사용하여 시뮬레이션 세계와 모델을 작성하는 것에 대한 기본 튜토리얼](http://gazebosim.org/tutorials?cat=build_world)이 있다.)
+(참고를 위해 [SDF 형식에 대한 설명서](http://www.sdformat.org/)가 있으며 여기에는 [SDF를 사용하여 시뮬레이션 world와 모델을 작성하는 것에 대한 기본 튜토리얼](http://gazebosim.org/tutorials?cat=build_world)이 있다.)
 
 그리고 이어지는 코드 블록은 `SimEventsPlugin` 데이터의 결과를 해석하는 것이며 [HaptixGUIPlugin.cc](https://bitbucket.org/osrf/handsim/src/default/src/HaptixGUIPlugin.cc?fileviewer=file-view-default)에서 찾을 수 있습니다:
 ```cpp
