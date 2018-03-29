@@ -18,3 +18,5 @@ Visual Studio 2013을 열고 핸드 컨트롤러를 위한 새로운 프로젝�
 ** Note: 32-bit SDK를 사용한다면 이번 장은 생략한다 **
 툴바에 있는 `Win32`라고 되어있는 드롭다운 메뉴에서(dropdown menu) Configuration Manager를 선택한다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_comm/files/visual-studio.png)
+그리고 `
+<iframe src="https://player.vimeo.com/video/108959804" width="640" height="400" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
