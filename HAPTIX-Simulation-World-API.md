@@ -58,6 +58,31 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 ### `hxs_model_gravity_mode` and `hxs_set_model_gravity_mode`
 
 ### `hxs_model_transform` and `hxs_set_model_transform`
+모델의 변형을 가져오고 설정한다. 이것은 canonical link의 현재 변환(일반적으로 단일 링크 모델의 질량 중심)으로 정의된다.
+```matlab
+% Get the pose of the cube
+tx = hxs_model_transform('wood_cube_5cm');
+disp('Cube position:');
+disp(tx.pos);
+disp('Cube orientation:');
+disp(tx.orient);
+% Modify and set the pose
+tx.pos(2) = tx.pos(2) + 0.25;
+% define a 45 deg rotation about yaw (z) axis
+tx.orient = [cos(pi/8) 0 0 sin(pi/8)]';
+hxs_set_model_transform('wood_cube_5cm', tx);
+```
+이 예제에서는 큐브의 변형을 가져온 다음 다른 위치와 방향으로 수정한다.
+
+**팔 변환 설정**
+로봇 팔의 위치와 방향을 설정할 수도 있다.
+```matlab
+% Set the position of the arm. Note that if the motion tracking device is
+% active and unpaused, this change will be transient.
+arm_tx = struct('pos', [1.0, 0, 1.5], 'orient', [1, 0, 0, 0]);
+hxs_set_model_transform(hand, arm_tx)
+```
+이 명령들은 Optitrack과 같은 모션 추적 기술에 의해 무시될 것이다. 효과를을 적용하려면 모션 추적이 일시 중지되었는지 또는 사용 중지되었는지 확인하여라.
 
 ### `hxs_model_collide_mode` and `hxs_set_model_collide_mode`
 모델의 충돌 모드를 가져오고 설정한다. 세 가지 가능한 충돌 모드가 있습니다. 
