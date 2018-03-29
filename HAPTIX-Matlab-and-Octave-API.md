@@ -42,7 +42,7 @@ hx_matlab_controller
 
 # Controller visualization
 컨드롤러가 실행되는 동안 가제보 상의 손가락은 부드러운 경로를 따라 움직인다.
-
+[![IMAGE ALT TEXT HERE](https://i.vimeocdn.com/video/492804229.jpg?mw=500&mh=313)](https://13-lvl3-pdl.vimeocdn.com/01/1791/4/108959804/297348411.mp4?expires=1522302542&token=005f42c0cc3b8688a6b9a)
 
 # The code explained
 ```c
@@ -105,3 +105,14 @@ end
 
 hx_close();
 ```
+HAPTIX Matlab/Octave API는 `hx_connect()`, `hx_robot_info()`, `hx_update()`, `hx_read_sensors()` 및 `hx_close()`의 다섯 가지 함수로 구성된다. `hx_connect()`와 `hx_close()`는 Gazebo 시뮬레이터에서는 선택 사항이지만 MuJoCo와의 호환성을 위해 포함되어 있다.
+
+`hx_robot_info()`는 주어진 장치로부터 정보를 요청한다. 이 튜토리얼에서 장치는 Gazebo에서 시뮬레이션 된 손이다. 이 호출은 응답이 수신 될 때까지 차단된다.
+
+`hx_robot_info()`의 결과 값은 요청된 장치에 대한 모터, 조인트, 접촉 센서, IMU 및 조인트 제한 수를 포함하는 구조체이다. 또한 장치가 업데이트되는 빈도인 업데이트 속도도 포함됩니다.
+
+장치 정보를 확인하면 손 제어 명령을 보낼 수 있다. `hx_update()` 함수는 새로운 명령을 보내고 현재 손의 상태를받는 역할을 담당한다.
+
+각 조인트의 위치, 속도 및 이득을 포함하는 명령 구조체를 채울 필요가 있습니다. 이 예제에서 사용하는 필드에 대해 동일한 이름을 사용하는 것이 중요하다.
+
+명령을 적용한 후 명령의 센서 상태를 나타내는 구조체를 반환하는 `hx_update()` 함수를 호출한다.
