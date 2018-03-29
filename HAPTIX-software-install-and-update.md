@@ -3,35 +3,32 @@ HAPTIX 프로젝트는 연구원과 개발자들이 실제 하드웨어에서 �
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/haptix_overview.png)
 
 # Gazebo installation
+**Note: 이 장은 HAPTIX 패키지와 함께 가제보를 실행중인 리눅스 서버가 없는 경우에만 필요하다.**
 
-Note: This section is only required if you do not yet have a Linux server running Gazebo with the HAPTIX packages.
-
-Before installing Gazebo, you need a machine with Ubuntu 14.04 64-bit installed. Once your Linux machine is ready, open up a terminal and run the following command:
-
+가제보를 설치하기 전에 Ubuntu 14.04 64bit가 설치된 컴퓨터가 필요하다. 리눅스 컴퓨터가 준비되면, 터미널을 열고 다음 명령을 실행해라:
+```
 wget -O /tmp/haptix_gazebo_install.sh https://osrf-distributions.s3.amazonaws.com/haptix/haptix_gazebo_install.sh; sudo sh /tmp/haptix_gazebo_install.sh
-
-You can test your Gazebo installation by running the next command in your terminal:
-
+```
+터미널에서 다음 명령을 실행하여 가제보 설치 테스트를 할 수 있다:
+```
 gazebo worlds/arat.world
-
-Gazebo will load a manipulation environment with a right Modular Prosthetic Limb (MPL). Alternatively, you can load a left arm by typing:
-
+```
+가제보는 적절한 오른쪽 Modular Prosthetic Limb (MPL)와 함께 조작 환경을 부를 수 있다. 또는 다음을 입력하여 왼쪽 팔을 불러올 수 있다:
+```
 gazebo worlds/arat_left.world
-
-Once you are done testing, please close Gazebo.
+```
+테스트가 끝나면 가제보를 닫아주어라.
 
 # HAPTIX Client library SDK
 
-The HAPTIX client library SDK is a stack of libraries that enables communication between your control software and the simulated hand in Gazebo. The main library is called haptix-comm. haptix-comm exposes the API that will allow your software to request information about the hand (number of joints, motors, number of sensors, etc.), as well as send new joint commands and receive the hand state.
-Installing on Windows
+HAPTIX client library SDK는 제어소프트웨어와 가제보 내 시뮬레이션된 손 사이에 통신을 가능하게 해주는 라이브러리 더미이다. 주요 라이브러리`haptix-comm`이라고 한다. `haptix-comm`은 소프트웨어가 손(관절 수 , 모터수, 센서 수 등)에 대한 정보를 요청하고 새로운 조인트 명령을 보내고 손의 상태를 받을 수 있게 해주는 API를 제공한다. 
 
-We currently support Windows 7, Visual Studio 2013, and Matlab R2014b or newer, all 64-bit (you can determine the Matlab version by selecting Help->About MATLAB from the main menu). We are working on 32-bit versions; they will be available soon.
+## Installing on Windows
+현재 64-bit Windows 7, Visual Studio 2013, 및 Matlab R2014b 이상을 지원한다. (Matlab 버전은 주 메뉴에서 `Help`->`About MATLAB `을 선택하면 확인할 수 있다. 32-bit 버전은 개발중이며, 곧 사용할 수 있을 것이다.
 
-Download the SDK by going to:
-
-    Windows Client SDK Download
-
-and selecting a version. You probably want the latest version that is available (but check below for information on version compatibility section near the bottom of this document).
+다음으로 가서 SDK를 다운로드한다:
+ *[Windows Client SDK Download](gazebosim.org/distributions/haptix)
+그리고 버전을 선택한다. You probably want the latest version that is available (but check below for information on version compatibility section near the bottom of this document).
 
 Unzip the zip file into your preferred HAPTIX folder. For example: C:\Users\osrf\Desktop\haptix-ws.
 Network configuration
