@@ -23,50 +23,48 @@ gazebo worlds/arat_left.world
 
 HAPTIX client library SDK는 제어소프트웨어와 가제보 내 시뮬레이션된 손 사이에 통신을 가능하게 해주는 라이브러리 더미이다. 주요 라이브러리`haptix-comm`이라고 한다. `haptix-comm`은 소프트웨어가 손(관절 수 , 모터수, 센서 수 등)에 대한 정보를 요청하고 새로운 조인트 명령을 보내고 손의 상태를 받을 수 있게 해주는 API를 제공한다. 
 
-## Installing on Windows
+## **Installing on Windows**
 현재 64-bit Windows 7, Visual Studio 2013, 및 Matlab R2014b 이상을 지원한다. (Matlab 버전은 주 메뉴에서 `Help`->`About MATLAB `을 선택하면 확인할 수 있다. 32-bit 버전은 개발중이며, 곧 사용할 수 있을 것이다.
 
 다음으로 가서 SDK를 다운로드한다:
  *[Windows Client SDK Download](gazebosim.org/distributions/haptix)
-그리고 버전을 선택한다. You probably want the latest version that is available (but check below for information on version compatibility section near the bottom of this document).
+그리고 버전을 선택한다. 최신버전을 사용하고 싶겠지만 이 문서 하단의 사용 가능 버전()을 확인해라.
 
-Unzip the zip file into your preferred HAPTIX folder. For example: C:\Users\osrf\Desktop\haptix-ws.
-Network configuration
+원하는 HAPTIX 폴더에 zip 파일의 압축을 푼다. 예를들면: `C:\Users\osrf\Desktop\haptix-ws`.
 
-Now, you need to do some network configuration to specify the IP address that you will use for communicating with Gazebo.
-
-Click on the Start button and type cmd in the Search box. Once you are in the terminal run the following command:
-
+### Network configuration
+이제 가제보와 통신하는데 사용할 IP 주소를 지정하기 위해 일부 네트워크 구성을 수행한다.
+`시작 버튼`을 투르고 `검색 박스(search box)`에 `cmd`고 입력한다. 터미널창에 다음을 입력하여 실행한다:
+```
 ipconfig
-
-Look for the IPv4 Address inside the Ethernet adapter Local Area Connection section.
+```
+`Ethernet adapter Local Area Connection` 항목에서 `IPv4 주소`를 확인한다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/ipconfig.png)
 
-Click on the Start button and search for environment variables. Click on Edit the system environment variables, and then, click on the button Environment variables. Click on the New button from the User variables section to create a new environment variable with name IGN_IP. Enter the IPv4 Address mentioned above.
+`시작 버튼`을 누르고 `환경변수`를 찾는다. `시스템 환경변수 수정`을 누르고 `환경 변수` 버튼을 클릭한다. 새로운 환경변수에 `IGN_IP`는 이름의 새로운 환경 변수를 만들기 위하여 `사용자 변수`에서 `새로 만들기`를 누른다. **IPv4 Address에 위 그림과 같이 입력한다.**
+이제 가제보 컴퓨터와 관련된 모든 컴퓨터(예를 들면 MATLAB/Octave/Visual Studio 개발 컴퓨터)를 그룹화 하기위한 **파티션을 생성** 한다. 파시턴이 없으면 나중에 같은 네트웍 상에서 두번째 혹은 세번째 가제보 인스턴스를 실행하고자 할때 혼선이 발생하기 때문에, 파티션을 나누는 작업은 매우 중요하다.
 
-Now, we want to create a partition to group your Gazebo machine with all the related machines (e.g.: your MATLAB/Octave/Visual Studio development machine). This is important because if you decide to later run a second or third Gazebo instance on the same network, you will get crosstalk if there is no partition.
+`새로 만들기`를 눌러 `IGN_PARTITION`라는 이름의 새로운 환경변수를 생성한다. `gazebo1`과 같은 이름을 입력한다. 같은 가제보 인스턴스를 사용할 윈도우 컴퓨터에 이 작업을 반복하여 해준다. 
 
-Click on the New button again and create a new environment variable with name IGN_PARTITION. Enter a name like gazebo1. Repeat this process on any Windows machine that you plan to use with this Gazebo instance.
-Installing on Linux
-One-line install
-
+## **Installing on Linux**
+### One-line install
+```
 wget -O /tmp/haptix_sdk_install.sh https://osrf-distributions.s3.amazonaws.com/haptix/haptix_sdk_install.sh; sudo sh /tmp/haptix_sdk_install.sh
-
-or Step-by-step install
-
-    Setup your computer to accept software from packages.osrfoundation.org.
-
+```
+### or Step-by-step install
+1. packages.osrfoundation.org 부터 소프트웨어 접근을 허용하기 위해 컴퓨터를 셋팅한다
+```
     sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
-
-    Setup keys.
-
+```
+2. 키를 셋팅한다.
+```
     wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -;
     sudo apt-get update
-
-    Install the SDK.
-
+```
+3. SDK를 설치한다.
+```
     sudo apt-get install libhaptix-comm-dev
-
+```
 Network configuration
 
 Now, you need to do some network configuration to specify the IP address that you will use for communicating with the other machines (e.g. your MATLAB development machine).
