@@ -108,6 +108,7 @@
 * MoveIt!
   * [[MoveIt! installations]]
   * [[MoveIt! examples]]
+  * [[MoveIt! RViz Plugin Tutorial]]
 
 * Rviz & rqt & ROSBAG
   * [[Rviz]]
