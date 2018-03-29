@@ -26,6 +26,9 @@
     - MoveIt!   
       `$ sudo apt install ros-kinetic-moveit`
 
+    > After install MoveIt! 
+    - Setup your environment   
+      `$ source /opt/ros/kinetic/setup.bash`   
 
 
 
