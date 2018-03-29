@@ -56,6 +56,21 @@ Linux에서 `haptix-comm` 패키지를 설치하면 `/usr/lib/x86_64-linux-gnu/h
 ### `hxs_apply_force`, `hxs_apply_torque`, and `hxs_apply_wrench`
 
 ### `hxs_model_gravity_mode` and `hxs_set_model_gravity_mode`
+모델의 중력 모드를 가져오고 설정한다. 중력 모드가 1이면 모델에 중력이 발생한다(기본적으로, 음의 Z 방향에서 9.81 meters/second^2). 만약 중력 모드가 0이면 모델에 중력이 발생하지 않으며, 외력에 의해 방해받지 않는 한 공기중에 떠있게된다.
+```matlab
+% Check gravity mode on wooden cube
+gravity_mode = hxs_model_gravity_mode('wood_cube_5cm');
+disp(gravity_mode);
+% Turn off gravity for cube, then nudge it upward
+hxs_set_model_gravity_mode('wood_cube_5cm', 0);
+% Row vectors work, too.
+hxs_apply_force('wood_cube_5cm', 'link', [0, 0, 0.1], 0.1);
+% Let it fly
+pause(1);
+% Bring it back down
+hxs_set_model_gravity_mode('wood_cube_5cm', gravity_mode);
+```
+이 예제에서는 현재 중력 모드를 검색한다.이 모드는 기본적으로 1입니다. 그런 다음 중력을 끄고 위로 밀어보낸다. 중력이 큐브에서 작용하면 테이블쪽으로 뒤로 떨어지지만 중력이 꺼졌기때문에 테이블이 떠있게된다.
 
 ### `hxs_model_transform` and `hxs_set_model_transform`
 모델의 변형을 가져오고 설정한다. 이것은 canonical link의 현재 변환(일반적으로 단일 링크 모델의 질량 중심)으로 정의된다.
