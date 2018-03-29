@@ -65,35 +65,32 @@ wget -O /tmp/haptix_sdk_install.sh https://osrf-distributions.s3.amazonaws.com/h
 ```
     sudo apt-get install libhaptix-comm-dev
 ```
-Network configuration
-
-Now, you need to do some network configuration to specify the IP address that you will use for communicating with the other machines (e.g. your MATLAB development machine).
-
-Open a terminal and run the following command:
-
+### Network configuration
+이제 다른 컴퓨터(예를 들어 MATLAB 개발 컴퓨터)와 통신을 하기 위해 IP 주소를 셋팅한다. 
+터미널 창을 열고 아래 명령을 실행한다:
+```
 ifconfig
-
-Look for inet addr in the eth0 section.
+```
+`eth0` 항목에서 `inet addr`을 확인한다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_install/files/ifconfig.png)
 
-Run the following command in the terminal, replacing the IGN_IP value with the inet_addr mentioned above:
-
+터미널에서 아래 명령을 싱행하고 `IGN_IP` 값을 위에 나와있는 `inet_addr`으로 바꾸어 실행한다:
+```
 echo "export IGN_IP=172.23.2.37" >> ~/.bashrc
-
-Now, we want to add our Linux machines (Gazebo/Octave) to the partition created in the previous section (in this example we called it gazebo1).
-
-Run the following command in the terminal:
+```
+이제 앞선 장에서 설명한 바와 같이 (`gazebo1`이라고 부른 예제) 리눅스 컴퓨터(Gazebo/Octave)에도 파티션을 생성한다.
+터미널에서 아래 명령을 실행한다:
 ```
 echo "export IGN_PARTITION=gazebo1" >> ~/.bashrc
 ````
-Repeat this process on any Linux machine that you plan to use with this Gazebo instance.
+같은 가제보 인스턴스를 사용하고자 하는 리눅스 컴퓨터에 이 과정을 반복한다..
 
 ## Software Update
 HAPTIX software 업데이트 방법은 두 가지가 있다:
 
 * terminal 명령을 사용
-  1. Open a terminal
-  2. Run the following commands
+  1. 터미널을 연다
+  2. 다음 명령을 실행한다
 ````
 sudo apt-get update
 sudo apt-get upgrade
