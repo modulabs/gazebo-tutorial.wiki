@@ -64,3 +64,5 @@ cd ~/haptix_controller/build
 ```
 
 # Controller visualization
+컨트롤러가 실행되는 동안 가제보에서 손이 부드러운 경로(smooth trajectory)를 따라가는 것을 볼 수 있다.
+
