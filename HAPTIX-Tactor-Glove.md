@@ -18,9 +18,70 @@ Design the Glove
 
 Assembling the Electronics
 
-Programming the Board
+# Programming the Board
+Arduino IDE를 열고 새로운 스케치를 시작한다. '도구' 드롭 다운 메뉴를 클릭하고 'USB 유형: "직렬"'을 선택한다.
 
-Testing the Board
+Arduino 스케치 코드를 [여기](http://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/arduino_sketch.c)에서 다운로드 받아 Arduino IDE에 복사한다.
+
+Arduino 스케치는 무엇을 할까? USB 보드가 Linux 컴퓨터에 연결되면 ACM 장치 (예: "/dev/ttyACM0")가 생성된다. 해당 장치에 기록 된 문자를 수신한다. '1'에서 '5' 문자가 장치에 쓰여지면 해당 모터가 100 밀리 초 동안 윙윙거리며(buzz) 울린다.
+
+전자 설정이나 기타 환경 설정에 따라 이 코드를 사용자가 정의 할 수 있다.
+```c
+#define NUM_MOTORS 5
+```
+모터가 5개 이상인 경우 이 숫자를 변경하여 일치시킨다.
+```c
+#define MOTOR_RUN_TIME 100
+```
+이 선은 하나의 모터 '클릭' 길이를 밀리초 단위로 정의한다.
+```c
+int motors[NUM_MOTORS] = {4, 9, 10, 12, 14};
+```
+이 숫자가 이전 섹션에서 Lilypad 보드를 연결하기 위해 선택한 핀과 일치하는지 확인한다. 
+```c
+unsigned long t_motor_start[NUM_MOTORS] = {0, 0, 0, 0, 0};
+```
+모터 수를 변경하는 경우 이 배열에서 0의 수를 변경한다.
+```c
+if (b >= '1' && b <= '5')
+{
+  int motor = b - '1';
+  t_motor_start[motor] = millis();
+  analogWrite(motors[motor], MOTOR_PWM);
+}
+```
+이 섹션을 수정하여 모터의 버즈를 만드는 문자를 변경할 수 있다. 예를 들어 1-5 대신 'a', 'b', 'c'...를 사용할 수 있다. 또한 모터의 수를 변경하는 경우 'if'문에서 한계값을 변경해야 한다.
+
+프로젝트를 빌드하고 Teensy 부트 로더를 사용하여 스케치를 보드에 로드한다.
+
+# Testing the Board
+전자 장치와 소프트웨어가 picocom를 사용하여 작동하는지는 쉽게 테스트할 수 있다. 
+
+터미널에서 picocom을 실행한다.
+```
+sudo apt-get install picocom
+```
+tactor glove를 컴퓨터 USB 포트에 삽입하고 실행한다. 
+```
+picocom /dev/ttyACM0
+```
+모터 buzz 생성을 위해 숫자 키 1-5 (또는 이전 단계에서 선택한 문자에 해당하는 키)를 누른다. CTRL-a CTRL-q를 눌러 종료한다. 
+
+`/dev/ttyACM0`이 열리지 않거나 문자를 보내지 않으면 `ls /dev`를 사용하여 다른 ACM 장치를 사용할 수 있는지 확인하고 다른 장치로 프로세스를 시도한다.
+picocom을 루트 (`sudo picocom`)로 실행해야 할 수도 있다. sudo를 하지 않고 장치를 열려면 사용자 이름을 `plugdev` 및 `dialout` 그룹에 추가해야한다.
+```
+sudo usermod -a -G plugdev <username>
+sudo usermod -a -G dialout <username>
+```
+명령에 -a를 포함시킨다. 그렇지 않으면 계정이 sudo 액세스 권한을 잃을 수 있다!
+
+전자 장치와 Arduino 스케치가 작동하는 것을 확인한 후에는 첫 번째 단계에서 모터를 장갑에 연결하기 위해 만든 계획을 실행한다. 각 손가락의 모터와 어떤 문자가 buzz를 만드는지 확인한다. 참고로, 여기서 사용한 맵핑은 다음과 같다:
+Finger Board PinCharacter
+Index 	4 	1
+Middle 	9 	2
+Ring 	10 	3
+Little 	12 	4
+Thumb 	14 	5
 
 # Communicating with Gazebo
 시뮬레이션에서 접촉 센서 데이터를 읽고 이를 모터 클릭으로 변환하는 haptix-comm 클라이언트를 작성한다. 
