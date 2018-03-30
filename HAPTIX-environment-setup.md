@@ -1,10 +1,71 @@
 # Overview
+이 문서에서는 HAPTIX팀의 경험에 따른 셋업 방식에 대하여 설명한다.
+
+튜토리얼에 따라 독립 실행형 리눅스 시스템에 전체 시뮬레이션 환경을 설치할 수 있다. 이 튜토리얼은 완전한 가상 현실 경험을 위해 3D 비전과 모션캡처를 통합하려는 사용자를 위한 것이다.
+
 # Inventory
+* 1 64-bit computer with [3D Vision-compatible graphics card](http://www.nvidia.com/object/quadro_pro_graphics_boards_linux.html) and Ubuntu 14.04 (Trusty Tahr)
+* 1 DisplayPort cable
+* 1 DVI cable (for 2-computer setup)
+* 1 Logitech keyboard
+* 1 Logitech mouse
+* 1 [3D Monitor](http://www.nvidia.com/object/3d-vision-displays.html)
+* Nvidia 3D Vision 2 kit:
+  * 1 pair 3D glasses
+  * 1 infrared emitter
+  * 1 3-pin VESA cable
+  * 1 mini-USB cable
+  * 1 micro-USB cable
+* 1 3DConnexion Spacenav
+* 1 USB switch with 2-port USB hub (for 2-computer setup)
+
 # Hardware setup
 ## Two-computer setup
+두개의 컴퓨터로이루어진 HAPTIX 시스템은 리눅스 컴퓨터와 윈도우 컴퓨터로 구성된다. 가제보는 리툭스에서, OptiTrack는 윈도우에서 실행한다. USB 스위치는 두개의 컴퓨터에서 접근 가능하며 하나의 모니터, 키보드, 그리고 기타 주변장치를 연결한다. 아래 그림에서 시스템의 각 장칙들간에 연결 상태를 보여준다. 
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_unboxing/files/haptix_setup_diagram_final.svg)
+
+1. 리눅스 컴퓨터와 위도우 컴퓨터에 전원을 연결한다.
+2. 리툭스 컴퓨터에 디스플레이 포트를 사용하여 모니터를 연결하고, 윈도우에서는 DVI 케이블을 사용하여 연결한다.
+3. Nvidia emitter를 리툭스 컴퓨터의 USB 포트에 연결한다.
+4. 동일 emitter의 VESA cable을 리눅스 컴퓨터 후면에 있는 3-pin DIN port에 연결한다.
+5. 만약 위도우 컴퓨터에서 스테레오를 사용한다면: 두번째 Nvidia emitter를 윈도우 컴퓨터에 연결한다.
+6. USB switch는 두개의 USB 케이블이 있다. 하나는 리눅스에, 하나는 윈도우에 연결한다.
+7. 키보드와 마우스를 USB switch에 연결한다.
+8. USB switch에 2-port 허브를 연결한다. 2-port hub에 전원 어뎁터가 있다면 연결한다.
+9. Spacenav를 2-port hub에 연결한다.
+10. 컴퓨터 전원을 켠다.
+11. 컴퓨터의 전원이 연결되면, Nvidia stereo emitter에서 흐린 초록 불이 뜬다.
+12. 사용하기 전에 Nvidia glasses를 충전해야 한다. micro-USB 케이블을 사용하여 컴퓨터에 연결한다.
+13. 두개의 컴퓨터 사이를 전환하려면, 연결된 USB switch의 버튼을 누르고 디스플레이 모니터의 input source (그림)을 변경한다.
+
 ## One computer setup
+한개의 컴퓨터 셋업의 경우, 리눅스 컴퓨터를 권장한다. 윈도우 가상 머신이 리눅스 컴퓨터에 설치되어야 Optitrack와 통신할 수 있다 (가상 머신에 대하여 배우고싶다면 [여기](http://www.howtogeek.com/196060/beginner-geek-how-to-create-and-use-virtual-machines/)를 참고해라)
+1. 리눅스 컴퓨터에 파워를 연결한다.
+2. 디스플레이 포트를 사용하여 컴퓨터에 모니터를 연결한다.
+3. 필요한 모든 USB 장치 (키보드, 마우스, Spacenav, OptiTrack, emitter, glasses 등)를 컴퓨터에 연결한다. 
+4. VESA cable로 컴퓨터 후면 3-pin port에 emitter를 연결한다.
+5. 컴퓨터 전원을 켠다.
+6. 진행하기 전에 컴퓨터에 이더넷 케이블을 통한 인터넷 연결을 확인한다.
+
 # Software setup
 ## Gazebo installation
+시뮬레이션 환경을 설치하기 위해 터미널(이하 "Applications", "Accessories")을 열고 입력한다:
+```
+sudo apt-get install handsim
+```
+만약 명령이 동작하지 않으면, OSRF로부터 소프트웨어를 허용해도 된다고 컴퓨터에 알려주어야 한다:
+```
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
+wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -;
+sudo apt-get update
+sudo apt-get install handsim
+```
+가제보를 시작한다:
+```
+gazebo --verbose worlds/arat.world
+```
+
 ## Desktop Environment (optional)
 HAPTIX 팀에서는 사용자 친화적 아이콘과 시작 스크립트 셋을 제공한다. 이 셋업을 적용하기 위하여 아래 지시사항에 따라 `haptix-tool` 패키지를 설치한다.
 
@@ -20,7 +81,8 @@ sudo adduser haptix sudo
 ```
 sudo apt-get install haptix-tools
 ```
-데스크탑에서 세개의 아이콘이 나타난다.
+데스크탑에 아이콘이 나타난다.
+
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_unboxing/files/desktop.png)
 1. haptixStart: 더블클릭하면 가제보 인공 팔 시뮬레이션이 실행된다.
 2. haptixUpdate: 더블클릭하면 소프트웨어를 업데이트하고 설치한다.
