@@ -1,16 +1,49 @@
 # Overview
+이 튜토리얼은 HAPTIX 가제보 시뮬레이터를 함께 사용하여 Optitrack 모션 추적기를 구성하는 방법에 대하여 설명한다. 장비의 각 부분에 대해 배우고 싶거나 각 요소가 올바르게 작동하기 위한 마커 보정 방법에 대하여 배운다. 
 
 ## What you'll need
+모든 소프트웨어 구성 요소를 포함한 필수 항목들은 HAPTIX에 제공된다. 자신의 키트를 만들고 싶은 사용자들에게 링크를 제공한다. 
+1. 가제보 시뮬레이터가 설치된 리눅스 컴퓨터 (설명은 [여기](http://gazebosim.org/tutorials?cat=haptix&tut=haptix_install)에) 
+2. Motive 모션 추적기 소프트웨어가 설치된 윈도우 컴퓨터 또는 윈도우 가상머신 (VM). HAPTIX 팀은 시작시 초기화되는 윈도우 VM이 사전 설치되어있다. (Motive 소프트 웨어 설치 방법은 [여기](https://www.naturalpoint.com/optitrack/downloads/motive.html)에) 
+3. Optitrack V120 Trio 3D 카메라 및 동봉된 와이어, 허브 등 ([여기에서 구매](https://www.naturalpoint.com/optitrack/products/v120-trio/))
+4. 1~2 높이의 카메라 삼각대
+5. 모션 추적 대상 세트 (DIY 사용자는 [여기](https://www.naturalpoint.com/optitrack/products/suits-markers/)에서 모션 추적 악세서리를 찾을 수 있다: 반사 마커 9개, 9개 짧은 베이스 및 강체 베이스 2개를 구성하는 것을 추천한다.)
 
 ## Camera setup
+Optitrack을 삼각대에 장착한다.
+
+Optitrack 키트에는 긴 USB 케이블과 전원 케이블 및 여러개의 포트가 있는 허브가 함께 제공된다. 전원 케이블을 벽면과 허브에 연결한다. 그리고 USB 키에블을 허브에 연결한다. 나중에 이 케이블을 사용하여 Motive (또는 다른 추적 프로그램)을 실행하는 기계에 연결한다. 마지막으로 허브에서 나오는 와이어를 Optitrack의 뒷면에 꽂는다. 카메라 설정에 대한 추가 도움이 필요하면 [V120 Trio Quick Start Guide](https://www.naturalpoint.com/optitrack/static/documents/V120-Trio%20Quick%20Start%20Guide.pdf)를 참조하여라.
+
+Optitrack을 컴퓨터의 오른쪽 1~2 미터 지점에 설치하고 카메라를 모니터면에서 90도 회전시켜 사용자가 앉아있는 워크스테이션/의자를 향하게 한다. 커메라는 어께 너머에서 사용자의 오른쪽을 보아야 한다. Optitrack을 윈도우 컴퓨터에 연결하는 케이블은 충분히 길어야 하고, 아무것도 잡히거나 잡아당기지 않도록 주의하여야 한다.
+
+Note: 왼쪽 팔을 시뮬레이션 해야하는 경우, 물리적 설정을 뒤집어야 한다: 카메라를 워크스테이션 왼쪽에 놓고 모션 추적 대상이 왼쪽에 착용되어 있는지 확인한다.
+
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_optitrack/files/fullsetup.png) 
 
 ## Motion tracking target setup
 ## Arm and head trackers
+HAPTIX teams은 팔과 머리에 에 찰 수 있는 미리 만들어진 모션 추적 타킷이 제공된다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_optitrack/files/premade_trackers.png) 
+만약 팔과 머리 추적기를 이미 가지고 있다면, monitor tracker placement 항목을 생략하여라.
+
+자신의 모션 추적 타깃을 만들려면, 대상 당 최소 3개의 은색 동작 추적구가 필요하다.
+
+HAPTIX 프로젝트에서 Optitrack은 시뮬레이션 된 로봇 팔의 자세를 직접 제어하는 사용자 팔의 포즈를 추적하는데 사용된다. 또한 사용자의 모리 포즈는 시뮬레이션의 관측점 제어를 위해 추적된다. 따라서 사용자 팔에 묶을 수 있는 모션 추적 대상을 하나 만들고, 머리에 착용할 수 있는 다른 모션 추적 대상을 만들어야 한다.
+
+pinch에서는 모션 추적 영역을 판자 또는 단단한 플라스틱으로 테이핑 하거나 붙여 추적 목표를 만들 수 있다.  
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_optitrack/files/diy_target.png) 
+이 타깃은 천이나 밸크로로 완장에 부착하여 팔 추적기로 만들 수 있다. 
+
+머리 추적 장치를 만들려면, 대상을 머리띠에 부착한다. 또는 Nvidia 3D glasses를 사용하는 경우 안경의 오른쪽 다리에 부착한다. 
 
 ### Monitor tracker placement
+HAPTIX 팀은 한면에 양면테이프가 있는 둥근 바닥에 부착된 세개의 동적 구체를 제공된다. 
+~[][(https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_optitrack/files/spheres.png) 
+이 구들을 가제보 머신과 함께하는 모니터의 코너에 부착한다. 하나는 모니터의 오른쪽 상단 모서리에, 다른 하나는 왼쪽 상단 모서리에, 그리고 나머지 하나는 오른쪽 모서리 중간에 부착한다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_optitrack/files/monitor.png) 
 
 ## Configuring the Motive Project File
-미리 만들어진 추적 대상 셋을 받은 경우, Motive 프로젝트 파일 [haptix_osrf.ttp ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_optitrack/files/haptix_osrf.ttp)을 다운로드 한다. 
+미리 만들어진 추적 대상 셋을 받은 경우, Motive 프로젝트 파일 [haptix_osrf.ttp ](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_optitrack/files/haptix_osrf.ttp)을 윈도우 바탕화면에 다운로드 한다. 각 구성 요소를 교정하기 위해 약간의 수정을 한다. 
 
 ### Tracking rigid bodies
 리눅스에서 가제보가 종료되었는지 확인한다. 윈도우 컴퓨터에서 USB를 통해 Optitrack가 연결되었는지 확인하고 바탕화면에서 Motive 소프트웨어를 실행한다. 
