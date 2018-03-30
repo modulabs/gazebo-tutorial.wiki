@@ -1,8 +1,7 @@
 # Overview
-이 튜토리얼에서는 
+이 튜토리얼에서는 HAPTIX 시뮬레이터의 센서 데이터를 실제 촉각 피드백으로 변환하는 데 필요한 "tactor glove"을 만드는 방법을 알려준다.
 
-What You Need
-
+# What You Need
 ## Hardware
 * 5[ Lilypad Vibe Boards](https://www.sparkfun.com/products/11008)
 * 1 [Teensy USB Board](https://www.pjrc.com/teensy/)
@@ -13,6 +12,11 @@ What You Need
 * Needle and thread (or a sewing machine)
 
 ## Software
+Gazebo와 handsim 패키지가있는 Linux 컴퓨터가 필요하다. 설치 방법은 [이 튜토리얼](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-software-install-and-update)을 참고하라. 
+
+Teensy USB 보드를 프로그래밍하려면 [Arduino IDE](http://arduino.cc/en/Main/Software) 및 Arduino 용 [Teensyduino 애드온](https://www.pjrc.com/teensy/teensyduino.html)을 설치해야한다.
+
+장갑과 통신하는 컴퓨터는는 Linux(우분투가 바람직 함)를 실행하고 haptix-comm 라이브러리가 설치되어 있어야한다 (설치 방법은 [여기](https://www.pjrc.com/teensy/teensyduino.html) 참조). 가제보를를 실행하는 동일한 컴퓨터일 수 있지만 반드시 그럴 필요는 없다.
 
 # Design the Glove
 이것은 이 튜토리얼에서 가장 어려운 부분이며, 가장 재미있을 것이다.
