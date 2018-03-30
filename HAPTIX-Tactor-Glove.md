@@ -3,20 +3,37 @@
 
 What You Need
 
-Hardware
-* 5 Lilypad Vibe Boards
-* 1 Teensy USB Board
+## Hardware
+* 5[ Lilypad Vibe Boards](https://www.sparkfun.com/products/11008)
+* 1 [Teensy USB Board](https://www.pjrc.com/teensy/)
 * 1 Mini-B USB cable (available from Amazon, Radioshack, etc.)
 * Wires (we used 30 gauge teflon)
 * Soldering iron
 * 1 glove, preferably made of a thin spandex material
 * Needle and thread (or a sewing machine)
 
-Software
+## Software
 
-Design the Glove
+# Design the Glove
+이것은 이 튜토리얼에서 가장 어려운 부분이며, 가장 재미있을 것이다.
 
-Assembling the Electronics
+tactor glove의 기본 아이디어는 장갑의 각 손가락에 5 개의 Lilypad 보드를 부착하는 것이다. 각 손가락에 Lilypad를 배치하고, 보드에 부착하는 방법과 장갑의 종류 (모든 손가락이 있는 vs. 손가락이없는)는 모두 사용자 마음이이다. 실제로, 장갑 대신에 완장을 사용할 수 있다 (특히, 실제 인공 팔을 준비하는 사람을 위해 햅틱 피드백 시스템을 설계하는 경우). Lilypads의 허브 역할을하고 컴퓨터에 연결하는 USB 보드를 어디에 둘 것인지 생각하고 싶을 것이다. 그리고 바느질하는 법을 모른다면, 글루건으로..
+
+우리는 모든 손가락이 있는 글러브로 시작하여 Lilypads를 넣기 위해 각 손가락의 아래쪽 1/3에 주머니를 꿰매었다. 주머니는 Lilypads가 떨어질 위험이없는 직물에 대해 충분하였다. USB 보드를 손등의 주머니에 넣고 USB 케이블을 장갑 바닥 근처의 작은 구멍에 넣었다. 각 쌍의 전선을 함께 뒤틀어 꼬이는 것을 최소화하기 위해 모든 케이블을 손등에 묶었다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/glove_back.jpg) 
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/glove_front.jpg) 
+
+# Assembling the Electronics
+각 Lilypad에 대해 두 개의 전선을 측정한다. 전선의 길이는 모터의 손가락 배치와 보드 배치에 따라 다르다. 적어도 8 인치(약간 아프지 않게)를 추천한다.
+
+각 Lilypad에 대해 음극(-)단자를 Teensy 보드의 GND 핀에 연결하고 양(+)단자를 원하는 번호의 고유 한 핀에 연결한다. 여기에서는 4, 9, 10, 12 및 14 번 핀을 선택하였다. 다음 섹션에서 Arduino 코드에 영향을 미치므로 사용하는 핀을 메모해둔다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/teensy_pinout.png) 
+
+Mini-USB 케이블을 Teensy 보드의 포트에 연결한다.
+
+Optional : Lilypad 보드와 USB 보드를 수축랩으로 덮었다. 이것은 여러 가지 용도로 사용된다. 와이어에서 스트레스를 받으면서 직물에서 발생하는 정전기 간섭을 방지하며, 누군가가 마운틴듀를 사랑스럽게 만들어진 장갑으로 쏟아내는 경우에 대비하여 보호 기능을 제공한다.
+![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/tactors_soldered.jpg) 
+이제 모든것이 납땜되어 연결되었으므로 Lilypads buzz를 만들 타이밍이다. 
 
 # Programming the Board
 Arduino IDE를 열고 새로운 스케치를 시작한다. '도구' 드롭 다운 메뉴를 클릭하고 'USB 유형: "직렬"'을 선택한다.
