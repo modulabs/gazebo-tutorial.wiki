@@ -96,8 +96,8 @@ sudo apt-get update
 sudo apt-get upgrade
 ````
 * 데스크탑 아이콘을 사용.
-  1. **Note**: This requires the `haptixUpdate` desktop icon. For more information, see [here]().
-  2. Double click the `haptixUpate` icon on the desktop.
+  1. **Note**: `haptixUpdate` 데스크탑 아이콘이 필요하다. 더 많은 정보는 [여기](https://github.com/modulabs/gdyn-gazebo-tutorial/wiki/HAPTIX-environment-setup)를 참고해라.
+  2. 바탕화면에서 `haptixUpate` 아이콘을 더블클릭한다.
 
 ## Version numbers
 HAPTIX software와 관련된 두 개의 버전 번호가 있다. 하나는 시뮬레이션 버전이고, 다른 하나는 클라이언트 SDK 버전이다.
