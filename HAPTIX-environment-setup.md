@@ -87,8 +87,8 @@ sudo apt-get install haptix-tools
 1. haptixStart: 더블클릭하면 가제보 인공 팔 시뮬레이션이 실행된다.
 2. haptixUpdate: 더블클릭하면 소프트웨어를 업데이트하고 설치한다.
 3. haptixSupport: 문제해결 지원을 위한 OSRF 지원 담당자와 보안 연결이 열린다. 시뮬레이션 시스템 또는 주변 하드웨어에 대한 연결이 끊어진 경우 [haptix-support@osrfoundation.org](haptix-support@osrfoundation.org)에 연락하여 지원 세션을 예약한다. 그런다음 아이콘을 더블클릭하여 연결을 시작한다.
-만약 haptixSupport 명령을 재현하려면 [OSRF wiki](http://wiki.osrfoundation.org/RequestingRemoteControl)를 참고하고 [x11vnc](http://www.karlrunge.com/x11vnc/)에 대하여 자세히 읽어보아라.
-4.checkStereo: 윈도우가 열리고 스테레오에서 두개의 회전하는 기어가 표시된다. 아이콘을 사용하여 스테레오가 사용하는 시스템에서 활성화 되어있는지 확인할 수 있다.
+만약 haptixSupport 명령을 재현하려면 [OSRF wiki](http://wiki.osrfoundation.org/RequestingRemoteControl)를 참고하고 [x11vnc](http://www.karlrunge.com/x11vnc/)에 대하여 자세히 읽어보아라. 
+4. checkStereo: 윈도우가 열리고 스테레오에서 두개의 회전하는 기어가 표시된다. 아이콘을 사용하여 스테레오가 사용하는 시스템에서 활성화 되어있는지 확인할 수 있다.
 
 [Terminal](http://askubuntu.com/questions/457371/how-to-add-an-application-icons-to-the-desktop-in-14-04) 또는 [graphically](http://askubuntu.com/questions/450266/an-easy-way-to-create-a-desktop-shortcut)를 통해 사용자 아이콘을 만들 수 있다.
 
