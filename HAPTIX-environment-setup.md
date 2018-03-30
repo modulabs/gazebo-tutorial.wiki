@@ -1,7 +1,7 @@
 # Overview
 이 문서에서는 HAPTIX팀의 경험에 따른 셋업 방식에 대하여 설명한다.
 
-튜토리얼에 따라 독립 실행형 리눅스 시스템에 전체 시뮬레이션 환경을 설치할 수 있다. 이 튜토리얼은 완전한 가상 현실 경험을 위해 3D 비전과 모션캡처를 통합하려는 사용자를 위한 것이다.
+[설치 튜토리얼](http://gazebosim.org/tutorials?tut=haptix_install&cat=haptix)을 따르기만 하면 독립 실행형 리눅스 시스템에 전체 시뮬레이션 환경을 설치할 수 있음을 참고하여라. 이 튜토리얼은 완전한 가상 현실 경험을 위해 3D 비전과 모션캡처를 통합하려는 사용자를 위한 것이다.
 
 # Inventory
 * 1 64-bit computer with [3D Vision-compatible graphics card](http://www.nvidia.com/object/quadro_pro_graphics_boards_linux.html) and Ubuntu 14.04 (Trusty Tahr)
