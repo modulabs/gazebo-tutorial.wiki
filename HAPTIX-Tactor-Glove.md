@@ -23,7 +23,7 @@ Teensy USB 보드를 프로그래밍하려면 [Arduino IDE](http://arduino.cc/en
 
 tactor glove의 기본 아이디어는 장갑의 각 손가락에 5 개의 Lilypad 보드를 부착하는 것이다. 각 손가락에 Lilypad를 배치하고, 보드에 부착하는 방법과 장갑의 종류 (모든 손가락이 있는 vs. 손가락이없는)는 모두 사용자 마음이이다. 실제로, 장갑 대신에 완장을 사용할 수 있다 (특히, 실제 인공 팔을 준비하는 사람을 위해 햅틱 피드백 시스템을 설계하는 경우). Lilypads의 허브 역할을하고 컴퓨터에 연결하는 USB 보드를 어디에 둘 것인지 생각하고 싶을 것이다. 그리고 바느질하는 법을 모른다면, 글루건으로..
 
-우리는 모든 손가락이 있는 글러브로 시작하여 Lilypads를 넣기 위해 각 손가락의 아래쪽 1/3에 주머니를 꿰매었다. 주머니는 Lilypads가 떨어질 위험이없는 직물에 대해 충분하였다. USB 보드를 손등의 주머니에 넣고 USB 케이블을 장갑 바닥 근처의 작은 구멍에 넣었다. 각 쌍의 전선을 함께 뒤틀어 꼬이는 것을 최소화하기 위해 모든 케이블을 손등에 묶었다.
+우리는 모든 손가락이 있는 글러브로 시작하여 Lilypads를 넣기 위해 각 손가락의 아래쪽 1/3에 주머니를 꿰매었다. 주머니는 Lilypads가 떨어질 위험이없는 직물에 대해 충분하였다. USB 보드를 손등의 주머니에 넣고 USB 케이블을 장갑 바닥 근처의 작은 구멍에 넣었다. 각 쌍의 전선을 함께 뒤틀어 꼬이는 것을 최소화하기 위해 모든 케이블을 손등에 묶었다. 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/glove_back.jpg) 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/glove_front.jpg) 
 
