@@ -30,13 +30,14 @@ tactor glove의 기본 아이디어는 장갑의 각 손가락에 5 개의 Lilyp
 # Assembling the Electronics
 각 Lilypad에 대해 두 개의 전선을 측정한다. 전선의 길이는 모터의 손가락 배치와 보드 배치에 따라 다르다. 적어도 8 인치(약간 아프지 않게)를 추천한다.
 
-각 Lilypad에 대해 음극(-)단자를 Teensy 보드의 GND 핀에 연결하고 양(+)단자를 원하는 번호의 고유 한 핀에 연결한다. 여기에서는 4, 9, 10, 12 및 14 번 핀을 선택하였다. 다음 섹션에서 Arduino 코드에 영향을 미치므로 사용하는 핀을 메모해둔다.
+각 Lilypad에 대해 음극(-)단자를 Teensy 보드의 GND 핀에 연결하고 양(+)단자를 원하는 번호의 고유 한 핀에 연결한다. 여기에서는 4, 9, 10, 12 및 14 번 핀을 선택하였다. 다음 섹션에서 Arduino 코드에 영향을 미치므로 사용하는 핀을 메모해둔다. 
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/teensy_pinout.png) 
 
 Mini-USB 케이블을 Teensy 보드의 포트에 연결한다.
 
 Optional : Lilypad 보드와 USB 보드를 수축랩으로 덮었다. 이것은 여러 가지 용도로 사용된다. 와이어에서 스트레스를 받으면서 직물에서 발생하는 정전기 간섭을 방지하며, 누군가가 마운틴듀를 사랑스럽게 만들어진 장갑으로 쏟아내는 경우에 대비하여 보호 기능을 제공한다.
 ![](https://bitbucket.org/osrf/gazebo_tutorials/raw/default/haptix_tactors/files/tactors_soldered.jpg) 
+
 이제 모든것이 납땜되어 연결되었으므로 Lilypads buzz를 만들 타이밍이다. 
 
 # Programming the Board
