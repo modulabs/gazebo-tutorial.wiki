@@ -165,7 +165,7 @@ update 함수에는 제어기 주 로직이 들어가게 되며, joint handle을
 
 hardware_interface가 무엇이냐에 따라서 setCommand는 다른 의미를 지니는데, 여기서는 EffortJointInterface를 선택했으므로 setCommand는 토크값을 모터 드라이브에 넘겨주는 함수가 된다. 만약에 PositionJointInterface를 선택했으면 위치명령을 주는 함수가 된다.
 
-실제 예제는 일단 time delay controller, gravity compensation controller를 작성한 [예제](https://github.com/modulabs/gdyn-arm-tutorial/tree/master/Elfin)를 참조한다.
+실제 예제는 일단 time delay controller, gravity compensation controller를 작성한 [예제](https://github.com/modulabs/arm-tutorial/tree/master/Elfin)를 참조한다.
 (추후에 1자유도 짜리 pendulum이나 rrbot으로 쉬운 예제를 작성해보려고 한다..)
 
 ## Reference
