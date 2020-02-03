@@ -62,6 +62,7 @@
   * [[Oculus Rift]] 
   * [[Stereo Glasses]] 
 * Connect to ROS
+  * [[ROS 2 Overview]]
 * Ros Control - Advanced
   * [[Writing a New Controller]]
   * [[Using orocos-KDL library]]
